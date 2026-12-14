@@ -338,7 +338,7 @@ com igualdade se, e somente se, $a = b$.`,
       id: 'fn-re-q09', tipo: 'num', categoria: 'calculo', dificuldade: 2,
       enunciado: String.raw`Sabendo que $\sqrt{7 + 4\sqrt 3} = a + \sqrt b$ com $a, b$ inteiros positivos, calcule $a + b$.`,
       resposta: 5,
-      solucao: String.raw`$(a + \sqrt b)^2 = a^2 + b + 2a\sqrt b = 7 + 4\sqrt 3$. Tente $a = 2$, $b = 3$: $4 + 3 + 4\sqrt 3$. ✓ Logo $a + b = 5$.`,
+      solucao: String.raw`$(a + \sqrt b)^2 = a^2 + b + 2a\sqrt b = 7 + 4\sqrt 3$. Tente $a = 2$, $b = 3$: $4 + 3 + 4\sqrt 3$. Logo $a + b = 5$.`,
     },
     {
       id: 'fn-re-q10', tipo: 'mc', categoria: 'calculo', dificuldade: 2,

@@ -107,9 +107,9 @@ No diagrama de flechas: injetiva = em cada elemento de $B$ chega **no máximo** 
       md: String.raw`(a) Mostre que $f: \mathbb{R} \to \mathbb{R}$, $f(x) = 2x + 3$, é bijetiva.
 
 (b) Mostre que $g: \mathbb{R} \to \mathbb{R}$, $g(x) = x^2$, não é injetiva nem sobrejetiva. Que mudança de domínio e contradomínio a torna bijetiva?`,
-      solucao: String.raw`**(a) Injetiva.** Suponha $f(x_1) = f(x_2)$. Então $2x_1 + 3 = 2x_2 + 3$; subtraindo 3 e dividindo por 2, $x_1 = x_2$. ✔
+      solucao: String.raw`**(a) Injetiva.** Suponha $f(x_1) = f(x_2)$. Então $2x_1 + 3 = 2x_2 + 3$; subtraindo 3 e dividindo por 2, $x_1 = x_2$.
 
-**Sobrejetiva.** Dado $y \in \mathbb{R}$ qualquer, procuramos $x$ com $2x + 3 = y$. Resolvendo, $x = \frac{y - 3}{2}$, que é um número real. Conferindo: $f\left(\frac{y-3}{2}\right) = (y - 3) + 3 = y$. ✔ Logo $f$ é bijetiva.
+**Sobrejetiva.** Dado $y \in \mathbb{R}$ qualquer, procuramos $x$ com $2x + 3 = y$. Resolvendo, $x = \frac{y - 3}{2}$, que é um número real. Conferindo: $f\left(\frac{y-3}{2}\right) = (y - 3) + 3 = y$. Logo $f$ é bijetiva.
 
 **(b)** Não é injetiva: $g(-1) = g(1) = 1$ com $-1 \ne 1$ (um contraexemplo basta!). Não é sobrejetiva: $y = -1$ não é imagem de ninguém, pois $x^2 \ge 0$ para todo real $x$.
 
@@ -173,7 +173,7 @@ Dizemos que $g: B \to A$ é a **inversa** de $f: A \to B$ quando
 $$g \circ f = \mathrm{id}_A \quad \text{e} \quad f \circ g = \mathrm{id}_B,$$
 isto é, $g(f(x)) = x$ para todo $x \in A$ e $f(g(y)) = y$ para todo $y \in B$. Escrevemos $g = f^{-1}$. Intuição: $f^{-1}$ "desfaz" o que $f$ fez.
 
-⚠️ $f^{-1}(x)$ **não** é $\frac{1}{f(x)}$.`,
+Cuidado: $f^{-1}(x)$ **não** é $\frac{1}{f(x)}$.`,
     },
     {
       tipo: 'teorema',
@@ -193,11 +193,11 @@ isto é, $g(f(x)) = x$ para todo $x \in A$ e $f(g(y)) = y$ para todo $y \in B$. 
 $$2x + 1 = yx - 3y \;\Rightarrow\; 3y + 1 = yx - 2x = x(y - 2) \;\Rightarrow\; x = \frac{3y + 1}{y - 2}.$$
 Isso só faz sentido se $y \ne 2$ — por isso o contradomínio exclui o 2.
 
-**Passo 2 (o $x$ encontrado está no domínio?).** Se fosse $\frac{3y+1}{y-2} = 3$, teríamos $3y + 1 = 3y - 6$, ou seja, $1 = -6$: absurdo. Então $x \ne 3$. ✔
+**Passo 2 (o $x$ encontrado está no domínio?).** Se fosse $\frac{3y+1}{y-2} = 3$, teríamos $3y + 1 = 3y - 6$, ou seja, $1 = -6$: absurdo. Então $x \ne 3$.
 
 **Passo 3 (conclusão).** Para cada $y \ne 2$ existe exatamente um $x \ne 3$ com $f(x) = y$ (a conta mostrou que, se existir, ele é forçado a ser $\frac{3y+1}{y-2}$). Logo $f$ é bijetiva e
 $$f^{-1}(x) = \frac{3x + 1}{x - 2}.$$
-**Conferência:** $f(0) = -\frac{1}{3}$ e $f^{-1}\left(-\frac13\right) = \frac{-1 + 1}{-\frac13 - 2} = 0$. ✔`,
+**Conferência:** $f(0) = -\frac{1}{3}$ e $f^{-1}\left(-\frac13\right) = \frac{-1 + 1}{-\frac13 - 2} = 0$.`,
     },
     {
       tipo: 'texto',

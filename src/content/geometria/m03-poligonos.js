@@ -1,4 +1,4 @@
-// Módulo 3 — Polígonos e quadriláteros notáveis
+// Módulo 3� Polígonos e quadriláteros notáveis
 const svgConvexo = '<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg">'
   + '<polygon points="40,150 30,80 100,30 170,70 150,150" fill="color-mix(in srgb, var(--accent) 14%, transparent)" stroke="var(--accent)" stroke-width="2.5"/>'
   + '<line x1="30" y1="80" x2="150" y2="150" stroke="currentColor" stroke-dasharray="5 4"/>'
@@ -83,7 +83,7 @@ const svgVarignon = '<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/sv
   + '<text x="198" y="38" fill="var(--accent)" font-size="13">P</text><text x="56" y="88" fill="var(--accent)" font-size="13">Q</text>'
   + '</svg>';
 
-// Estrela A→B→C→D→E→A; U = AB ∩ CD, V = AE ∩ CD
+// Estrela A��B��C��D��E��A; U = AB�� CD, V = AE�� CD
 const svgEstrela = '<svg viewBox="0 0 240 230" xmlns="http://www.w3.org/2000/svg">'
   + '<polygon points="120,20 179,201 25,89 215,89 61,201" fill="none" stroke="var(--accent)" stroke-width="2.5"/>'
   + '<polygon points="120,20 142.5,89 97.5,89" fill="color-mix(in srgb, var(--accent-2) 22%, transparent)" stroke="none"/>'
@@ -98,7 +98,7 @@ const svgEstrela = '<svg viewBox="0 0 240 230" xmlns="http://www.w3.org/2000/svg
 
 const svgQParalelogramo = '<svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">'
   + '<polygon points="30,120 210,120 270,30 90,30" fill="none" stroke="currentColor" stroke-width="2.5"/>'
-  + '<text x="50" y="110" fill="var(--accent)" font-size="13">3x − 20°</text>'
+  + '<text x="50" y="110" fill="var(--accent)" font-size="13">3x�� 20°</text>'
   + '<text x="170" y="110" fill="var(--accent-2)" font-size="13">2x + 10°</text>'
   + '<text x="14" y="136" fill="currentColor" font-size="14">A</text><text x="212" y="138" fill="currentColor" font-size="14">B</text>'
   + '<text x="274" y="28" fill="currentColor" font-size="14">C</text><text x="76" y="26" fill="currentColor" font-size="14">D</text>'
@@ -130,7 +130,7 @@ Pense em uma cerca: cada tábua é um **lado**, cada ponto onde duas tábuas se 
 | 6 | hexágono | 12 | dodecágono |
 | 7 | heptágono | 20 | icoságono |
 
-Um segmento que liga dois vértices **não consecutivos** é uma **diagonal**. O triângulo é o único polígono sem diagonais — e é justamente por isso que ele é tão "rígido" e tão útil: vamos quebrar todo polígono em triângulos.` },
+Um segmento que liga dois vértices **não consecutivos** é uma **diagonal**. O triângulo é o único polígono sem diagonais� e é justamente por isso que ele é tão "rígido" e tão útil: vamos quebrar todo polígono em triângulos.` },
     { tipo: 'definicao', titulo: 'Polígono convexo e polígono regular', md: String.raw`- Um polígono é **convexo** quando, para quaisquer dois pontos dele (ou do seu interior), o segmento que os une fica inteiro dentro do polígono. Equivalentemente: todos os ângulos internos são menores que $180^\circ$, e a reta de cada lado deixa o polígono inteiro num só semiplano.
 - Um polígono é **regular** quando é convexo, tem **todos os lados congruentes** e **todos os ângulos internos congruentes**.
 
@@ -141,7 +141,7 @@ Cuidado: as duas exigências do regular são independentes. O losango tem lados 
 Pentágono? Escolha um vértice e trace as diagonais que saem dele: aparecem **três** triângulos, soma $540^\circ$. Hexágono: **quatro** triângulos, $720^\circ$. O padrão salta aos olhos: de um vértice saem $n-3$ diagonais, que repartem o polígono em $n-2$ triângulos.` },
     { tipo: 'figura', svg: svgTriangulacao, legenda: 'Triangulação de um hexágono convexo a partir do vértice V: 3 diagonais, 4 triângulos. Os ângulos dos triângulos "preenchem" exatamente os ângulos internos do hexágono.' },
     { tipo: 'teorema', titulo: 'Soma dos ângulos internos', md: String.raw`A soma dos ângulos internos de um polígono convexo de $n$ lados é
-$$S_i = (n-2)\cdot 180^\circ.$$`, prova: String.raw`Seja $V_1V_2\cdots V_n$ o polígono. Pelo vértice $V_1$ traçamos as diagonais $V_1V_3, V_1V_4, \ldots, V_1V_{n-1}$ — são $n-3$ diagonais (não ligamos $V_1$ a si mesmo nem aos vizinhos $V_2$ e $V_n$).
+$$S_i = (n-2)\cdot 180^\circ.$$`, prova: String.raw`Seja $V_1V_2\cdots V_n$ o polígono. Pelo vértice $V_1$ traçamos as diagonais $V_1V_3, V_1V_4, \ldots, V_1V_{n-1}$� são $n-3$ diagonais (não ligamos $V_1$ a si mesmo nem aos vizinhos $V_2$ e $V_n$).
 
 **Por que elas não se cruzam e ficam dentro?** Porque o polígono é convexo: cada diagonal fica no interior, e elas "giram" em torno de $V_1$ em ordem.
 
@@ -151,7 +151,7 @@ Agora a contagem: em cada vértice $V_k$ com $k \ne 1$, o ângulo interno do pol
 $$S_i = (n-2)\cdot 180^\circ. \qquad \blacksquare$$
 
 *Comentário:* a fórmula vale também para polígonos não convexos (todo polígono simples admite triangulação por diagonais internas), mas a prova acima, com leque a partir de um vértice, usa a convexidade.` },
-    { tipo: 'exemplo', titulo: 'Exemplo 1 — usando a fórmula nos dois sentidos', md: String.raw`(a) Quanto somam os ângulos internos de um decágono?
+    { tipo: 'exemplo', titulo: 'Exemplo 1� usando a fórmula nos dois sentidos', md: String.raw`(a) Quanto somam os ângulos internos de um decágono?
 (b) Um polígono convexo tem soma dos ângulos internos igual a $1980^\circ$. Quantos lados ele tem?`, solucao: String.raw`**(a)** Decágono: $n = 10$. Então $S_i = (10-2)\cdot 180^\circ = 8 \cdot 180^\circ = 1440^\circ$.
 
 **(b)** Montamos a equação $(n-2)\cdot 180 = 1980$. Dividindo por $180$: $n - 2 = 11$, logo $n = 13$. É um tridecágono.
@@ -176,13 +176,13 @@ $$d = \frac{n(n-3)}{2}. \qquad \blacksquare$$
 
 *Outra forma:* o número de segmentos ligando 2 dos $n$ vértices é $\binom{n}{2}$; tirando os $n$ lados, $d = \binom{n}{2} - n = \frac{n(n-1)}{2} - n = \frac{n(n-3)}{2}$.` },
     { tipo: 'widget', widget: 'PoligonoRegular' },
-    { tipo: 'exemplo', titulo: 'Exemplo 2 — diagonais e ângulos juntos', md: String.raw`Um polígono regular tem número de diagonais igual ao quádruplo do número de lados. Quanto mede cada um de seus ângulos internos?`, solucao: String.raw`**Passo 1 — achar $n$.** $\dfrac{n(n-3)}{2} = 4n$. Como $n > 0$, dividimos por $n$: $\dfrac{n-3}{2} = 4$, logo $n - 3 = 8$ e $n = 11$.
+    { tipo: 'exemplo', titulo: 'Exemplo 2� diagonais e ângulos juntos', md: String.raw`Um polígono regular tem número de diagonais igual ao quádruplo do número de lados. Quanto mede cada um de seus ângulos internos?`, solucao: String.raw`**Passo 1� achar $n$.** $\dfrac{n(n-3)}{2} = 4n$. Como $n > 0$, dividimos por $n$: $\dfrac{n-3}{2} = 4$, logo $n - 3 = 8$ e $n = 11$.
 
-**Passo 2 — ângulo externo.** $e = \dfrac{360^\circ}{11}$.
+**Passo 2� ângulo externo.** $e = \dfrac{360^\circ}{11}$.
 
-**Passo 3 — ângulo interno.** $i = 180^\circ - \dfrac{360^\circ}{11} = \dfrac{1980^\circ - 360^\circ}{11} = \dfrac{1620^\circ}{11} \approx 147{,}3^\circ$.
+**Passo 3� ângulo interno.** $i = 180^\circ - \dfrac{360^\circ}{11} = \dfrac{1980^\circ - 360^\circ}{11} = \dfrac{1620^\circ}{11} \approx 147{,}3^\circ$.
 
-*Checagem:* $d = 11\cdot 8/2 = 44 = 4 \cdot 11$. ✔` },
+*Checagem:* $d = 11\cdot 8/2 = 44 = 4 \cdot 11$.` },
     { tipo: 'texto', titulo: 'Ladrilhando o chão: quais polígonos regulares servem?', md: String.raw`Um piso coberto com cópias de **um único** polígono regular, encaixadas vértice com vértice, sem buracos nem sobreposições, é um **ladrilhamento regular**. Ladrilhos quadrados existem em toda cozinha; colmeias usam hexágonos. E pentágonos? Experimente: não encaixam!
 
 O motivo é uma conta simples. Em cada vértice do piso se encontram $k$ ladrilhos, e os ângulos internos deles têm que fechar uma volta:
@@ -212,17 +212,17 @@ A hierarquia é: quadrado $\subset$ retângulo $\subset$ paralelogramo e quadrad
 4. as diagonais se cortam ao meio (o ponto de encontro $O$ é médio de $AC$ e de $BD$);
 5. um par de lados opostos é paralelo **e** congruente ($AB \parallel CD$ e $AB = CD$).`, prova: String.raw`Vamos provar as implicações mais usadas; as demais seguem o mesmo estilo.
 
-**(1) ⇒ (2).** Trace a diagonal $AC$. Como $AB \parallel CD$, os ângulos $B\hat AC$ e $D\hat CA$ são alternos internos, logo iguais. Como $BC \parallel AD$, também $B\hat CA = D\hat AC$. O lado $AC$ é comum. Pelo caso **ALA**, $\triangle ABC \cong \triangle CDA$, e daí $AB = CD$ e $BC = DA$.
+**(1)�� (2).** Trace a diagonal $AC$. Como $AB \parallel CD$, os ângulos $B\hat AC$ e $D\hat CA$ são alternos internos, logo iguais. Como $BC \parallel AD$, também $B\hat CA = D\hat AC$. O lado $AC$ é comum. Pelo caso **ALA**, $\triangle ABC \cong \triangle CDA$, e daí $AB = CD$ e $BC = DA$.
 
-**(2) ⇒ (1).** Com $AB = CD$, $BC = DA$ e $AC$ comum, o caso **LLL** dá $\triangle ABC \cong \triangle CDA$. Então $B\hat AC = D\hat CA$; esses são alternos internos em relação à transversal $AC$, logo $AB \parallel CD$. Analogamente $BC \parallel AD$.
+**(2)�� (1).** Com $AB = CD$, $BC = DA$ e $AC$ comum, o caso **LLL** dá $\triangle ABC \cong \triangle CDA$. Então $B\hat AC = D\hat CA$; esses são alternos internos em relação à transversal $AC$, logo $AB \parallel CD$. Analogamente $BC \parallel AD$.
 
-**(1) ⇒ (4).** Seja $O = AC \cap BD$. Pelos alternos internos, $O\hat AB = O\hat CD$ e $O\hat BA = O\hat DC$; e $AB = CD$ (já provado). Por **ALA**, $\triangle OAB \cong \triangle OCD$, logo $OA = OC$ e $OB = OD$.
+**(1)�� (4).** Seja $O = AC \cap BD$. Pelos alternos internos, $O\hat AB = O\hat CD$ e $O\hat BA = O\hat DC$; e $AB = CD$ (já provado). Por **ALA**, $\triangle OAB \cong \triangle OCD$, logo $OA = OC$ e $OB = OD$.
 
-**(4) ⇒ (1).** Se $OA = OC$ e $OB = OD$, os ângulos $A\hat OB$ e $C\hat OD$ são opostos pelo vértice. Por **LAL**, $\triangle OAB \cong \triangle OCD$, logo $O\hat AB = O\hat CD$: alternos internos iguais, então $AB \parallel CD$. O mesmo argumento com $\triangle OBC$ e $\triangle ODA$ dá $BC \parallel AD$.
+**(4)�� (1).** Se $OA = OC$ e $OB = OD$, os ângulos $A\hat OB$ e $C\hat OD$ são opostos pelo vértice. Por **LAL**, $\triangle OAB \cong \triangle OCD$, logo $O\hat AB = O\hat CD$: alternos internos iguais, então $AB \parallel CD$. O mesmo argumento com $\triangle OBC$ e $\triangle ODA$ dá $BC \parallel AD$.
 
-**(5) ⇒ (1).** Com $AB \parallel CD$ temos $B\hat AC = D\hat CA$; com $AB = CD$ e $AC$ comum, **LAL** dá $\triangle BAC \cong \triangle DCA$, logo $B\hat CA = D\hat AC$, o que força $BC \parallel AD$.
+**(5)�� (1).** Com $AB \parallel CD$ temos $B\hat AC = D\hat CA$; com $AB = CD$ e $AC$ comum, **LAL** dá $\triangle BAC \cong \triangle DCA$, logo $B\hat CA = D\hat AC$, o que força $BC \parallel AD$.
 
-**(1) ⇒ (3)** sai da congruência $\triangle ABC \cong \triangle CDA$ ($\hat B = \hat D$) e de $\hat A + \hat B = 180^\circ = \hat B + \hat C$ (colaterais internos). **(3) ⇒ (1):** a soma é $2\hat A + 2\hat B = 360^\circ$, então $\hat A + \hat B = 180^\circ$, colaterais suplementares, logo $AD \parallel BC$; idem para o outro par. $\blacksquare$` },
+**(1)�� (3)** sai da congruência $\triangle ABC \cong \triangle CDA$ ($\hat B = \hat D$) e de $\hat A + \hat B = 180^\circ = \hat B + \hat C$ (colaterais internos). **(3)�� (1):** a soma é $2\hat A + 2\hat B = 360^\circ$, então $\hat A + \hat B = 180^\circ$, colaterais suplementares, logo $AD \parallel BC$; idem para o outro par. $\blacksquare$` },
     { tipo: 'definicao', titulo: 'Retângulo, losango e quadrado pelas diagonais', md: String.raw`Seja $ABCD$ um **paralelogramo**. Então:
 - $ABCD$ é **retângulo** $\iff$ as diagonais são **congruentes** ($AC = BD$);
 - $ABCD$ é **losango** $\iff$ as diagonais são **perpendiculares** $\iff$ cada diagonal é **bissetriz** dos ângulos dos vértices que liga;
@@ -257,8 +257,8 @@ $$MN = MP + PN = \frac{b}{2} + \frac{B}{2} = \frac{B+b}{2}.$$
 
 **Para $Q$:** no triângulo $ABD$, $M$ e $Q$ são médios de $AD$ e $BD$, logo $MQ \parallel AB$ e $MQ = \dfrac{B}{2}$; então $Q$ também está na reta $MN$. Como $MP = b/2 < B/2 = MQ$,
 $$PQ = MQ - MP = \frac{B}{2} - \frac{b}{2} = \frac{B-b}{2}. \qquad \blacksquare$$` },
-    { tipo: 'figura', svg: svgTrapezio, legenda: 'No trapézio, MN é a base média, (B + b)/2, e PQ (entre os pontos médios das diagonais) é a mediana de Euler, (B − b)/2.' },
-    { tipo: 'exemplo', titulo: 'Exemplo 3 — trapézio com bases desconhecidas', md: String.raw`Num trapézio, a base média mede $15$ cm e a mediana de Euler mede $4$ cm. Determine as bases.`, solucao: String.raw`**Montando o sistema.** $\dfrac{B+b}{2} = 15$ e $\dfrac{B-b}{2} = 4$, isto é, $B + b = 30$ e $B - b = 8$.
+    { tipo: 'figura', svg: svgTrapezio, legenda: 'No trapézio, MN é a base média, (B + b)/2, e PQ (entre os pontos médios das diagonais) é a mediana de Euler, (B�� b)/2.' },
+    { tipo: 'exemplo', titulo: 'Exemplo 3� trapézio com bases desconhecidas', md: String.raw`Num trapézio, a base média mede $15$ cm e a mediana de Euler mede $4$ cm. Determine as bases.`, solucao: String.raw`**Montando o sistema.** $\dfrac{B+b}{2} = 15$ e $\dfrac{B-b}{2} = 4$, isto é, $B + b = 30$ e $B - b = 8$.
 
 **Somando:** $2B = 38 \Rightarrow B = 19$. **Subtraindo:** $2b = 22 \Rightarrow b = 11$.
 
@@ -274,31 +274,31 @@ Portanto $MN$ e $QP$ são paralelos e congruentes: pela caracterização (5), $M
 **Área (caso convexo):** o triângulo $BMN$ é semelhante a $BAC$ com razão $\tfrac12$ (veremos no próximo módulo que a área fica multiplicada por $\tfrac14$); analogamente $DPQ$ tem $\tfrac14$ da área de $DCA$. Somando, esses dois cantos somam $\tfrac14$ da área de $ABCD$; o mesmo vale para os cantos em $A$ e $C$. Sobra para o paralelogramo $1 - \tfrac14 - \tfrac14 = \tfrac12$ da área. $\blacksquare$` },
     { tipo: 'figura', svg: svgVarignon, legenda: 'Varignon: unindo os pontos médios M, N, P, Q de um quadrilátero qualquer obtém-se um paralelogramo, cujos lados são paralelos às diagonais (tracejadas) e medem metade delas.' },
     { tipo: 'widget', widget: 'Varignon' },
-    { tipo: 'exemplo', titulo: 'Exemplo 4 (nível ENQ) — as pontas da estrela', md: String.raw`A estrela de cinco pontas da figura é formada pelos segmentos $AB$, $BC$, $CD$, $DE$ e $EA$ (não precisa ser regular). Prove que a soma dos ângulos das pontas, $\hat A + \hat B + \hat C + \hat D + \hat E$, é $180^\circ$.`, solucao: String.raw`**Ferramenta:** o ângulo externo de um triângulo é igual à soma dos dois ângulos internos não adjacentes.
+    { tipo: 'exemplo', titulo: 'Exemplo 4 (nível ENQ)� as pontas da estrela', md: String.raw`A estrela de cinco pontas da figura é formada pelos segmentos $AB$, $BC$, $CD$, $DE$ e $EA$ (não precisa ser regular). Prove que a soma dos ângulos das pontas, $\hat A + \hat B + \hat C + \hat D + \hat E$, é $180^\circ$.`, solucao: String.raw`**Ferramenta:** o ângulo externo de um triângulo é igual à soma dos dois ângulos internos não adjacentes.
 
-**Passo 1 — marcar dois pontos.** O segmento $CD$ corta os dois lados da ponta $A$: seja $U = AB \cap CD$ e $V = AE \cap CD$. Forma-se o triângulo $AUV$ (sombreado).
+**Passo 1� marcar dois pontos.** O segmento $CD$ corta os dois lados da ponta $A$: seja $U = AB \cap CD$ e $V = AE \cap CD$. Forma-se o triângulo $AUV$ (sombreado).
 
-**Passo 2 — o ângulo em $U$.** Olhe o triângulo $UBC$. Seus ângulos em $B$ e em $C$ são exatamente as pontas $\hat B$ e $\hat C$ (porque $U$ está nos segmentos $BA$ e $CD$). O ângulo $A\hat UV$ é **externo** a esse triângulo no vértice $U$ (prolongamento de $BU$ além de $U$). Logo
+**Passo 2� o ângulo em $U$.** Olhe o triângulo $UBC$. Seus ângulos em $B$ e em $C$ são exatamente as pontas $\hat B$ e $\hat C$ (porque $U$ está nos segmentos $BA$ e $CD$). O ângulo $A\hat UV$ é **externo** a esse triângulo no vértice $U$ (prolongamento de $BU$ além de $U$). Logo
 $$A\hat UV = \hat B + \hat C.$$
 
-**Passo 3 — o ângulo em $V$.** Do mesmo modo, no triângulo $VED$ os ângulos em $E$ e $D$ são as pontas $\hat E$ e $\hat D$, e $A\hat VU$ é externo em $V$:
+**Passo 3� o ângulo em $V$.** Do mesmo modo, no triângulo $VED$ os ângulos em $E$ e $D$ são as pontas $\hat E$ e $\hat D$, e $A\hat VU$ é externo em $V$:
 $$A\hat VU = \hat D + \hat E.$$
 
-**Passo 4 — fechar a conta.** No triângulo $AUV$:
+**Passo 4� fechar a conta.** No triângulo $AUV$:
 $$\hat A + A\hat UV + A\hat VU = 180^\circ \;\Rightarrow\; \hat A + \hat B + \hat C + \hat D + \hat E = 180^\circ. \qquad \blacksquare$$
 
 **Conferindo na estrela regular:** cada ponta mede $36^\circ$, e $5 \cdot 36^\circ = 180^\circ$.` },
-    { tipo: 'figura', svg: svgEstrela, legenda: 'Estrela de cinco pontas: o triângulo AUV (sombreado) concentra as cinco pontas — seus ângulos em U e V valem B + C e D + E.' },
+    { tipo: 'figura', svg: svgEstrela, legenda: 'Estrela de cinco pontas: o triângulo AUV (sombreado) concentra as cinco pontas� seus ângulos em U e V valem B + C e D + E.' },
     { tipo: 'dica', md: String.raw`Ferramentas que resolvem quase toda questão de polígonos do ENQ: (1) **externos somam $360^\circ$**; (2) **triangular** com diagonais; (3) **base média** sempre que aparecer "ponto médio"; (4) para provar que algo é paralelogramo, a caracterização mais rápida costuma ser "**um par de lados paralelos e congruentes**" ou "**diagonais se cortam ao meio**".` },
   ],
   pontosChave: [
-    { ideia: 'Soma dos ângulos internos de um polígono convexo de n lados é (n−2)·180°, por triangulação a partir de um vértice', termos: ['(n-2)', 'n - 2', '180', 'triangul', 'angulos internos'] },
+    { ideia: 'Soma dos ângulos internos de um polígono convexo de n lados é (n��2)·180°, por triangulação a partir de um vértice', termos: ['(n-2)', 'n - 2', '180', 'triangul', 'angulos internos'] },
     { ideia: 'Soma dos ângulos externos de um polígono convexo é sempre 360°', termos: ['externos', '360', 'volta completa'] },
-    { ideia: 'Número de diagonais n(n−3)/2: cada vértice gera n−3 diagonais, cada uma contada duas vezes', termos: ['diagonais', 'n(n-3)/2', 'n - 3', 'contada duas vezes'] },
+    { ideia: 'Número de diagonais n(n��3)/2: cada vértice gera n��3 diagonais, cada uma contada duas vezes', termos: ['diagonais', 'n(n-3)/2', 'n - 3', 'contada duas vezes'] },
     { ideia: 'Polígono regular: externo 360°/n; só triângulo, quadrado e hexágono regulares ladrilham o plano', termos: ['regular', '360/n', 'ladrilh', 'hexagono', 'pavimenta'] },
-    { ideia: 'Caracterizações do paralelogramo: lados opostos paralelos ⇔ congruentes ⇔ ângulos opostos iguais ⇔ diagonais se cortam ao meio', termos: ['paralelogramo', 'diagonais se cortam ao meio', 'lados opostos', 'ponto medio das diagonais'] },
+    { ideia: 'Caracterizações do paralelogramo: lados opostos paralelos� congruentes� ângulos opostos iguais� diagonais se cortam ao meio', termos: ['paralelogramo', 'diagonais se cortam ao meio', 'lados opostos', 'ponto medio das diagonais'] },
     { ideia: 'Retângulo: paralelogramo de diagonais congruentes; losango: paralelogramo de diagonais perpendiculares', termos: ['retangulo', 'losango', 'diagonais congruentes', 'perpendiculares'] },
-    { ideia: 'Base média do triângulo é paralela ao terceiro lado e mede metade; no trapézio vale (B+b)/2 e a mediana de Euler (B−b)/2', termos: ['base media', 'metade', '(b+b)/2', 'euler', 'trapezio'] },
+    { ideia: 'Base média do triângulo é paralela ao terceiro lado e mede metade; no trapézio vale (B+b)/2 e a mediana de Euler (B��b)/2', termos: ['base media', 'metade', '(b+b)/2', 'euler', 'trapezio'] },
     { ideia: 'Teorema de Varignon: pontos médios dos lados de um quadrilátero formam um paralelogramo', termos: ['varignon', 'pontos medios', 'paralelogramo'] },
   ],
   ficha: {
@@ -354,7 +354,7 @@ $$\hat A + A\hat UV + A\hat VU = 180^\circ \;\Rightarrow\; \hat A + \hat B + \ha
     { id: 'ge-pol-q12', tipo: 'mc', categoria: 'calculo', dificuldade: 3, enunciado: String.raw`Na estrela de cinco pontas da figura (não necessariamente regular), a soma $\hat A + \hat B + \hat C + \hat D + \hat E$ dos ângulos das pontas vale:`, figura: svgEstrela, opcoes: [String.raw`$90^\circ$`, String.raw`$180^\circ$`, String.raw`$270^\circ$`, String.raw`$360^\circ$`, String.raw`depende da estrela`], correta: 1, solucao: String.raw`Com $U = AB \cap CD$ e $V = AE \cap CD$, o teorema do ângulo externo nos triângulos $UBC$ e $VED$ dá $A\hat UV = \hat B + \hat C$ e $A\hat VU = \hat D + \hat E$. A soma dos ângulos do triângulo $AUV$ dá $\hat A + \hat B + \hat C + \hat D + \hat E = 180^\circ$.` },
     { id: 'ge-pol-q13', tipo: 'num', categoria: 'calculo', dificuldade: 2, enunciado: String.raw`As diagonais de um retângulo medem $2x + 4$ e $5x - 8$. Quanto mede cada diagonal?`, resposta: 12, solucao: String.raw`No retângulo as diagonais são congruentes: $2x + 4 = 5x - 8 \Rightarrow x = 4$; diagonal $= 12$.` },
     { id: 'ge-pol-q14', tipo: 'mc', categoria: 'calculo', dificuldade: 2, enunciado: String.raw`Em um polígono regular, o ângulo interno excede o externo em $132^\circ$. O número de diagonais desse polígono é:`, opcoes: ['90', '104', '119', '135', '152'], correta: 0, solucao: String.raw`$i + e = 180^\circ$ e $i - e = 132^\circ$ dão $e = 24^\circ$, logo $n = 360/24 = 15$. Diagonais: $\dfrac{15\cdot 12}{2} = 90$.` },
-    { id: 'ge-pol-q15', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1.0, enunciado: String.raw`Demonstre que a soma dos ângulos internos de um polígono convexo de $n$ lados é $(n-2)\cdot180^\circ$ e deduza que a soma dos ângulos externos é $360^\circ$.`, solucao: String.raw`Fixe o vértice $V_1$ do polígono $V_1V_2\cdots V_n$ e trace as $n-3$ diagonais $V_1V_3, \ldots, V_1V_{n-1}$; por convexidade elas são internas e não se cruzam, dividindo o polígono nos $n-2$ triângulos $V_1V_kV_{k+1}$, $k = 2, \ldots, n-1$. Os ângulos desses triângulos compõem exatamente os ângulos internos do polígono, logo $S_i = (n-2)\cdot180^\circ$. Em cada vértice interno + externo $= 180^\circ$, então $S_i + S_e = 180^\circ n$, e $S_e = 180^\circ n - (n-2)180^\circ = 360^\circ$.`, rubrica: ['0,25: constrói a triangulação a partir de um vértice, justificando que são n − 2 triângulos', '0,25: justifica que os ângulos dos triângulos compõem os ângulos internos', '0,25: conclui S_i = (n − 2)·180°', '0,25: deduz S_e = 360° usando interno + externo = 180°'] },
+    { id: 'ge-pol-q15', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1.0, enunciado: String.raw`Demonstre que a soma dos ângulos internos de um polígono convexo de $n$ lados é $(n-2)\cdot180^\circ$ e deduza que a soma dos ângulos externos é $360^\circ$.`, solucao: String.raw`Fixe o vértice $V_1$ do polígono $V_1V_2\cdots V_n$ e trace as $n-3$ diagonais $V_1V_3, \ldots, V_1V_{n-1}$; por convexidade elas são internas e não se cruzam, dividindo o polígono nos $n-2$ triângulos $V_1V_kV_{k+1}$, $k = 2, \ldots, n-1$. Os ângulos desses triângulos compõem exatamente os ângulos internos do polígono, logo $S_i = (n-2)\cdot180^\circ$. Em cada vértice interno + externo $= 180^\circ$, então $S_i + S_e = 180^\circ n$, e $S_e = 180^\circ n - (n-2)180^\circ = 360^\circ$.`, rubrica: ['0,25: constrói a triangulação a partir de um vértice, justificando que são n�� 2 triângulos', '0,25: justifica que os ângulos dos triângulos compõem os ângulos internos', '0,25: conclui S_i = (n�� 2)·180°', '0,25: deduz S_e = 360° usando interno + externo = 180°'] },
     { id: 'ge-pol-q16', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1.25, enunciado: String.raw`Seja $ABCD$ um quadrilátero convexo cujas diagonais se intersectam em $O$.`, itens: [
       { enunciado: String.raw`(a) Prove que, se $ABCD$ é paralelogramo, então $O$ é ponto médio de $AC$ e de $BD$.`, valor: 0.5, solucao: String.raw`Como $AB \parallel CD$, os ângulos $O\hat AB = O\hat CD$ e $O\hat BA = O\hat DC$ (alternos internos). Num paralelogramo $AB = CD$ (congruência $ABC \cong CDA$ por ALA com a diagonal $AC$). Por ALA, $\triangle OAB \cong \triangle OCD$, logo $OA = OC$ e $OB = OD$.` },
       { enunciado: String.raw`(b) Prove a recíproca: se $O$ é ponto médio de ambas as diagonais, então $ABCD$ é paralelogramo.`, valor: 0.5, solucao: String.raw`$OA = OC$, $OB = OD$ e $A\hat OB = C\hat OD$ (opostos pelo vértice): por LAL, $\triangle OAB \cong \triangle OCD$, logo $O\hat AB = O\hat CD$, alternos internos iguais, e $AB \parallel CD$. Analogamente, $\triangle OBC \cong \triangle ODA$ dá $BC \parallel AD$.` },
@@ -364,7 +364,7 @@ $$\hat A + A\hat UV + A\hat VU = 180^\circ \;\Rightarrow\; \hat A + \hat B + \ha
     { id: 'ge-pol-q18', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 3, valor: 1.25, enunciado: String.raw`Seja $ABCD$ um trapézio de bases $AB = B$ e $CD = b$, com $B > b$. Sejam $M$ e $N$ os pontos médios de $AD$ e $BC$ e $P$, $Q$ os pontos médios das diagonais $AC$ e $BD$.`, itens: [
       { enunciado: String.raw`(a) Prove que $M$, $P$ e $N$ são colineares e que $MN = \dfrac{B+b}{2}$.`, valor: 0.75, solucao: String.raw`No triângulo $ADC$, $MP$ é base média: $MP \parallel DC$, $MP = b/2$. No triângulo $CAB$, $PN$ é base média: $PN \parallel AB$, $PN = B/2$. Como $AB \parallel DC$, $MP$ e $PN$ são paralelas à mesma direção e passam por $P$: são a mesma reta. Logo $M, P, N$ colineares e $MN = MP + PN = (B+b)/2$.` },
       { enunciado: String.raw`(b) Prove que $PQ = \dfrac{B-b}{2}$.`, valor: 0.5, solucao: String.raw`No triângulo $ABD$, $MQ$ é base média: $MQ \parallel AB$ e $MQ = B/2$, logo $Q$ está na reta $MN$. Como $MP = b/2 < B/2 = MQ$, $P$ fica entre $M$ e $Q$, e $PQ = MQ - MP = (B - b)/2$.` },
-    ], solucao: String.raw`Aplicação repetida do teorema da base média do triângulo e da unicidade da paralela.`, rubrica: ['(a) 0,25: base média em ADC; 0,25: base média em CAB; 0,25: colinearidade via unicidade da paralela e soma', '(b) 0,25: base média em ABD; 0,25: conclusão PQ = (B − b)/2'] },
+    ], solucao: String.raw`Aplicação repetida do teorema da base média do triângulo e da unicidade da paralela.`, rubrica: ['(a) 0,25: base média em ADC; 0,25: base média em CAB; 0,25: colinearidade via unicidade da paralela e soma', '(b) 0,25: base média em ABD; 0,25: conclusão PQ = (B�� b)/2'] },
     { id: 'ge-pol-q19', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1.0, enunciado: String.raw`Prove o teorema de Varignon: os pontos médios $M, N, P, Q$ dos lados $AB, BC, CD, DA$ de um quadrilátero qualquer $ABCD$ formam um paralelogramo. Mostre ainda que o perímetro desse paralelogramo é $AC + BD$.`, figura: svgVarignon, solucao: String.raw`No triângulo $ABC$, $MN$ é base média: $MN \parallel AC$ e $MN = AC/2$. No triângulo $ACD$, $QP \parallel AC$ e $QP = AC/2$. Assim $MN$ e $QP$ são paralelos e congruentes, logo $MNPQ$ é paralelogramo. Analogamente (triângulos $BCD$ e $ABD$) $NP = MQ = BD/2$. Perímetro: $2\cdot\frac{AC}{2} + 2\cdot\frac{BD}{2} = AC + BD$.`, rubrica: ['0,25: base média em ABC', '0,25: base média em ACD', '0,25: conclusão de paralelogramo (par de lados paralelos e congruentes)', '0,25: cálculo do perímetro'] },
   ],
 };

@@ -43,7 +43,7 @@ Pense numa fila infinita de dominós: o primeiro cai (base) e cada um que cai de
       md: String.raw`Prove que $1 + 3 + 5 + \cdots + (2n - 1) = n^2$ para todo $n \in \mathbb{N}$.`,
       solucao: String.raw`Seja $P(n)$: $1 + 3 + \cdots + (2n-1) = n^2$.
 
-1. **Base:** $P(1)$: $1 = 1^2$. ✓
+1. **Base:** $P(1)$: $1 = 1^2$.
 2. **Passo:** suponha $P(n)$ verdadeira (hipótese de indução). Somando o próximo ímpar, $2(n+1) - 1 = 2n + 1$, aos dois lados:
 $$1 + 3 + \cdots + (2n-1) + (2n+1) = n^2 + 2n + 1 = (n+1)^2.$$
 Isso é exatamente $P(n+1)$.
@@ -123,7 +123,7 @@ Exemplo: $\frac{1}{7}$ tem período de tamanho $6 = 7 - 1$, o máximo possível.
 $$100x - x = 245{,}4545\ldots - 2{,}4545\ldots = 243.$$
 3. Logo $99x = 243$ e $x = \frac{243}{99} = \frac{27}{11}$ (dividindo por $9$).
 
-Confira: $27 \div 11 = 2{,}4545\ldots$ ✓`,
+Confira: $27 \div 11 = 2{,}4545\ldots$`,
     },
     {
       tipo: 'exemplo',

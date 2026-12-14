@@ -1,4 +1,4 @@
-// Banco de questões INÉDITAS no estilo do ENQ (PROFMAT) — Geometria (MA13).
+// Banco de questões INÉDITAS no estilo do ENQ (PROFMAT)� Geometria (MA13).
 // Não são questões de provas reais: foram elaboradas no mesmo formato, temas e nível.
 
 // ---------- Figuras ----------
@@ -8,7 +8,7 @@ const figParalelas = `<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/s
 <g stroke="currentColor" stroke-width="2" fill="none">
 <line x1="20" y1="50" x2="380" y2="50"/><line x1="20" y1="140" x2="380" y2="140"/>
 <line x1="120" y1="185" x2="285" y2="10" stroke="var(--accent)"/>
-</g>` + T(360, 42, 'r') + T(360, 132, 's') + T(250, 72, '3x + 10°') + T(105, 130, '5x − 30°') + T(290, 22, 't') + `</svg>`;
+</g>` + T(360, 42, 'r') + T(360, 132, 's') + T(250, 72, '3x + 10°') + T(105, 130, '5x�� 30°') + T(290, 22, 't') + `</svg>`;
 
 const figBico = `<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
 <g stroke="currentColor" stroke-width="2" fill="none">
@@ -45,14 +45,14 @@ const figTales = `<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
 <line x1="20" y1="20" x2="380" y2="20"/><line x1="20" y1="80" x2="380" y2="80"/><line x1="20" y1="170" x2="380" y2="170"/>
 <line x1="80" y1="5" x2="150" y2="190" stroke="var(--accent)"/><line x1="300" y1="5" x2="230" y2="190" stroke="var(--accent)"/>
 </g>` + T(370, 14, 'a') + T(370, 74, 'b') + T(370, 164, 'c') +
-  T(48, 56, 'x + 1') + T(56, 132, '2x − 2') + T(286, 56, '6') + T(262, 132, '9') + `</svg>`;
+  T(48, 56, 'x + 1') + T(56, 132, '2x�� 2') + T(286, 56, '6') + T(262, 132, '9') + `</svg>`;
 
 const figQuadradoTriangulo = `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg">
 <g stroke="currentColor" stroke-width="2" fill="none">
 <polygon points="50,210 350,210 150,10"/>
 <rect x="110" y="90" width="120" height="120" stroke="var(--accent)"/>
 <line x1="150" y1="10" x2="150" y2="210" stroke-dasharray="4 4" stroke-width="1"/>
-</g>` + T(190, 226, '12') + T(155, 60, '8') + T(176, 155, 'ℓ') + `</svg>`;
+</g>` + T(190, 226, '12') + T(155, 60, '8') + T(176, 155, '�') + `</svg>`;
 
 const figAlturaHip = `<svg viewBox="0 0 330 200" xmlns="http://www.w3.org/2000/svg">
 <g stroke="currentColor" stroke-width="2" fill="none">
@@ -72,7 +72,7 @@ const figTangenteComum = `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/20
 <line x1="196" y1="148" x2="196" y2="180" stroke-dasharray="4 4" stroke-width="1"/>
 </g>
 <circle cx="100" cy="108" r="3" fill="currentColor"/><circle cx="196" cy="148" r="3" fill="currentColor"/>` +
-  T(86, 104, 'O') + T(202, 144, 'O′') + T(94, 196, 'T') + T(192, 196, 'T′') + `</svg>`;
+  T(86, 104, 'O') + T(202, 144, 'O��') + T(94, 196, 'T') + T(192, 196, 'T��') + `</svg>`;
 
 const figTangentes = `<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
 <g stroke="currentColor" stroke-width="2" fill="none">
@@ -148,7 +148,7 @@ const figTetraedro = `<svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/s
 
 // ---------- Questões ----------
 export default [
-  // ===================== MÓDULO 1 — ÂNGULOS =====================
+  // ===================== M�DULO 1� ÂNGULOS =====================
   {
     id: 'ge-enq-001', modulo: 'angulos', tipo: 'mc', categoria: 'calculo', dificuldade: 1, valor: 1,
     enunciado: String.raw`Na figura, as retas $r$ e $s$ são paralelas e $t$ é uma transversal. Os ângulos indicados, de medidas $3x+10^\circ$ e $5x-30^\circ$, são alternos internos. A medida do ângulo **obtuso** formado por $t$ e $r$ é:`,
@@ -213,7 +213,7 @@ export default [
     solucao: String.raw`Questão típica de "perseguição de ângulos": o segredo é usar duas vezes o teorema do ângulo externo, em triângulos diferentes que compartilham o vértice $C$.`,
   },
 
-  // ===================== MÓDULO 2 — CONGRUÊNCIA =====================
+  // ===================== M�DULO 2� CONGRUÊNCIA =====================
   {
     id: 'ge-enq-007', modulo: 'congruencia', tipo: 'mc', categoria: 'conceito', dificuldade: 1, valor: 1,
     enunciado: String.raw`Dois triângulos têm dois lados respectivamente congruentes e mais um par de elementos correspondentes congruentes. Qual das condições abaixo **não** garante, por si só, que os triângulos sejam congruentes?`,
@@ -225,7 +225,7 @@ export default [
       String.raw`O ângulo oposto ao **maior** dos dois lados dados é congruente.`,
     ],
     correta: 2,
-    solucao: String.raw`LAL e LLL são casos de congruência. O caso "hipotenusa–cateto" e o caso LLA com o ângulo oposto ao maior dos dois lados são válidos (a construção é única). Em geral, porém, LLA admite dois triângulos não congruentes: fixados $AB$ e o ângulo $\hat A$, a circunferência de centro $B$ e raio $BC$ pode cortar a outra semirreta em dois pontos.`,
+    solucao: String.raw`LAL e LLL são casos de congruência. O caso "hipotenusa�cateto" e o caso LLA com o ângulo oposto ao maior dos dois lados são válidos (a construção é única). Em geral, porém, LLA admite dois triângulos não congruentes: fixados $AB$ e o ângulo $\hat A$, a circunferência de centro $B$ e raio $BC$ pode cortar a outra semirreta em dois pontos.`,
   },
   {
     id: 'ge-enq-008', modulo: 'congruencia', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1.25,
@@ -280,9 +280,9 @@ export default [
     opcoes: ['$6$', '$7$', '$8$', '$9$', '$10$'],
     correta: 2,
     solucao: String.raw`Procuramos $a \le b \le c$ inteiros com $a+b+c = 20$ e $a + b > c$, isto é, $c < 10$. Como $c \ge 20/3$, temos $c \in \{7, 8, 9\}$.
-- $c = 9$: $a + b = 11$, $a \le b \le 9$: $(2,9),(3,8),(4,7),(5,6)$ → 4.
-- $c = 8$: $a + b = 12$, $b \le 8$: $(4,8),(5,7),(6,6)$ → 3.
-- $c = 7$: $a + b = 13$, $b \le 7$: $(6,7)$ → 1.
+- $c = 9$: $a + b = 11$, $a \le b \le 9$: $(2,9),(3,8),(4,7),(5,6)$�� 4.
+- $c = 8$: $a + b = 12$, $b \le 8$: $(4,8),(5,7),(6,6)$�� 3.
+- $c = 7$: $a + b = 13$, $b \le 7$: $(6,7)$�� 1.
 
 Total: $4 + 3 + 1 = 8$ (por LLL, triplas distintas dão triângulos não congruentes).`,
   },
@@ -304,7 +304,7 @@ Total: $4 + 3 + 1 = 8$ (por LLL, triplas distintas dão triângulos não congrue
     solucao: String.raw`"Duplicar a mediana" é uma construção clássica: transforma uma informação sobre a mediana em uma informação sobre um triângulo com lados conhecidos.`,
   },
 
-  // ===================== MÓDULO 3 — POLÍGONOS =====================
+  // ===================== M�DULO 3� POLÍGONOS =====================
   {
     id: 'ge-enq-013', modulo: 'poligonos', tipo: 'mc', categoria: 'calculo', dificuldade: 1, valor: 1,
     enunciado: String.raw`Cada ângulo interno de um polígono regular mede $150^\circ$. O número de diagonais desse polígono é:`,
@@ -368,7 +368,7 @@ Total: $4 + 3 + 1 = 8$ (por LLL, triplas distintas dão triângulos não congrue
     solucao: String.raw`A diagonal menor $AC$ é a base do triângulo isósceles $ABC$ com $AB = BC = 4$ e $\hat B = 120^\circ$. Pela lei dos cossenos, $AC^2 = 16 + 16 - 2\cdot 16 \cos 120^\circ = 32 + 16 = 48$, logo $AC = 4\sqrt3$. (Alternativamente: $AC$ é o dobro da altura de um triângulo equilátero de lado $4$, ou seja, $2 \cdot 2\sqrt 3$.)`,
   },
 
-  // ===================== MÓDULO 4 — SEMELHANÇA =====================
+  // ===================== M�DULO 4� SEMELHANÇA =====================
   {
     id: 'ge-enq-019', modulo: 'semelhanca', tipo: 'mc', categoria: 'calculo', dificuldade: 1, valor: 1,
     enunciado: String.raw`Na figura, as retas $a$, $b$ e $c$ são paralelas e cortam duas transversais. As medidas dos segmentos estão indicadas. O valor de $x$ é:`,
@@ -432,7 +432,7 @@ Total: $4 + 3 + 1 = 8$ (por LLL, triplas distintas dão triângulos não congrue
     solucao: String.raw`A razão entre áreas é o quadrado da razão de semelhança: $k^2 = \frac9{16} \Rightarrow k = \frac34$. Perímetros estão na razão $k$: $\frac{30}{P} = \frac34 \Rightarrow P = 40$ cm.`,
   },
 
-  // ===================== MÓDULO 5 — TRIÂNGULO RETÂNGULO =====================
+  // ===================== M�DULO 5� TRIÂNGULO RETÂNGULO =====================
   {
     id: 'ge-enq-025', modulo: 'triangulo-retangulo', tipo: 'mc', categoria: 'calculo', dificuldade: 1, valor: 1,
     enunciado: String.raw`No triângulo $ABC$, retângulo em $A$, a altura $AH$ divide a hipotenusa em segmentos $BH = 9$ e $HC = 16$. O perímetro do triângulo é:`,
@@ -496,7 +496,7 @@ Total: $4 + 3 + 1 = 8$ (por LLL, triplas distintas dão triângulos não congrue
     solucao: String.raw`As relações métricas saem todas das três semelhanças entre $ABC$, $HBA$ e $HAC$.`,
   },
 
-  // ===================== MÓDULO 6 — TRIGONOMETRIA =====================
+  // ===================== M�DULO 6� TRIGONOMETRIA =====================
   {
     id: 'ge-enq-031', modulo: 'trigonometria', tipo: 'mc', categoria: 'calculo', dificuldade: 1, valor: 1,
     enunciado: String.raw`Em um triângulo, dois lados medem $5$ e $8$ e o ângulo entre eles mede $60^\circ$. O terceiro lado mede:`,
@@ -554,11 +554,11 @@ Total: $4 + 3 + 1 = 8$ (por LLL, triplas distintas dão triângulos não congrue
         solucao: String.raw`$2R = \frac{2\sqrt2}{\operatorname{sen}45^\circ} = \frac{2\sqrt2}{\sqrt2/2} = 4$, logo $R = 2$. $b = 2R\operatorname{sen}60^\circ = 2\sqrt3$. $\hat C = 75^\circ$ e $\operatorname{sen}75^\circ = \operatorname{sen}45^\circ\cos30^\circ + \cos45^\circ\operatorname{sen}30^\circ = \frac{\sqrt6+\sqrt2}{4}$, de modo que $c = 4\cdot\frac{\sqrt6 + \sqrt2}{4} = \sqrt6+\sqrt2$.`,
       },
     ],
-    rubrica: ['0,25: constrói o diâmetro por um vértice', '0,25: justifica a igualdade de ângulos inscritos e o ângulo reto', '0,25: conclui', '0,5: (b) R = 2, b = 2√3, c = √6 + √2'],
+    rubrica: ['0,25: constrói o diâmetro por um vértice', '0,25: justifica a igualdade de ângulos inscritos e o ângulo reto', '0,25: conclui', '0,5: (b) R = 2, b = 2��3, c =��6 +��2'],
     solucao: String.raw`A lei dos senos estendida liga trigonometria e círculo; o caso obtuso é análogo, usando $\angle BDC = 180^\circ - \hat A$.`,
   },
 
-  // ===================== MÓDULO 7 — CÍRCULO =====================
+  // ===================== M�DULO 7� CÍRCULO =====================
   {
     id: 'ge-enq-037', modulo: 'circulo', tipo: 'mc', categoria: 'calculo', dificuldade: 1, valor: 1,
     enunciado: String.raw`Na figura, $PA$ e $PB$ são tangentes à circunferência de centro $O$ nos pontos $A$ e $B$, e $\angle AOB = 100^\circ$. A medida de $\angle APB$ é:`,
@@ -638,7 +638,7 @@ Total: $4 + 3 + 1 = 8$ (por LLL, triplas distintas dão triângulos não congrue
     solucao: String.raw`Os segmentos tangentes traçados de um mesmo ponto exterior são congruentes. Chamando de $x, y, z, w$ os segmentos tangentes a partir de $A, B, C, D$: $AB = x + y$, $BC = y + z$, $CD = z + w$, $DA = w + x$. Logo $AB + CD = BC + DA$ (Teorema de Pitot): $7 + 12 = 9 + AD \Rightarrow AD = 10$.`,
   },
 
-  // ===================== MÓDULO 8 — PONTOS NOTÁVEIS =====================
+  // ===================== M�DULO 8� PONTOS NOTÁVEIS =====================
   {
     id: 'ge-enq-044', modulo: 'pontos-notaveis', tipo: 'mc', categoria: 'calculo', dificuldade: 1, valor: 1,
     enunciado: String.raw`No triângulo $ABC$ da figura, $AB = 6$, $AC = 9$ e $BC = 10$. A bissetriz interna do ângulo $\hat A$ corta $BC$ em $D$. A medida de $BD$ é:`,
@@ -660,7 +660,7 @@ Total: $4 + 3 + 1 = 8$ (por LLL, triplas distintas dão triângulos não congrue
     itens: [
       {
         enunciado: String.raw`(a) Prove que um ponto $P$ interior a um ângulo $\angle XOY$ está na bissetriz desse ângulo se, e somente se, é equidistante das retas $OX$ e $OY$.`, valor: 0.75,
-        solucao: String.raw`Sejam $E$ e $F$ os pés das perpendiculares de $P$ a $OX$ e $OY$. ($\Rightarrow$) Se $P$ está na bissetriz, os triângulos retângulos $OEP$ e $OFP$ têm hipotenusa $OP$ comum e $\angle EOP = \angle FOP$; pelo caso LAAo (ou hipotenusa e ângulo agudo), são congruentes e $PE = PF$. ($\Leftarrow$) Se $PE = PF$, os triângulos retângulos $OEP$ e $OFP$ têm hipotenusa comum e um cateto congruente; pelo caso hipotenusa–cateto, são congruentes e $\angle EOP = \angle FOP$, logo $OP$ é a bissetriz.`,
+        solucao: String.raw`Sejam $E$ e $F$ os pés das perpendiculares de $P$ a $OX$ e $OY$. ($\Rightarrow$) Se $P$ está na bissetriz, os triângulos retângulos $OEP$ e $OFP$ têm hipotenusa $OP$ comum e $\angle EOP = \angle FOP$; pelo caso LAAo (ou hipotenusa e ângulo agudo), são congruentes e $PE = PF$. ($\Leftarrow$) Se $PE = PF$, os triângulos retângulos $OEP$ e $OFP$ têm hipotenusa comum e um cateto congruente; pelo caso hipotenusa�cateto, são congruentes e $\angle EOP = \angle FOP$, logo $OP$ é a bissetriz.`,
       },
       {
         enunciado: String.raw`(b) Conclua que as três bissetrizes internas de um triângulo concorrem em um ponto $I$, centro de uma circunferência tangente aos três lados.`, valor: 0.5,
@@ -701,7 +701,7 @@ Total: $4 + 3 + 1 = 8$ (por LLL, triplas distintas dão triângulos não congrue
     solucao: String.raw`Sejam $E \in AC$ e $F \in AB$ os pés das alturas por $B$ e $C$. No quadrilátero $AFHE$, os ângulos em $E$ e $F$ são retos, logo $\angle FHE = 360^\circ - 90^\circ - 90^\circ - 70^\circ = 110^\circ$. Como $\angle BHC$ e $\angle FHE$ são opostos pelo vértice, $\angle BHC = 110^\circ = 180^\circ - \hat A$.`,
   },
 
-  // ===================== MÓDULO 9 — ÁREAS =====================
+  // ===================== M�DULO 9� ÁREAS =====================
   {
     id: 'ge-enq-050', modulo: 'areas', tipo: 'mc', categoria: 'calculo', dificuldade: 2, valor: 1,
     enunciado: String.raw`Os lados de um triângulo medem $13$, $14$ e $15$. O raio da circunferência inscrita nesse triângulo mede:`,
@@ -776,7 +776,7 @@ Total: $4 + 3 + 1 = 8$ (por LLL, triplas distintas dão triângulos não congrue
     solucao: String.raw`Consequência: $[GBC] = [GCA] = [GAB] = \frac{S}{3}$, e daí também se prova que $AG = 2\,GM_a$.`,
   },
 
-  // ===================== MÓDULO 10 — POLIEDROS =====================
+  // ===================== M�DULO 10� POLIEDROS =====================
   {
     id: 'ge-enq-057', modulo: 'poliedros', tipo: 'mc', categoria: 'calculo', dificuldade: 1, valor: 1,
     enunciado: String.raw`Uma bola de futebol clássica é modelada por um poliedro convexo com $12$ faces pentagonais e $20$ faces hexagonais. O número de vértices desse poliedro é:`,
@@ -836,14 +836,14 @@ Total: $4 + 3 + 1 = 8$ (por LLL, triplas distintas dão triângulos não congrue
       },
       {
         enunciado: String.raw`(b) Um poliedro convexo tem $8$ faces triangulares e $6$ faces quadradas. Calcule $A$, $V$ e $S$, e confira $S$ somando diretamente os ângulos das faces.`, valor: 0.5,
-        solucao: String.raw`$2A = 8\cdot 3 + 6\cdot 4 = 48 \Rightarrow A = 24$; $F = 14$; $V = 2 + A - F = 12$. Pela fórmula, $S = 360^\circ\cdot 10 = 3600^\circ$. Diretamente: $8\cdot 180^\circ + 6\cdot 360^\circ = 1440^\circ + 2160^\circ = 3600^\circ$. ✓ (É o cuboctaedro.)`,
+        solucao: String.raw`$2A = 8\cdot 3 + 6\cdot 4 = 48 \Rightarrow A = 24$; $F = 14$; $V = 2 + A - F = 12$. Pela fórmula, $S = 360^\circ\cdot 10 = 3600^\circ$. Diretamente: $8\cdot 180^\circ + 6\cdot 360^\circ = 1440^\circ + 2160^\circ = 3600^\circ$. (É o cuboctaedro.)`,
       },
     ],
     rubrica: ['0,25: soma dos ângulos de cada face', '0,25: dupla contagem das arestas', '0,25: uso de Euler', '0,5: (b) A = 24, V = 12, S = 3600° conferido'],
     solucao: String.raw`A fórmula $S = 360^\circ(V-2)$ é equivalente à relação de Euler, dada a dupla contagem.`,
   },
 
-  // ===================== MÓDULO 11 — VOLUMES =====================
+  // ===================== M�DULO 11� VOLUMES =====================
   {
     id: 'ge-enq-063', modulo: 'volumes', tipo: 'mc', categoria: 'calculo', dificuldade: 1, valor: 1,
     enunciado: String.raw`Um cone circular reto tem raio da base $3$ cm e altura $4$ cm (figura). Sua área lateral é:`,

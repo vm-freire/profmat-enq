@@ -113,7 +113,7 @@ O widget também mostra a curva refletida em torno da reta $y = x$ — guarde es
     {
       tipo: 'exemplo', titulo: 'Exemplo 1 — equações exponenciais',
       md: String.raw`Resolva: (a) $4^{x+1} = 8^{x}$; (b) $9^x - 4 \cdot 3^x + 3 = 0$.`,
-      solucao: String.raw`**(a) Mesma base.** $4^{x+1} = 2^{2x+2}$ e $8^x = 2^{3x}$. Como $2^t$ é injetora, $2x + 2 = 3x$, logo $x = 2$. Conferência: $4^3 = 64 = 8^2$. ✓
+      solucao: String.raw`**(a) Mesma base.** $4^{x+1} = 2^{2x+2}$ e $8^x = 2^{3x}$. Como $2^t$ é injetora, $2x + 2 = 3x$, logo $x = 2$. Conferência: $4^3 = 64 = 8^2$.
 
 **(b) Substituição.** Note que $9^x = (3^2)^x = (3^x)^2$. Faça $y = 3^x$ (atenção: $y > 0$):
 $$y^2 - 4y + 3 = 0 \Rightarrow y = 1 \ \text{ou} \ y = 3.$$

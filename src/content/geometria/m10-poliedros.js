@@ -1,4 +1,4 @@
-// Módulo 10 — Geometria espacial de posição e poliedros
+// Módulo 10� Geometria espacial de posição e poliedros
 const A = 'var(--accent)';
 const A2 = 'var(--accent-2)';
 
@@ -76,9 +76,9 @@ const svgSchlegel = `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/sv
     <text x="258" y="78">"esticado" no plano:</text>
     <text x="258" y="110">V = 8, A = 12</text>
     <text x="258" y="130">5 regiões (faces)</text>
-    <text x="258" y="150">V − A + regiões = 1</text>
+    <text x="258" y="150">V�� A + regiões = 1</text>
     <text x="258" y="180">+ a face retirada:</text>
-    <text x="258" y="198">8 − 12 + 6 = 2</text>
+    <text x="258" y="198">8�� 12 + 6 = 2</text>
   </g>
 </svg>`;
 
@@ -88,7 +88,7 @@ const svgVertice = `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg
   </g>
   <text x="14" y="130" fill="currentColor" font-size="12">3 triângulos:</text>
   <text x="14" y="146" fill="currentColor" font-size="12">180° &lt; 360°</text>
-  <text x="14" y="162" fill="currentColor" font-size="12">(dobra → tetraedro)</text>
+  <text x="14" y="162" fill="currentColor" font-size="12">(dobra�� tetraedro)</text>
   <g stroke="currentColor" stroke-width="1.6" fill="${A2}" fill-opacity="0.18">
     <polygon points="260,100 235,56.7 185,56.7 160,100 185,143.3 235,143.3"/>
   </g>
@@ -96,7 +96,7 @@ const svgVertice = `<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg
     <line x1="160" y1="100" x2="260" y2="100"/><line x1="185" y1="56.7" x2="235" y2="143.3"/><line x1="235" y1="56.7" x2="185" y2="143.3"/>
   </g>
   <text x="160" y="170" fill="currentColor" font-size="12">6 triângulos: 360°</text>
-  <text x="160" y="186" fill="currentColor" font-size="12">fica plano — não fecha</text>
+  <text x="160" y="186" fill="currentColor" font-size="12">fica plano� não fecha</text>
   <g stroke="currentColor" stroke-width="1.6" fill="${A}" fill-opacity="0.18">
     <polygon points="350,100 395,100 395,55 350,55"/><polygon points="350,100 350,55 305,55 305,100"/><polygon points="350,100 305,100 305,145 350,145"/>
   </g>
@@ -115,13 +115,13 @@ export default {
     'Aplicar o critério de perpendicularidade entre reta e plano',
     'Calcular ângulos e distâncias entre retas reversas em sólidos simples',
     'Contar vértices, arestas e faces usando 2A = soma dos lados das faces = soma dos graus',
-    'Demonstrar e aplicar a relação de Euler V − A + F = 2',
+    'Demonstrar e aplicar a relação de Euler V�� A + F = 2',
     'Provar que existem exatamente cinco poliedros regulares',
   ],
   secoes: [
     { tipo: 'texto', titulo: 'Saindo do papel', md: String.raw`Até agora vivemos num plano, o da folha. Agora vamos para o **espaço**: o mundo onde existem caixas, dados, pirâmides e bolas de futebol.
 
-Os personagens continuam os mesmos — **ponto**, **reta** e **plano** — e não são definidos (são *conceitos primitivos*). O que muda é que agora há espaço para eles se "desencontrarem". No plano, duas retas ou se cortam ou são paralelas. No espaço aparece uma terceira possibilidade, que é o coração da geometria de posição: retas que **não se cortam e não são paralelas**.
+Os personagens continuam os mesmos� **ponto**, **reta** e **plano**� e não são definidos (são *conceitos primitivos*). O que muda é que agora há espaço para eles se "desencontrarem". No plano, duas retas ou se cortam ou são paralelas. No espaço aparece uma terceira possibilidade, que é o coração da geometria de posição: retas que **não se cortam e não são paralelas**.
 
 Algumas regras básicas (postulados) que usaremos o tempo todo:
 
@@ -136,7 +136,7 @@ Algumas regras básicas (postulados) que usaremos o tempo todo:
 - duas retas **concorrentes**;
 - duas retas **paralelas distintas**.
 
-Os três últimos casos se reduzem ao primeiro: basta escolher três pontos não colineares nas figuras dadas. Uma mesa de três pernas nunca balança — três pontos sempre estão num plano! Com quatro pernas, pode balançar.` },
+Os três últimos casos se reduzem ao primeiro: basta escolher três pontos não colineares nas figuras dadas. Uma mesa de três pernas nunca balança� três pontos sempre estão num plano! Com quatro pernas, pode balançar.` },
     { tipo: 'definicao', titulo: 'Posições relativas de duas retas', md: String.raw`Duas retas distintas $r$ e $s$ no espaço podem ser:
 
 - **concorrentes:** têm exatamente um ponto em comum (logo, são coplanares);
@@ -157,17 +157,17 @@ Critério útil: se $r$ não está em $\alpha$ e é paralela a alguma reta de $\
     { tipo: 'definicao', titulo: 'Reta perpendicular a um plano', md: String.raw`Uma reta $r$ que corta o plano $\alpha$ no ponto $P$ é **perpendicular** a $\alpha$ quando é perpendicular a **todas** as retas de $\alpha$ que passam por $P$ (e, portanto, ortogonal a todas as retas de $\alpha$).
 
 Verificar "todas" parece impossível... e é aí que entra o teorema abaixo: **bastam duas**.` },
-    { tipo: 'teorema', titulo: 'Critério de perpendicularidade reta–plano', md: String.raw`Se uma reta $r$ é perpendicular a **duas retas concorrentes** $s$ e $t$ de um plano $\alpha$, no ponto $P$ em que elas se cortam, então $r$ é perpendicular a $\alpha$.`, prova: String.raw`Seja $u$ uma reta qualquer de $\alpha$ passando por $P$. Queremos $r \perp u$.
+    { tipo: 'teorema', titulo: 'Critério de perpendicularidade reta�plano', md: String.raw`Se uma reta $r$ é perpendicular a **duas retas concorrentes** $s$ e $t$ de um plano $\alpha$, no ponto $P$ em que elas se cortam, então $r$ é perpendicular a $\alpha$.`, prova: String.raw`Seja $u$ uma reta qualquer de $\alpha$ passando por $P$. Queremos $r \perp u$.
 
-**Passo 1 — dois pontos simétricos.** Tome em $r$ pontos $X$ e $X'$ em lados opostos de $\alpha$ com $PX = PX'$.
+**Passo 1� dois pontos simétricos.** Tome em $r$ pontos $X$ e $X'$ em lados opostos de $\alpha$ com $PX = PX'$.
 
-**Passo 2 — uma reta auxiliar.** Trace em $\alpha$ uma reta que não passe por $P$ e corte $s$, $t$, $u$ em $S$, $T$, $U$.
+**Passo 2� uma reta auxiliar.** Trace em $\alpha$ uma reta que não passe por $P$ e corte $s$, $t$, $u$ em $S$, $T$, $U$.
 
-**Passo 3 — mediatrizes.** No plano de $r$ e $s$, a reta $s$ é perpendicular a $XX'$ no seu ponto médio $P$: é a mediatriz. Logo $SX = SX'$. Do mesmo modo, $TX = TX'$.
+**Passo 3� mediatrizes.** No plano de $r$ e $s$, a reta $s$ é perpendicular a $XX'$ no seu ponto médio $P$: é a mediatriz. Logo $SX = SX'$. Do mesmo modo, $TX = TX'$.
 
-**Passo 4 — congruências.** Os triângulos $XST$ e $X'ST$ são congruentes (LLL: $ST$ comum). Daí $\angle XSU = \angle X'SU$. Então $XSU \cong X'SU$ (LAL: $SX = SX'$, ângulo igual, $SU$ comum), o que dá $UX = UX'$.
+**Passo 4� congruências.** Os triângulos $XST$ e $X'ST$ são congruentes (LLL: $ST$ comum). Daí $\angle XSU = \angle X'SU$. Então $XSU \cong X'SU$ (LAL: $SX = SX'$, ângulo igual, $SU$ comum), o que dá $UX = UX'$.
 
-**Passo 5 — conclusão.** $U$ é equidistante de $X$ e $X'$, logo o triângulo $XUX'$ é isósceles e a mediana $UP$ é também altura: $UP \perp XX'$, ou seja, $u \perp r$. Como $u$ era qualquer, $r \perp \alpha$.
+**Passo 5� conclusão.** $U$ é equidistante de $X$ e $X'$, logo o triângulo $XUX'$ é isósceles e a mediana $UP$ é também altura: $UP \perp XX'$, ou seja, $u \perp r$. Como $u$ era qualquer, $r \perp \alpha$.
 
 **Comentário:** a ideia é trocar "perpendicular" por "equidistante de dois pontos simétricos", que se propaga por congruência.` },
     { tipo: 'figura', svg: svgPerpPlano, legenda: 'Se r é perpendicular às retas concorrentes s e t do plano α (em P), então r é perpendicular a toda reta de α.' },
@@ -175,7 +175,7 @@ Verificar "todas" parece impossível... e é aí que entra o teorema abaixo: **b
 - **Distância de ponto a plano:** comprimento do segmento perpendicular do ponto ao plano.
 - **Distância entre retas reversas:** comprimento do segmento da **perpendicular comum** (o único segmento que é perpendicular às duas).
 - **Diedro:** figura formada por dois semiplanos de mesma origem (a aresta). Sua medida é o ângulo entre duas semirretas, uma em cada face, perpendiculares à aresta no mesmo ponto.` },
-    { tipo: 'exemplo', titulo: 'Exemplo 1 — Ângulo e distância entre reversas no cubo', md: String.raw`No cubo $ABCDEFGH$ de aresta $a$ (base $ABCD$, com $E$ sobre $A$, $F$ sobre $B$ etc.):
+    { tipo: 'exemplo', titulo: 'Exemplo 1� Ângulo e distância entre reversas no cubo', md: String.raw`No cubo $ABCDEFGH$ de aresta $a$ (base $ABCD$, com $E$ sobre $A$, $F$ sobre $B$ etc.):
 
 (a) calcule o ângulo entre as retas reversas $AF$ e $BG$;
 (b) calcule a distância entre as retas reversas $AB$ e $CG$.`, solucao: String.raw`**(a)** Precisamos de uma paralela a $BG$ passando por um ponto de $AF$. Note que $BG$ e $AH$ são diagonais de faces opostas ($BCGF$ e $ADHE$) e são paralelas (o quadrilátero $ABGH$ é um retângulo). Logo o ângulo pedido é $\angle FAH$.
@@ -188,7 +188,7 @@ O triângulo $AFH$ tem os três lados iguais a diagonais de faces: $AF = FH = AH
 - duas faces com uma aresta comum não estão no mesmo plano.
 
 Os vértices das faces são os **vértices** do poliedro. Usaremos sempre a notação brasileira:
-$$V = \text{nº de vértices},\quad A = \text{nº de arestas},\quad F = \text{nº de faces}.$$
+$$V = \text{número de vértices},\quad A = \text{número de arestas},\quad F = \text{número de faces}.$$
 
 O poliedro é **convexo** quando, para cada face, o poliedro inteiro fica de um mesmo lado do plano dessa face (equivalentemente: o segmento que liga dois pontos quaisquer do sólido fica dentro dele). Cubos, pirâmides e prismas de base convexa são convexos.` },
     { tipo: 'figura', svg: svgPrismaPiramide, legenda: 'Prisma triangular (V = 6, A = 9, F = 5) e pirâmide quadrangular (V = 5, A = 8, F = 5). Arestas escondidas tracejadas.' },
@@ -198,35 +198,35 @@ Como toda face tem pelo menos 3 lados e todo vértice tem grau pelo menos 3: $$2
 
 **Vértices.** Some os graus de todos os vértices. Cada aresta tem dois extremos, então também foi contada duas vezes: a soma é $2A$.
 
-As desigualdades seguem porque cada parcela é pelo menos $3$ vezes o número de faces (ou vértices) correspondentes. Essa técnica, contar a mesma coisa de dois jeitos, é a **contagem dupla** — ferramenta número 1 em problemas de poliedros.` },
-    { tipo: 'exemplo', titulo: 'Exemplo 2 — A bola de futebol', md: String.raw`A bola de futebol clássica é um poliedro convexo com $12$ faces pentagonais e $20$ hexagonais, e em cada vértice chegam $3$ arestas. Calcule $V$, $A$ e $F$.`, solucao: String.raw`**Faces:** $F = 12 + 20 = 32$.
+As desigualdades seguem porque cada parcela é pelo menos $3$ vezes o número de faces (ou vértices) correspondentes. Essa técnica, contar a mesma coisa de dois jeitos, é a **contagem dupla**� ferramenta número 1 em problemas de poliedros.` },
+    { tipo: 'exemplo', titulo: 'Exemplo 2� A bola de futebol', md: String.raw`A bola de futebol clássica é um poliedro convexo com $12$ faces pentagonais e $20$ hexagonais, e em cada vértice chegam $3$ arestas. Calcule $V$, $A$ e $F$.`, solucao: String.raw`**Faces:** $F = 12 + 20 = 32$.
 
 **Arestas (contagem pelas faces):** $2A = 5\cdot12 + 6\cdot20 = 60 + 120 = 180$, logo $A = 90$.
 
 **Vértices (contagem pelos graus):** $3V = 2A = 180$, logo $V = 60$.
 
-**Conferência:** $V - A + F = 60 - 90 + 32 = 2$. Esse "2" não é coincidência — é a relação de Euler, a seguir.` },
+**Conferência:** $V - A + F = 60 - 90 + 32 = 2$. Esse "2" não é coincidência� é a relação de Euler, a seguir.` },
     { tipo: 'teorema', titulo: 'Relação de Euler', md: String.raw`Para todo poliedro convexo, $$V - A + F = 2.$$`, prova: String.raw`Esboço da prova de Cauchy (as ideias principais, como cobradas no ENQ):
 
-**Passo 1 — achatar.** Retire uma face do poliedro e "estique" o resto sobre um plano (pense no poliedro feito de borracha, olhado bem de perto através da face retirada). Obtemos uma rede plana com os mesmos $V$ vértices e $A$ arestas, e $F - 1$ regiões (polígonos). Basta provar que nessa rede $$V - A + (F-1) = 1.$$
+**Passo 1� achatar.** Retire uma face do poliedro e "estique" o resto sobre um plano (pense no poliedro feito de borracha, olhado bem de perto através da face retirada). Obtemos uma rede plana com os mesmos $V$ vértices e $A$ arestas, e $F - 1$ regiões (polígonos). Basta provar que nessa rede $$V - A + (F-1) = 1.$$
 
-**Passo 2 — triangular.** Trace diagonais nos polígonos que não são triângulos. Cada diagonal aumenta $A$ em $1$ e o número de regiões em $1$: a expressão $V - A + F'$ não muda.
+**Passo 2� triangular.** Trace diagonais nos polígonos que não são triângulos. Cada diagonal aumenta $A$ em $1$ e o número de regiões em $1$: a expressão $V - A + F'$ não muda.
 
-**Passo 3 — desmontar pela borda.** Retire, um a um, triângulos da borda. Há dois tipos:
+**Passo 3� desmontar pela borda.** Retire, um a um, triângulos da borda. Há dois tipos:
 - triângulo com **uma** aresta na borda: somem $1$ aresta e $1$ região ($V - A + F'$ não muda);
 - triângulo com **duas** arestas na borda: somem $1$ vértice, $2$ arestas e $1$ região (de novo, $-1 + 2 - 1 = 0$).
 
 Escolhendo a ordem com cuidado (sempre um triângulo cuja remoção não desconecta a rede), chegamos a um único triângulo, para o qual $3 - 3 + 1 = 1$.
 
 Como a expressão nunca mudou, ela valia $1$ desde o começo. Somando a face retirada: $V - A + F = 2$.` },
-    { tipo: 'figura', svg: svgSchlegel, legenda: 'O primeiro passo da prova de Cauchy: o cubo, sem uma face, vira uma rede plana com V − A + (F − 1) = 1.' },
+    { tipo: 'figura', svg: svgSchlegel, legenda: 'O primeiro passo da prova de Cauchy: o cubo, sem uma face, vira uma rede plana com V�� A + (F�� 1) = 1.' },
     { tipo: 'widget', widget: 'PoliedrosEuler' },
     { tipo: 'quiz', pergunta: String.raw`Um poliedro convexo tem $20$ faces, todas triangulares. Quantos vértices ele tem?`, opcoes: [String.raw`$10$`, String.raw`$12$`, String.raw`$20$`, String.raw`$30$`], correta: 1, explicacao: String.raw`$2A = 3\cdot20 = 60$, logo $A = 30$. Euler: $V = 2 + A - F = 2 + 30 - 20 = 12$. (É o icosaedro.)` },
     { tipo: 'teorema', titulo: 'Soma dos ângulos das faces', md: String.raw`Num poliedro convexo com $V$ vértices, a soma dos ângulos internos de **todas** as faces é $$S = (V - 2)\cdot 360^\circ.$$`, prova: String.raw`Uma face com $n_i$ lados tem soma de ângulos $(n_i - 2)\cdot180^\circ$. Somando sobre as $F$ faces:
 $$S = 180^\circ\Big(\sum n_i - 2F\Big) = 180^\circ(2A - 2F) = 360^\circ(A - F),$$
 usando $\sum n_i = 2A$. Por Euler, $A - F = V - 2$. Logo $S = 360^\circ(V-2)$.
 
-**Verificação:** cubo: $6$ faces com $360^\circ$ cada $= 2160^\circ = 360^\circ\cdot(8 - 2)$. ✓` },
+**Verificação:** cubo: $6$ faces com $360^\circ$ cada $= 2160^\circ = 360^\circ\cdot(8 - 2)$.` },
     { tipo: 'atencao', md: String.raw`Cuidados com Euler:
 - A relação vale para poliedros **convexos** (e para os "sem buracos"). Um poliedro em forma de moldura de quadro (com um furo) tem $V - A + F = 0$.
 - Nem todo terno $(V, A, F)$ com $V - A + F = 2$ corresponde a um poliedro! É preciso também $2A \ge 3F$ e $2A \ge 3V$. Por exemplo, $(V, A, F) = (3, 3, 2)$ satisfaz Euler, mas não existe poliedro assim.` },
@@ -235,18 +235,18 @@ usando $\sum n_i = 2A$. Por Euler, $A - F = V - 2$. Logo $S = 360^\circ(V-2)$.
 - em todos os vértices concorre o mesmo número $q$ de arestas.
 
 Os cinco poliedros regulares são: **tetraedro** $(p,q) = (3,3)$, **hexaedro/cubo** $(4,3)$, **octaedro** $(3,4)$, **dodecaedro** $(5,3)$ e **icosaedro** $(3,5)$.` },
-    { tipo: 'figura', svg: svgVertice, legenda: 'Em torno de um vértice, a soma dos ângulos das faces precisa ser menor que 360° — senão a "tampa" fica plana e não fecha um sólido.' },
-    { tipo: 'teorema', titulo: 'Existem exatamente cinco poliedros regulares', md: String.raw`Os únicos pares possíveis $(p, q)$ são $(3,3)$, $(3,4)$, $(4,3)$, $(3,5)$ e $(5,3)$.`, prova: String.raw`**Prova 1 — pelos ângulos.** Em cada vértice chegam $q \ge 3$ faces, cada uma com ângulo interno $\frac{(p-2)180^\circ}{p}$. Para o vértice "fechar" no espaço, a soma deve ser **menor** que $360^\circ$:
+    { tipo: 'figura', svg: svgVertice, legenda: 'Em torno de um vértice, a soma dos ângulos das faces precisa ser menor que 360°� senão a "tampa" fica plana e não fecha um sólido.' },
+    { tipo: 'teorema', titulo: 'Existem exatamente cinco poliedros regulares', md: String.raw`Os únicos pares possíveis $(p, q)$ são $(3,3)$, $(3,4)$, $(4,3)$, $(3,5)$ e $(5,3)$.`, prova: String.raw`**Prova 1� pelos ângulos.** Em cada vértice chegam $q \ge 3$ faces, cada uma com ângulo interno $\frac{(p-2)180^\circ}{p}$. Para o vértice "fechar" no espaço, a soma deve ser **menor** que $360^\circ$:
 $$q\cdot\frac{(p-2)180^\circ}{p} < 360^\circ \iff q(p-2) < 2p \iff (p-2)(q-2) < 4.$$
 Com $p, q \ge 3$, os fatores $p - 2$ e $q - 2$ são inteiros $\ge 1$ com produto $< 4$: as possibilidades são $1\cdot1$, $1\cdot2$, $2\cdot1$, $1\cdot3$, $3\cdot1$, ou seja, os cinco pares listados.
 
-**Prova 2 — por Euler.** Contagem dupla: $pF = 2A$ e $qV = 2A$. Substituindo em $V - A + F = 2$:
+**Prova 2� por Euler.** Contagem dupla: $pF = 2A$ e $qV = 2A$. Substituindo em $V - A + F = 2$:
 $$\frac{2A}{q} - A + \frac{2A}{p} = 2 \iff \frac1p + \frac1q = \frac12 + \frac1A > \frac12.$$
 Se $p, q \ge 4$, então $\frac1p + \frac1q \le \frac12$: impossível. Logo $p = 3$ ou $q = 3$; e com um deles igual a $3$, o outro precisa satisfazer $\frac1x > \frac16$, isto é, $x \in \{3, 4, 5\}$.
 
 Além disso, a relação dá $A = \frac{2pq}{2p + 2q - pq}$, de onde saem $V$ e $F$. A existência dos cinco é mostrada construindo-os (o que os gregos já faziam).` },
     { tipo: 'widget', widget: 'PlatonicosCondicao' },
-    { tipo: 'exemplo', titulo: 'Exemplo 3 — A tabela dos cinco', md: String.raw`Use $A = \frac{2pq}{2p+2q-pq}$, $F = \frac{2A}{p}$ e $V = \frac{2A}{q}$ para montar a tabela dos poliedros de Platão.`, solucao: String.raw`| Poliedro | $(p,q)$ | $V$ | $A$ | $F$ |
+    { tipo: 'exemplo', titulo: 'Exemplo 3� A tabela dos cinco', md: String.raw`Use $A = \frac{2pq}{2p+2q-pq}$, $F = \frac{2A}{p}$ e $V = \frac{2A}{q}$ para montar a tabela dos poliedros de Platão.`, solucao: String.raw`| Poliedro | $(p,q)$ | $V$ | $A$ | $F$ |
 |---|---|---|---|---|
 | Tetraedro | $(3,3)$ | $4$ | $6$ | $4$ |
 | Cubo | $(4,3)$ | $8$ | $12$ | $6$ |
@@ -256,8 +256,8 @@ Além disso, a relação dá $A = \frac{2pq}{2p + 2q - pq}$, de onde saem $V$ e 
 
 Exemplo de conta (dodecaedro): $A = \frac{2\cdot5\cdot3}{10 + 6 - 15} = 30$, $F = \frac{60}{5} = 12$, $V = \frac{60}{3} = 20$.
 
-Repare na **dualidade**: cubo ↔ octaedro e dodecaedro ↔ icosaedro trocam $V$ com $F$ (e $p$ com $q$); o tetraedro é dual de si mesmo.` },
-    { tipo: 'quiz', pergunta: String.raw`Qual par $(p, q)$ — faces de $p$ lados, $q$ faces por vértice — corresponde a um poliedro regular?`, opcoes: [String.raw`$(3, 6)$`, String.raw`$(4, 4)$`, String.raw`$(6, 3)$`, String.raw`$(3, 5)$`], correta: 3, explicacao: String.raw`Precisamos de $(p-2)(q-2) < 4$. Para $(3,6)$, $(4,4)$ e $(6,3)$ o produto é exatamente $4$: os ângulos somam $360^\circ$ e formam ladrilhamentos do plano, não sólidos. $(3,5)$ dá $1\cdot3 = 3 < 4$: é o icosaedro.` },
+Repare na **dualidade**: cubo� octaedro e dodecaedro� icosaedro trocam $V$ com $F$ (e $p$ com $q$); o tetraedro é dual de si mesmo.` },
+    { tipo: 'quiz', pergunta: String.raw`Qual par $(p, q)$� faces de $p$ lados, $q$ faces por vértice� corresponde a um poliedro regular?`, opcoes: [String.raw`$(3, 6)$`, String.raw`$(4, 4)$`, String.raw`$(6, 3)$`, String.raw`$(3, 5)$`], correta: 3, explicacao: String.raw`Precisamos de $(p-2)(q-2) < 4$. Para $(3,6)$, $(4,4)$ e $(6,3)$ o produto é exatamente $4$: os ângulos somam $360^\circ$ e formam ladrilhamentos do plano, não sólidos. $(3,5)$ dá $1\cdot3 = 3 < 4$: é o icosaedro.` },
     { tipo: 'texto', titulo: 'Prismas, pirâmides e truncamentos', md: String.raw`Famílias que aparecem sempre:
 
 - **Prisma** de base $n$-gonal: $V = 2n$, $A = 3n$, $F = n + 2$.
@@ -265,16 +265,16 @@ Repare na **dualidade**: cubo ↔ octaedro e dodecaedro ↔ icosaedro trocam $V$
 
 Em ambos, $V - A + F = 2$ (confira!).
 
-**Truncamento.** "Cortar a ponta" de um vértice de grau $k$ por um plano próximo a ele: o vértice some, surgem $k$ vértices novos, $k$ arestas novas e $1$ face nova ($k$-gonal). Efeito: $\Delta V = k - 1$, $\Delta A = k$, $\Delta F = 1$, e $\Delta V - \Delta A + \Delta F = 0$ — Euler se preserva.` },
-    { tipo: 'exemplo', titulo: 'Exemplo 4 — Cubo truncado', md: String.raw`Cortam-se os $8$ vértices de um cubo por planos próximos a eles, sem que os cortes se toquem. Quantos vértices, arestas e faces tem o novo poliedro?`, solucao: String.raw`Cada vértice do cubo tem grau $3$.
+**Truncamento.** "Cortar a ponta" de um vértice de grau $k$ por um plano próximo a ele: o vértice some, surgem $k$ vértices novos, $k$ arestas novas e $1$ face nova ($k$-gonal). Efeito: $\Delta V = k - 1$, $\Delta A = k$, $\Delta F = 1$, e $\Delta V - \Delta A + \Delta F = 0$� Euler se preserva.` },
+    { tipo: 'exemplo', titulo: 'Exemplo 4� Cubo truncado', md: String.raw`Cortam-se os $8$ vértices de um cubo por planos próximos a eles, sem que os cortes se toquem. Quantos vértices, arestas e faces tem o novo poliedro?`, solucao: String.raw`Cada vértice do cubo tem grau $3$.
 
 - **Faces:** as $6$ originais (agora octogonais) + $8$ triângulos novos: $F = 14$.
 - **Vértices:** cada vértice antigo vira $3$ novos: $V = 8\cdot3 = 24$.
 - **Arestas:** as $12$ originais (encurtadas) + $3$ por corte: $A = 12 + 24 = 36$.
 
-Conferência: $24 - 36 + 14 = 2$ ✓. E pela contagem dupla: $2A = 8\cdot3 + 6\cdot8 = 72$ ✓.` },
+Conferência: $24 - 36 + 14 = 2$. E pela contagem dupla: $2A = 8\cdot3 + 6\cdot8 = 72$.` },
     { tipo: 'quiz', pergunta: String.raw`Uma pirâmide de base pentagonal tem $(V, A, F)$ igual a:`, opcoes: [String.raw`$(5, 10, 5)$`, String.raw`$(6, 10, 6)$`, String.raw`$(6, 15, 7)$`, String.raw`$(10, 15, 7)$`], correta: 1, explicacao: String.raw`$V = n + 1 = 6$, $A = 2n = 10$, $F = n + 1 = 6$. A opção $(10, 15, 7)$ é o prisma pentagonal.` },
-    { tipo: 'exemplo', titulo: 'Exemplo 5 — Por que sempre 12 pentágonos? (nível ENQ)', md: String.raw`Um poliedro convexo tem apenas faces pentagonais e hexagonais, e em cada vértice chegam exatamente $3$ arestas. Prove que ele tem exatamente $12$ faces pentagonais.`, solucao: String.raw`Sejam $x$ o número de pentágonos e $y$ o de hexágonos.
+    { tipo: 'exemplo', titulo: 'Exemplo 5� Por que sempre 12 pentágonos? (nível ENQ)', md: String.raw`Um poliedro convexo tem apenas faces pentagonais e hexagonais, e em cada vértice chegam exatamente $3$ arestas. Prove que ele tem exatamente $12$ faces pentagonais.`, solucao: String.raw`Sejam $x$ o número de pentágonos e $y$ o de hexágonos.
 
 **Contagem dupla pelas faces:** $2A = 5x + 6y$.
 
@@ -284,13 +284,13 @@ Conferência: $24 - 36 + 14 = 2$ ✓. E pela contagem dupla: $2A = 8\cdot3 + 6\c
 $$\frac{5x + 6y}{3} - \frac{5x + 6y}{2} + x + y = 2.$$
 Multiplicando por $6$: $10x + 12y - 15x - 18y + 6x + 6y = 12$, ou seja, $x = 12$.
 
-O número de hexágonos é livre (a bola de futebol tem $20$; o dodecaedro tem $0$) — mas os pentágonos são **sempre** $12$. É por isso que as moléculas de fulereno sempre têm 12 anéis pentagonais!` },
+O número de hexágonos é livre (a bola de futebol tem $20$; o dodecaedro tem $0$)� mas os pentágonos são **sempre** $12$. É por isso que as moléculas de fulereno sempre têm 12 anéis pentagonais!` },
     { tipo: 'dica', md: String.raw`Roteiro para problemas de contagem em poliedros:
 1. escreva $F$ como soma dos tipos de face;
 2. escreva $2A$ pela soma dos lados das faces;
 3. se souber os graus, escreva $2A$ pela soma dos graus;
 4. feche com $V - A + F = 2$.
-Três equações, três incógnitas — quase sempre resolve.` },
+Três equações, três incógnitas� quase sempre resolve.` },
   ],
   pontosChave: [
     { ideia: 'Determinação de plano: três pontos não colineares, reta e ponto fora, duas concorrentes, duas paralelas distintas', termos: ['tres pontos', 'nao colineares', 'determina', 'concorrentes', 'paralelas distintas'] },
@@ -298,7 +298,7 @@ Três equações, três incógnitas — quase sempre resolve.` },
     { ideia: 'Critério: reta perpendicular a duas concorrentes do plano é perpendicular ao plano', termos: ['perpendicular ao plano', 'duas retas concorrentes', 'criterio', 'perpendicular a duas'] },
     { ideia: 'Ângulo entre reversas por paralelas; distância entre reversas pela perpendicular comum', termos: ['angulo entre reversas', 'paralela', 'perpendicular comum', 'distancia'] },
     { ideia: 'Contagem dupla: 2A = soma dos lados das faces = soma dos graus dos vértices', termos: ['2a', 'contagem dupla', 'soma dos lados', 'grau'] },
-    { ideia: 'Relação de Euler V − A + F = 2 para poliedros convexos', termos: ['euler', 'v - a + f', 'v-a+f', '= 2'] },
+    { ideia: 'Relação de Euler V�� A + F = 2 para poliedros convexos', termos: ['euler', 'v - a + f', 'v-a+f', '= 2'] },
     { ideia: 'Existem exatamente cinco poliedros regulares (Platão): tetraedro, cubo, octaedro, dodecaedro, icosaedro', termos: ['platao', 'cinco', 'regular', 'tetraedro', 'icosaedro', 'dodecaedro', 'octaedro'] },
   ],
   questoes: [
@@ -322,7 +322,7 @@ Três equações, três incógnitas — quase sempre resolve.` },
 **Pirâmide:** $n$ vértices da base e o ápice, $V = n + 1$; $n$ arestas da base e $n$ laterais, $A = 2n$; a base e $n$ faces laterais triangulares, $F = n + 1$.` },
       { enunciado: String.raw`(b) Verifique a relação de Euler em ambos os casos.`, valor: 0.5, solucao: String.raw`Prisma: $2n - 3n + (n+2) = 2$. Pirâmide: $(n+1) - 2n + (n+1) = 2$.` },
     ], valor: 1.25, solucao: String.raw`Contagem direta seguida de verificação algébrica.`, rubrica: ['0,375: contagens do prisma justificadas', '0,375: contagens da pirâmide justificadas', '0,5: verifica Euler nos dois casos'] },
-    { id: 'ge-poli-q16', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 3, enunciado: String.raw`Prove que existem no máximo cinco tipos de poliedros regulares, isto é, que os únicos pares possíveis $(p, q)$ — faces com $p$ lados e $q$ arestas em cada vértice — são $(3,3)$, $(3,4)$, $(4,3)$, $(3,5)$ e $(5,3)$. Determine $V$, $A$ e $F$ em cada caso.`, figura: svgVertice, valor: 1.25, solucao: String.raw`Por contagem dupla, $pF = 2A$ e $qV = 2A$. Substituindo em $V - A + F = 2$:
+    { id: 'ge-poli-q16', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 3, enunciado: String.raw`Prove que existem no máximo cinco tipos de poliedros regulares, isto é, que os únicos pares possíveis $(p, q)$� faces com $p$ lados e $q$ arestas em cada vértice� são $(3,3)$, $(3,4)$, $(4,3)$, $(3,5)$ e $(5,3)$. Determine $V$, $A$ e $F$ em cada caso.`, figura: svgVertice, valor: 1.25, solucao: String.raw`Por contagem dupla, $pF = 2A$ e $qV = 2A$. Substituindo em $V - A + F = 2$:
 $$\frac{2A}{q} - A + \frac{2A}{p} = 2 \Rightarrow \frac1p + \frac1q = \frac12 + \frac1A > \frac12.$$
 Como $p, q \ge 3$: se ambos fossem $\ge 4$, teríamos $\frac1p + \frac1q \le \frac12$, absurdo. Logo $p = 3$ ou $q = 3$. Se $p = 3$: $\frac1q > \frac16$, $q \in \{3,4,5\}$. Se $q = 3$: $p \in \{3,4,5\}$. Pares: $(3,3), (3,4), (3,5), (4,3), (5,3)$.
 
@@ -340,7 +340,7 @@ Cada aresta é lado de duas faces: $\sum n_i = 2A$. Logo $S = 180^\circ(2A - 2F)
 
 Com $A = 7$: $3F \le 14 \Rightarrow F \le 4$ e $3V \le 14 \Rightarrow V \le 4$. Então $V + F \le 8$.
 
-Mas Euler exige $V + F = A + 2 = 9$. Contradição. Logo não existe tal poliedro. (Já com $A = 6$ existe: o tetraedro.)`, rubrica: ['0,5: justifica 2A ≥ 3F e 2A ≥ 3V', '0,25: deduz V ≤ 4 e F ≤ 4', '0,5: confronta com V + F = 9 (Euler)'] },
+Mas Euler exige $V + F = A + 2 = 9$. Contradição. Logo não existe tal poliedro. (Já com $A = 6$ existe: o tetraedro.)`, rubrica: ['0,5: justifica 2A�� 3F e 2A�� 3V', '0,25: deduz V�� 4 e F�� 4', '0,5: confronta com V + F = 9 (Euler)'] },
     { id: 'ge-poli-q20', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 3, enunciado: String.raw`No cubo $ABCDEFGH$ (base $ABCD$; $E, F, G, H$ acima de $A, B, C, D$, respectivamente), prove que a diagonal $AG$ é perpendicular ao plano $BDE$.`, figura: svgCubo, valor: 1.25, solucao: String.raw`Pelo critério, basta mostrar que $AG$ é perpendicular a duas retas concorrentes do plano $BDE$, por exemplo $BD$ e $BE$.
 
 **$AG \perp BD$.** Na base quadrada, $BD \perp AC$. Além disso $CG$ é perpendicular ao plano da base, logo $CG \perp BD$. Assim $BD$ é perpendicular às concorrentes $AC$ e $CG$, portanto ao plano $ACGE$ (critério), que contém $AG$. Logo $BD \perp AG$.
@@ -349,7 +349,7 @@ Mas Euler exige $V + F = A + 2 = 9$. Contradição. Logo não existe tal poliedr
 
 Como $BD$ e $BE$ são concorrentes (em $B$) e estão no plano $BDE$, segue que $AG \perp (BDE)$.
 
-(Conferência por coordenadas: $A = (0,0,0)$, $G = (1,1,1)$, $\vec{BD} = (-1,1,0)$, $\vec{BE} = (-1,0,1)$; ambos têm produto escalar $0$ com $(1,1,1)$.)`, rubrica: ['0,25: reduz ao critério (duas concorrentes)', '0,5: prova AG ⊥ BD', '0,5: prova AG ⊥ BE e conclui'] },
+(Conferência por coordenadas: $A = (0,0,0)$, $G = (1,1,1)$, $\vec{BD} = (-1,1,0)$, $\vec{BE} = (-1,0,1)$; ambos têm produto escalar $0$ com $(1,1,1)$.)`, rubrica: ['0,25: reduz ao critério (duas concorrentes)', '0,5: prova AG�� BD', '0,5: prova AG�� BE e conclui'] },
   ],
   ficha: {
     definicoes: [
@@ -375,7 +375,7 @@ Como $BD$ e $BE$ são concorrentes (em $B$) e estão no plano $BDE$, segue que $
       { tipo: 'Corolário', nome: 'Não existe com 7 arestas', md: String.raw`$A \ge 6$ e $A \ne 7$ para poliedros convexos.` },
     ],
     dicas: [
-      String.raw`Problemas de contagem: monte $F$, $2A$ (faces), $2A$ (graus) e Euler — e resolva o sistema.`,
+      String.raw`Problemas de contagem: monte $F$, $2A$ (faces), $2A$ (graus) e Euler� e resolva o sistema.`,
       String.raw`Ângulo entre reversas: substitua uma delas por uma paralela que corte a outra (no cubo, procure diagonais de faces paralelas).`,
       String.raw`Para provar $r \perp \alpha$, ache duas retas concorrentes em $\alpha$ perpendiculares a $r$.`,
       String.raw`Diagonais de poliedro: $\binom{V}{2} - A - (\text{diagonais das faces})$.`,

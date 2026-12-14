@@ -246,7 +246,7 @@ O determinante desse sistema é $r_2 - r_1 \neq 0$, então ele tem solução ún
 
 **Condições iniciais:** $n = 0$: $C_1 + C_2 = 1$. $n = 1$: $2C_1 + 3C_2 = 4$. Subtraindo o dobro da primeira da segunda: $C_2 = 2$, e então $C_1 = -1$.
 
-**Resposta:** $x_n = 2\cdot 3^n - 2^n$, exatamente o palpite do Exemplo 1. Conferência: $x_2 = 18 - 4 = 14$ ✓.` },
+**Resposta:** $x_n = 2\cdot 3^n - 2^n$, exatamente o palpite do Exemplo 1. Conferência: $x_2 = 18 - 4 = 14$ (confere).` },
     { tipo: 'widget', widget: 'Recorrencia2Ordem', props: { p: 5, q: -6, x0: 1, x1: 4 } },
     { tipo: 'teorema', titulo: 'Fórmula de Binet', md: String.raw`Os números de Fibonacci ($F_0 = 0$, $F_1 = 1$, $F_{n+2} = F_{n+1} + F_n$) satisfazem
 $$F_n = \frac{1}{\sqrt5}\left[\left(\frac{1+\sqrt5}{2}\right)^n - \left(\frac{1-\sqrt5}{2}\right)^n\right] = \frac{\varphi^n - \psi^n}{\sqrt5},$$
@@ -280,7 +280,7 @@ Por linearidade, $(C_1 + C_2n)r^n$ é solução. Dados $x_0, x_1$: $C_1 = x_0$ e
 
 $x_0 = C_1 = 1$; $x_1 = (1 + C_2)\cdot 2 = 4 \Rightarrow C_2 = 1$. Logo $x_n = (n+1)\,2^n$.
 
-Conferência: $x_2 = 16 - 4 = 12 = 3\cdot 4$ ✓. E $x_{10} = 11\cdot 1024 = 11264$.` },
+Conferência: $x_2 = 16 - 4 = 12 = 3\cdot 4$ (confere). E $x_{10} = 11\cdot 1024 = 11264$.` },
     { tipo: 'teorema', titulo: 'Raízes complexas', md: String.raw`Se as raízes da equação característica são complexas, $r = \rho(\cos\theta \pm i\,\text{sen}\,\theta)$ com $\rho > 0$ e $\text{sen}\,\theta \ne 0$, então as soluções **reais** são
 $$x_n = \rho^n\left(C_1\cos(n\theta) + C_2\,\text{sen}(n\theta)\right).$$
 Em particular, se $\rho = 1$ e $\theta = \frac{2\pi}{m}$, a sequência é **periódica** de período $m$.`, prova: String.raw`O teorema das raízes distintas vale também com números complexos: $x_n = A\,r_1^n + B\,r_2^n$. Pela fórmula de De Moivre, $r_{1,2}^n = \rho^n(\cos n\theta \pm i\,\text{sen}\, n\theta)$. Logo
@@ -314,7 +314,7 @@ Coeficiente de $n$: $A = 2A + 3A + 4 \Rightarrow A = -1$. Termo constante: $2A +
 
 Geral: $x_n = C_1 3^n + C_2(-1)^n - n$. Com $x_0 = 0$: $C_1 + C_2 = 0$. Com $x_1 = 1$: $3C_1 - C_2 - 1 = 1$. Daí $C_1 = \frac12$, $C_2 = -\frac12$:
 $$x_n = \frac{3^n - (-1)^n}{2} - n.$$
-Conferência: $x_2 = 2\cdot 1 + 0 + 0 = 2$ e $\frac{9 - 1}{2} - 2 = 2$ ✓; $x_3 = 4 + 3 + 4 = 11$ e $\frac{27+1}{2} - 3 = 11$ ✓.` },
+Conferência: $x_2 = 2\cdot 1 + 0 + 0 = 2$ e $\frac{9 - 1}{2} - 2 = 2$ (confere); $x_3 = 4 + 3 + 4 = 11$ e $\frac{27+1}{2} - 3 = 11$ (confere).` },
     { tipo: 'exemplo', titulo: 'Exemplo 6 — o caso ressonante', md: String.raw`Ache uma solução particular de $x_{n+2} = 5x_{n+1} - 6x_n + 2^n$.`, solucao: String.raw`As raízes características são 2 e 3. Como $2^n$ **já é** solução da homogênea, a tentativa $A\,2^n$ daria $0 = 2^n$ — impossível. Multiplicamos por $n$: $a_n = A\,n\,2^n$.
 
 Substituindo e dividindo por $2^n$:
@@ -331,7 +331,7 @@ Logo $a_n = -n\,2^{n-1}$. Note como os termos em $n$ se cancelaram sozinhos: iss
 $$T_n = T_{n-1} + 2\,T_{n-2},\qquad T_1 = 1,\ T_2 = 3.$$
 Equação característica: $r^2 - r - 2 = 0$, raízes $2$ e $-1$. Então $T_n = C_12^n + C_2(-1)^n$. De $2C_1 - C_2 = 1$ e $4C_1 + C_2 = 3$: $C_1 = \frac23$, $C_2 = \frac13$. Portanto
 $$T_n = \frac{2^{n+1} + (-1)^n}{3}.$$
-Conferência: $T_3 = T_2 + 2T_1 = 5$ e $\frac{16 - 1}{3} = 5$ ✓; $T_6 = \frac{128 + 1}{3} = 43$.` },
+Conferência: $T_3 = T_2 + 2T_1 = 5$ e $\frac{16 - 1}{3} = 5$ (confere); $T_6 = \frac{128 + 1}{3} = 43$.` },
     { tipo: 'dica', md: String.raw`**Roteiro ENQ para recorrências de 2ª ordem:**
 1. Escreva a equação característica $r^2 - pr - q = 0$ (cuidado com os sinais!).
 2. Classifique as raízes: distintas → $C_1r_1^n + C_2r_2^n$; dupla → $(C_1 + C_2n)r^n$; complexas → $\rho^n(C_1\cos n\theta + C_2\,\text{sen}\,n\theta)$ ou periodicidade.

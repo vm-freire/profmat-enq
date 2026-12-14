@@ -167,7 +167,7 @@ Assim $d_k = g(x_k)$, onde $g(x) = 2ar\,x + (ar^2 + br)$ é **afim** com taxa $2
 
 **Sistema para $b, c$:** $1 + b + c = 3$ e $4 + 2b + c = 7$. Subtraindo: $3 + b = 4$, $b = 1$, e então $c = 1$.
 
-$f(x) = x^2 + x + 1$. Confira: $f(3) = 13$ ✔. Logo $f(4) = 21$ (ou, pelas diferenças: a próxima é $6 + 2 = 8$, e $13 + 8 = 21$).`,
+$f(x) = x^2 + x + 1$. Confira: $f(3) = 13$. Logo $f(4) = 21$ (ou, pelas diferenças: a próxima é $6 + 2 = 8$, e $13 + 8 = 21$).`,
     },
     {
       tipo: 'texto',

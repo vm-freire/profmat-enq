@@ -156,7 +156,7 @@ export const enq = [
   {
     id: 'md-enq-pa-02', modulo: 'progressoes-aritmeticas', tipo: 'mc', categoria: 'calculo', dificuldade: 2, valor: 1,
     enunciado: String.raw`A soma de todos os inteiros de $1$ a $200$ que **não** são divisíveis por $4$ é:`,
-    opcoes: ['$5100$', '$14\,900$', '$15\,000$', '$15\,100$', '$20\,100$'],
+    opcoes: ['$5100$', '$14\\,900$', '$15\\,000$', '$15\\,100$', '$20\\,100$'],
     correta: 2,
     solucao: String.raw`Soma total: $\frac{200\cdot 201}{2} = 20100$. Múltiplos de 4: $4 + 8 + \cdots + 200 = 4(1 + \cdots + 50) = 4\cdot 1275 = 5100$. Resposta: $20100 - 5100 = 15000$.`,
   },
@@ -245,9 +245,9 @@ $$a_n = a_1 + (n - 1)\,r \qquad (n \ge 1).$$
 Mais geralmente, para quaisquer índices $m, n$: $\;a_n = a_m + (n - m)\,r$.
 
 *Intuição:* para ir de $a_1$ até $a_n$ damos $n - 1$ "degraus", cada um de altura $r$.`,
-      prova: String.raw`Por indução em $n$. **Base:** $n = 1$: $a_1 = a_1 + 0\cdot r$. ✓
+      prova: String.raw`Por indução em $n$. **Base:** $n = 1$: $a_1 = a_1 + 0\cdot r$. Confere.
 
-**Passo:** suponha $a_k = a_1 + (k-1)r$. Pela definição de PA, $a_{k+1} = a_k + r = a_1 + (k-1)r + r = a_1 + k\,r = a_1 + ((k+1) - 1)\,r$. ✓
+**Passo:** suponha $a_k = a_1 + (k-1)r$. Pela definição de PA, $a_{k+1} = a_k + r = a_1 + (k-1)r + r = a_1 + k\,r = a_1 + ((k+1) - 1)\,r$. Confere.
 
 Pelo PIM, a fórmula vale para todo $n$. Para a forma geral, subtraia: $a_n - a_m = (n-1)r - (m-1)r = (n-m)r$. $\blacksquare$`,
     },
@@ -322,7 +322,7 @@ Substituindo $a_n = a_1 + (n-1)r$ obtemos a segunda forma. $\blacksquare$
 **Passo 3: aplicar a fórmula.**
 $$S = \frac{128\,(105 + 994)}{2} = 64 \cdot 1099 = 70336.$$
 
-**Conferência rápida:** a média dos termos é $\frac{105+994}{2} = 549{,}5$ e $128 \cdot 549{,}5 = 70336$. ✓`,
+**Conferência rápida:** a média dos termos é $\frac{105+994}{2} = 549{,}5$ e $128 \cdot 549{,}5 = 70336$. Confere.`,
     },
     {
       tipo: 'quiz',
@@ -348,9 +348,9 @@ Nesse caso, a razão é $r = 2A$ e $a_1 = A + B$. Note: **sem termo constante**!
       md: String.raw`A soma dos $n$ primeiros termos de uma sequência é $S_n = 2n^2 + 3n$. Determine $a_n$ e $a_{10}$.`,
       solucao: String.raw`Para $n \ge 2$: $a_n = S_n - S_{n-1} = (2n^2 + 3n) - (2(n-1)^2 + 3(n-1)) = 2n^2 + 3n - 2n^2 + 4n - 2 - 3n + 3 = 4n + 1$.
 
-Para $n = 1$: $a_1 = S_1 = 5 = 4\cdot 1 + 1$. ✓ Logo $a_n = 4n + 1$ para todo $n$ (PA de razão $4 = 2A$).
+Para $n = 1$: $a_1 = S_1 = 5 = 4\cdot 1 + 1$. Confere. Logo $a_n = 4n + 1$ para todo $n$ (PA de razão $4 = 2A$).
 
-$a_{10} = 41$. Conferência: $S_{10} - S_9 = 230 - 189 = 41$. ✓`,
+$a_{10} = 41$. Conferência: $S_{10} - S_9 = 230 - 189 = 41$. Confere.`,
     },
     {
       tipo: 'atencao',
@@ -392,7 +392,7 @@ Logo é PA de 2ª ordem e $a_n = An^2 + Bn + C$ com $2!\,A = 2$, isto é, $A = 1
 Usando $a_1 = 1$ e $a_2 = 3$: $1 + B + C = 1$ e $4 + 2B + C = 3$. Subtraindo: $3 + B = 2 \Rightarrow B = -1$, e $C = 1$.
 
 $$a_n = n^2 - n + 1.$$
-Conferência: $a_3 = 9 - 3 + 1 = 7$, $a_6 = 36 - 6 + 1 = 31$. ✓
+Conferência: $a_3 = 9 - 3 + 1 = 7$, $a_6 = 36 - 6 + 1 = 31$. Confere.
 
 **Outro caminho (soma telescópica):** $a_n = a_1 + \sum_{j=1}^{n-1}\Delta a_j = 1 + \sum_{j=1}^{n-1} 2j = 1 + (n-1)n$. Mesma resposta.`,
     },
@@ -401,7 +401,7 @@ Conferência: $a_3 = 9 - 3 + 1 = 7$, $a_6 = 36 - 6 + 1 = 31$. ✓
       pergunta: String.raw`A sequência $2, 5, 10, 17, 26, \dots$ (com segundas diferenças constantes) tem termo geral:`,
       opcoes: [String.raw`$a_n = 3n - 1$`, String.raw`$a_n = n^2 + 1$`, String.raw`$a_n = 2n^2$`, String.raw`$a_n = n^2 + n$`],
       correta: 1,
-      explicacao: String.raw`Diferenças $3, 5, 7, 9$; segundas diferenças $2$, logo $A = 1$. Testando, $n^2 + 1$ dá $2, 5, 10, 17, 26$. ✓`,
+      explicacao: String.raw`Diferenças $3, 5, 7, 9$; segundas diferenças $2$, logo $A = 1$. Testando, $n^2 + 1$ dá $2, 5, 10, 17, 26$. Confere.`,
     },
     {
       tipo: 'teorema', titulo: 'Somas de potências pelo método telescópico',
@@ -425,7 +425,7 @@ logo $\sum k^2 = \frac{n(n+1)(2n+1)}{6}$.
 $$P_n = \sum_{k=1}^n \frac{k^2 + k}{2} = \frac12\left[\frac{n(n+1)(2n+1)}{6} + \frac{n(n+1)}{2}\right] = \frac{n(n+1)}{12}\,(2n + 1 + 3) = \frac{n(n+1)(n+2)}{6}.$$
 Para $n = 10$: $P_{10} = \frac{10\cdot 11\cdot 12}{6} = 220$ laranjas.
 
-Repare na escada de ordens: camadas $T_k$ são PA de 2ª ordem (grau 2) e o total $P_n$ é PA de 3ª ordem (grau 3). Conferência pela tabela: $P_n = 1, 4, 10, 20, 35$; $\Delta = 3, 6, 10, 15$; $\Delta^2 = 3, 4, 5$; $\Delta^3 = 1, 1$ — e de fato $3!\cdot\frac{1}{6} = 1$. ✓`,
+Repare na escada de ordens: camadas $T_k$ são PA de 2ª ordem (grau 2) e o total $P_n$ é PA de 3ª ordem (grau 3). Conferência pela tabela: $P_n = 1, 4, 10, 20, 35$; $\Delta = 3, 6, 10, 15$; $\Delta^2 = 3, 4, 5$; $\Delta^3 = 1, 1$ — e de fato $3!\cdot\frac{1}{6} = 1$. Confere.`,
     },
   ],
   pontosChave: [
@@ -480,7 +480,7 @@ Repare na escada de ordens: camadas $T_k$ são PA de 2ª ordem (grau 2) e o tota
     {
       id: 'md-pa-q07', tipo: 'mc', categoria: 'calculo', dificuldade: 1,
       enunciado: String.raw`A soma dos múltiplos de $3$ compreendidos entre $1$ e $300$ é:`,
-      opcoes: ['$15\,000$', '$15\,150$', '$15\,300$', '$45\,150$', '$5\,050$'],
+      opcoes: ['$15\\,000$', '$15\\,150$', '$15\\,300$', '$45\\,150$', '$5\\,050$'],
       correta: 1,
       solucao: String.raw`$3 + 6 + \cdots + 300 = 3(1 + \cdots + 100) = 3\cdot 5050 = 15150$.`,
     },

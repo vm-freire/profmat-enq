@@ -1,41 +1,28 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { DISCIPLINAS, byId } from '../content/index.js';
-import { enqQuestions, staticQuestions, LETRAS, CATS, DIFS, TIPOS } from '../lib/bank.js';
+import { enqQuestions, staticQuestions, DIFS, TIPOS } from '../lib/bank.js';
 import { makeRng, randomSeed } from '../lib/rng.js';
 import { href } from '../lib/router.js';
-import { addHistory, markSeen } from '../lib/store.js';
 import { Md } from '../components/Md.jsx';
-import Question, { QTags, Solution } from '../components/Question.jsx';
+import Question from '../components/Question.jsx';
 import PrintSheet from '../components/PrintSheet.jsx';
 import { CLAUDE } from '../lib/features.js';
 
-const fmt = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
 const toggleIn = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
-function Timer({ start, limit }) {
-  const [now, setNow] = useState(Date.now());
-  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
-  const el = Math.floor((now - start) / 1000);
-  const left = limit ? limit * 60 - el : null;
-  const s = Math.abs(left ?? el);
-  const txt = `${String(Math.floor(s / 3600)).padStart(1, '0')}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-  return <span className="timer" style={{ color: left !== null && left < 300 ? 'var(--bad)' : undefined }}>{left !== null && left < 0 ? '+' : ''}{txt}</span>;
-}
-
-function Simulado() {
-  const [cfg, setCfg] = useState({ discs: DISCIPLINAS.map((d) => d.id), obj: 10, disc: 4, tempo: 120, seed: randomSeed() });
+// Monta uma prova no estilo do ENQ para imprimir: folha de questões (sem respostas) + aba de correções.
+function MontarProva() {
+  const [cfg, setCfg] = useState({ discs: DISCIPLINAS.map((d) => d.id), obj: 10, disc: 4, seed: randomSeed(), titulo: '' });
   const [prova, setProva] = useState(null);
-  const [resp, setResp] = useState({});
-  const [entregue, setEntregue] = useState(false);
-  const [notasDisc, setNotasDisc] = useState({});
-  const [abertas, setAbertas] = useState({});
+  const [aba, setAba] = useState('questoes');
+  const [espaco, setEspaco] = useState(true);
 
   const pool = enqQuestions().filter((q) => cfg.discs.includes(q.disciplina));
   const nObjPool = pool.filter((q) => q.tipo !== 'aberta').length, nDiscPool = pool.filter((q) => q.tipo === 'aberta').length;
 
-  const iniciar = () => {
-    const rng = makeRng('sim|' + cfg.seed);
-    // distribui equilibrando disciplinas
+  const gerar = (seed = cfg.seed) => {
+    const rng = makeRng('sim|' + seed);
+    // sorteio equilibrado entre as disciplinas escolhidas
     const pick = (list, k) => {
       const byD = {}; rng.shuffle(list).forEach((q) => (byD[q.disciplina] ||= []).push(q));
       const out = []; const ds = rng.shuffle(Object.keys(byD));
@@ -44,134 +31,53 @@ function Simulado() {
     };
     const obj = pick(pool.filter((q) => q.tipo !== 'aberta'), cfg.obj);
     const dis = pick(pool.filter((q) => q.tipo === 'aberta'), cfg.disc);
-    setProva({ obj, dis, start: Date.now() }); setResp({}); setEntregue(false); setNotasDisc({}); setAbertas({});
-    scrollTo(0, 0);
+    setProva({ questoes: [...obj, ...dis], seed, nObj: obj.length, nDis: dis.length });
+    setAba('questoes');
   };
-  const entregar = () => {
-    if (!confirm('Entregar o simulado? As objetivas serão corrigidas na hora.')) return;
-    setEntregue(true);
-    prova.obj.forEach((q) => markSeen(q.id, resp[q.id] === q.correta));
-    scrollTo(0, 0);
-  };
-  useEffect(() => {
-    if (!entregue || !prova) return;
-    const dis = prova.dis.every((q) => notasDisc[q.id] !== undefined);
-    if (dis) {
-      const a = prova.obj.filter((q) => resp[q.id] === q.correta).length;
-      addHistory({ tipo: 'simulado', acertos: a, total: prova.obj.length, nota: nota() });
-    }
-  }, [entregue, notasDisc]);
+  const novaProva = () => { const s = randomSeed(); setCfg({ ...cfg, seed: s }); gerar(s); };
 
-  function nota() {
-    if (!prova) return 0;
-    const ptsObj = prova.obj.reduce((s, q) => s + (resp[q.id] === q.correta ? q.valor || 1 : 0), 0);
-    const maxObj = prova.obj.reduce((s, q) => s + (q.valor || 1), 0);
-    const ptsDis = prova.dis.reduce((s, q) => s + (notasDisc[q.id] || 0), 0);
-    const maxDis = prova.dis.reduce((s, q) => s + (q.valor || 1), 0);
-    return { ptsObj, maxObj, ptsDis, maxDis, total: ptsObj + ptsDis, max: maxObj + maxDis };
-  }
+  const nomes = cfg.discs.length === DISCIPLINAS.length ? 'todas as disciplinas' : cfg.discs.map((id) => byId[id].nome).join(', ');
+  const titulo = cfg.titulo.trim() || 'Prova no estilo do ENQ';
 
-  if (!prova) return (
-    <div className="card pad">
-      <h2>Montar simulado</h2>
-      <p className="muted small">Questões inéditas no estilo do ENQ. Escolha uma disciplina para treinar focado ou várias para misturar (sorteio aleatório e equilibrado). As objetivas são corrigidas na entrega. As discursivas você resolve no papel e depois compara com a resolução e os critérios{CLAUDE ? ', ou manda a foto para o Claude corrigir' : ''}.</p>
-      <div className="row mt" style={{ gap: 8 }}>
-        {DISCIPLINAS.map((d) => (
-          <label key={d.id} className={'check' + (cfg.discs.includes(d.id) ? ' on' : '')}>
-            <input type="checkbox" checked={cfg.discs.includes(d.id)} onChange={() => setCfg({ ...cfg, discs: toggleIn(cfg.discs, d.id) })} /><b style={{ color: d.cor, fontFamily: 'var(--f-display)' }}>{d.icone}</b> {d.nome}
-          </label>
-        ))}
-      </div>
-      <div className="row mt" style={{ gap: 16, alignItems: 'flex-end' }}>
-        <label className="field">Objetivas<input className="input" type="number" min={0} max={nObjPool} value={cfg.obj} onChange={(e) => setCfg({ ...cfg, obj: Math.max(0, +e.target.value) })} style={{ width: 100 }} /></label>
-        <label className="field">Discursivas<input className="input" type="number" min={0} max={nDiscPool} value={cfg.disc} onChange={(e) => setCfg({ ...cfg, disc: Math.max(0, +e.target.value) })} style={{ width: 100 }} /></label>
-        <label className="field">Tempo (min, 0 = livre)<input className="input" type="number" min={0} value={cfg.tempo} onChange={(e) => setCfg({ ...cfg, tempo: Math.max(0, +e.target.value) })} style={{ width: 140 }} /></label>
-        <label className="field">Código<div className="row" style={{ gap: 6 }}><input className="input" value={cfg.seed} onChange={(e) => setCfg({ ...cfg, seed: e.target.value.toUpperCase() })} style={{ width: 110, fontFamily: 'var(--f-mono)' }} /><button className="btn btn-sm" onClick={() => setCfg({ ...cfg, seed: randomSeed() })}>sortear</button></div></label>
-        <button className="btn btn-primary btn-lg" disabled={!cfg.discs.length || (!cfg.obj && !cfg.disc)} onClick={iniciar}>Começar simulado</button>
-      </div>
-      <div className="tiny muted mt">Disponível no banco com essa seleção: {nObjPool} objetivas e {nDiscPool} discursivas.</div>
-    </div>
-  );
-
-  const n = entregue ? nota() : null;
   return (
     <div>
-      <div className="sticky-bar">
-        <b>Simulado {cfg.seed}</b>
-        {!entregue && <Timer start={prova.start} limit={cfg.tempo || null} />}
-        <span className="small muted">{Object.keys(resp).length}/{prova.obj.length} objetivas marcadas</span>
-        <span className="spacer" />
-        {!entregue ? <button className="btn btn-primary" onClick={entregar}>Entregar</button>
-          : <button className="btn" onClick={() => setProva(null)}>Novo simulado</button>}
-        {!entregue && <button className="btn btn-sm" onClick={() => print()}>Imprimir</button>}
+      <div className="card pad no-print">
+        <h2>Montar prova para imprimir</h2>
+        <p className="muted small">Escolha uma disciplina para treinar focado ou várias para misturar. As questões são sorteadas do banco e a folha sai <b>sem respostas</b>. As correções ficam numa aba separada, para você abrir só depois de resolver{CLAUDE ? ' (ou mandar a foto da sua resolução para o Claude corrigir)' : ''}.</p>
+        <div className="row mt" style={{ gap: 8 }}>
+          {DISCIPLINAS.map((d) => (
+            <label key={d.id} className={'check' + (cfg.discs.includes(d.id) ? ' on' : '')}>
+              <input type="checkbox" checked={cfg.discs.includes(d.id)} onChange={() => setCfg({ ...cfg, discs: toggleIn(cfg.discs, d.id) })} /><b style={{ color: d.cor, fontFamily: 'var(--f-display)' }}>{d.icone}</b> {d.nome}
+            </label>
+          ))}
+        </div>
+        <div className="row mt" style={{ gap: 16, alignItems: 'flex-end' }}>
+          <label className="field">Objetivas<input className="input" type="number" min={0} max={nObjPool} value={cfg.obj} onChange={(e) => setCfg({ ...cfg, obj: Math.max(0, +e.target.value) })} style={{ width: 100 }} /></label>
+          <label className="field">Discursivas<input className="input" type="number" min={0} max={nDiscPool} value={cfg.disc} onChange={(e) => setCfg({ ...cfg, disc: Math.max(0, +e.target.value) })} style={{ width: 100 }} /></label>
+          <label className="field" style={{ flex: 1, minWidth: 200 }}>Título da folha<input className="input" value={cfg.titulo} placeholder="Prova no estilo do ENQ" onChange={(e) => setCfg({ ...cfg, titulo: e.target.value })} /></label>
+          <label className="field">Código<div className="row" style={{ gap: 6 }}><input className="input" value={cfg.seed} onChange={(e) => setCfg({ ...cfg, seed: e.target.value.toUpperCase() })} style={{ width: 110, fontFamily: 'var(--f-mono)' }} /><button className="btn btn-sm" onClick={() => setCfg({ ...cfg, seed: randomSeed() })}>sortear</button></div></label>
+          <button className="btn btn-primary btn-lg" disabled={!cfg.discs.length || (!cfg.obj && !cfg.disc)} onClick={() => gerar()}>Gerar prova</button>
+        </div>
+        <div className="tiny muted mt">Disponível no banco com essa seleção: {nObjPool} objetivas e {nDiscPool} discursivas. O mesmo código gera a mesma prova, então dá para a turma toda imprimir igual.</div>
       </div>
 
-      {entregue && (
-        <div className="card pad mb fade-in row" style={{ gap: 24 }}>
-          <div className="grade">{fmt((10 * n.total) / Math.max(n.max, 1e-9))}</div>
-          <div style={{ flex: 1, minWidth: 240 }}>
-            <h2 style={{ margin: 0 }}>Resultado (nota de 0 a 10)</h2>
-            <div className="muted">Objetivas: <b>{fmt(n.ptsObj)}</b> / {fmt(n.maxObj)} · Discursivas: <b>{fmt(n.ptsDis)}</b> / {fmt(n.maxDis)} {prova.dis.some((q) => notasDisc[q.id] === undefined) && <span className="tag tag-warn">autoavalie as discursivas abaixo</span>}</div>
-            <div className="row mt small" style={{ gap: 8 }}>
-              {DISCIPLINAS.filter((d) => prova.obj.some((q) => q.disciplina === d.id)).map((d) => {
-                const qs = prova.obj.filter((q) => q.disciplina === d.id); const a = qs.filter((q) => resp[q.id] === q.correta).length;
-                return <span key={d.id} className="tag" style={{ borderColor: d.cor, color: d.cor }}>{d.nome}: {a}/{qs.length}</span>;
-              })}
+      {prova && (
+        <div className="mt">
+          <div className="row no-print mb" style={{ gap: 10 }}>
+            <div className="seg">
+              <button className={aba === 'questoes' ? 'on' : ''} onClick={() => setAba('questoes')}>Questões</button>
+              <button className={aba === 'correcoes' ? 'on' : ''} onClick={() => setAba('correcoes')}>Correções</button>
             </div>
+            {aba === 'questoes' && <label className="check small"><input type="checkbox" checked={espaco} onChange={(e) => setEspaco(e.target.checked)} /> espaço para resolver</label>}
+            <span className="spacer" />
+            <button className="btn btn-sm" onClick={novaProva}>Sortear outra prova</button>
+            <button className="btn btn-primary" onClick={() => window.print()}>{aba === 'questoes' ? 'Imprimir questões' : 'Imprimir correções'}</button>
           </div>
+          {aba === 'questoes'
+            ? <PrintSheet eyebrow="PROFMAT · ENQ · prova" title={titulo} subtitle={`${prova.nObj} objetivas e ${prova.nDis} discursivas · ${nomes}`} questions={prova.questoes} gabarito={false} espaco={espaco} codigo={prova.seed} />
+            : <PrintSheet eyebrow="PROFMAT · ENQ · correções" title={'Correções · ' + titulo} subtitle="Gabarito das objetivas, resoluções comentadas e critérios de correção das discursivas." questions={prova.questoes} gabarito={false} espaco={false} showAnswersInline codigo={prova.seed} semCabecalhoAluno />}
         </div>
       )}
-
-      {prova.obj.length > 0 && <h2>Questões objetivas</h2>}
-      <div className="grid">
-        {prova.obj.map((q, i) => {
-          const sel = resp[q.id];
-          return (
-            <div key={q.id} className="card q">
-              <div className="q-head"><span className="q-num">{i + 1}.</span><QTags q={{ ...q, origem: null }} />
-                {entregue && <span className={'tag ' + (sel === q.correta ? 'tag-ok' : 'tag-bad')}>{sel === q.correta ? 'acertou' : sel === undefined ? 'em branco' : 'errou'}</span>}</div>
-              <Md>{q.enunciado}</Md>
-              {q.figura && <div className="q-fig" dangerouslySetInnerHTML={{ __html: q.figura }} />}
-              <div className="opts">
-                {q.opcoes.map((o, k) => {
-                  let cls = 'opt';
-                  if (entregue) { if (k === q.correta) cls += ' right'; else if (k === sel) cls += ' wrong'; }
-                  else if (k === sel) cls += ' sel';
-                  return <button key={k} className={cls} disabled={entregue} onClick={() => setResp({ ...resp, [q.id]: k })}><span className="letter">{LETRAS[k]}</span><Md inline>{o}</Md></button>;
-                })}
-              </div>
-              {entregue && <details className="mt"><summary className="reveal-btn">Ver resolução comentada</summary><Solution q={q} /></details>}
-            </div>
-          );
-        })}
-      </div>
-
-      {prova.dis.length > 0 && <h2 className="mt2">Questões discursivas</h2>}
-      <div className="grid">
-        {prova.dis.map((q, i) => {
-          const steps = []; for (let p = 0; p <= (q.valor || 1) + 1e-9; p += 0.25) steps.push(Math.round(p * 100) / 100);
-          return (
-            <div key={q.id} className="card q">
-              <div className="q-head"><span className="q-num">{prova.obj.length + i + 1}.</span><QTags q={{ ...q, origem: null }} /></div>
-              <Md>{q.enunciado}</Md>
-              {q.figura && <div className="q-fig" dangerouslySetInnerHTML={{ __html: q.figura }} />}
-              {q.itens && <div className="itens">{q.itens.map((it, k) => <div key={k} className="item"><Md>{it.enunciado}</Md><span className="tiny muted">({fmt(it.valor)} pt)</span></div>)}</div>}
-              {!entregue && <div className="small muted mt">Resolva no papel. Depois de entregar você confere a resolução e os critérios.</div>}
-              {entregue && (
-                <div className="mt">
-                  <div className="row">
-                    <button className="btn btn-soft btn-sm" onClick={() => setAbertas({ ...abertas, [q.id]: !abertas[q.id] })}>{abertas[q.id] ? 'Ocultar' : 'Ver'} resolução e critérios</button>
-                    {CLAUDE && <CLAUDE.CorrigirButton questao={q} />}
-                  </div>
-                  {abertas[q.id] && <Solution q={q} />}
-                  <div className="small mt" style={{ fontWeight: 800 }}>Sua nota nesta questão (de {fmt(q.valor || 1)}):</div>
-                  <div className="scorebar mt">{steps.map((p) => <button key={p} className={'btn btn-sm ' + (notasDisc[q.id] === p ? 'btn-primary' : '')} onClick={() => setNotasDisc({ ...notasDisc, [q.id]: p })}>{fmt(p)}</button>)}</div>
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
     </div>
   );
 }
@@ -232,13 +138,13 @@ export default function Enq({ tab = 'simulado' }) {
     <div className="page fade-in">
       <div className="no-print">
         <div className="sheet-head"><h1><span className="hl">ENQs anteriores</span></h1>
-        <p>Simulados e banco com questões <b>inéditas no estilo do ENQ</b> (mesmo formato, temas e nível), organizadas por disciplina e tópico.</p></div>
+        <p>Provas para imprimir e banco com questões <b>inéditas no estilo do ENQ</b> (mesmo formato, temas e nível), organizadas por disciplina e tópico. Para resolver online, use o Gerador de listas.</p></div>
         <div className="seg mb">
-          <a href={href('enq/simulado')}><button className={tab === 'simulado' ? 'on' : ''}>Simulados</button></a>
+          <a href={href('enq/simulado')}><button className={tab !== 'banco' ? 'on' : ''}>Prova para imprimir</button></a>
           <a href={href('enq/banco')}><button className={tab === 'banco' ? 'on' : ''}>Banco de questões</button></a>
         </div>
       </div>
-      {tab === 'banco' ? <Banco /> : <Simulado />}
+      {tab === 'banco' ? <Banco /> : <MontarProva />}
     </div>
   );
 }

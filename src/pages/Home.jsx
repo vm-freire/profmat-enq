@@ -38,7 +38,7 @@ export default function Home() {
           <p>Aritmética, Matemática Discreta, Geometria e Funções, do básico ao nível da prova. Leia, mexa nos exemplos, responda e imprima o que quiser levar para o papel.</p>
           <div className="row">
             {sugestao && <a className="btn btn-primary btn-lg" href={href(`modulo/${sugestao.d.id}/${sugestao.m.id}`)}>Continuar: {sugestao.m.titulo}</a>}
-            <a className="btn btn-lg" href={href('enq/simulado')}>Fazer um simulado</a>
+            <a className="btn btn-lg" href={href('enq/simulado')}>Montar uma prova</a>
           </div>
         </div>
         {qd && (

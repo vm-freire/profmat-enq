@@ -253,7 +253,7 @@ $$x_n = x_1 \cdot \prod_{k=1}^{n-1} g(k) = x_1\, g(1)\,g(2)\cdots g(n-1).$$
 
 **(c)** $z_n = \prod_{k=1}^{n-1}\frac{k+2}{k} = \frac{3\cdot 4\cdot 5\cdots (n+1)}{1\cdot 2\cdot 3\cdots (n-1)}$. Os fatores de $3$ a $n-1$ aparecem em cima e embaixo e se cancelam; sobra $\frac{n(n+1)}{1\cdot 2} = \frac{n(n+1)}{2}$. Que surpresa simpática: são os números triangulares!` },
     { tipo: 'quiz', pergunta: String.raw`Se $x_1 = 5$ e $x_{n+1} = x_n + 4$, qual é a fórmula fechada?`, opcoes: ['$x_n = 4n + 5$', '$x_n = 4n + 1$', '$x_n = 5\\cdot 4^{n-1}$', '$x_n = 5n + 4$'], correta: 1, explicacao: String.raw`Soma telescópica com $f(k) = 4$: $x_n = 5 + 4(n-1) = 4n + 1$. Confira: $x_1 = 5$.` },
-    { tipo: 'teorema', titulo: 'A recorrência afim $x_{n+1} = a\,x_n + b$', md: String.raw`Seja $x_{n+1} = a x_n + b$, com $a \ne 1$. O número $L = \dfrac{b}{1-a}$ (o **ponto fixo**, isto é, a solução de $L = aL + b$) satisfaz
+    { tipo: 'teorema', titulo: 'A recorrência afim $x_{n+1} = a\\,x_n + b$', md: String.raw`Seja $x_{n+1} = a x_n + b$, com $a \ne 1$. O número $L = \dfrac{b}{1-a}$ (o **ponto fixo**, isto é, a solução de $L = aL + b$) satisfaz
 $$x_n = L + (x_1 - L)\,a^{n-1}\qquad\text{para todo } n \ge 1.$$
 Equivalentemente, $x_n = a^{n-1}x_1 + b\,\dfrac{a^{n-1} - 1}{a - 1}$. Se $a = 1$, a recorrência é uma PA: $x_n = x_1 + (n-1)b$.`, prova: String.raw`A ideia é **mudar a origem** para o ponto fixo. Como $L = aL + b$, subtraindo esta igualdade de $x_{n+1} = ax_n + b$:
 $$x_{n+1} - L = a\,(x_n - L).$$
@@ -270,7 +270,7 @@ Para a segunda forma, substitua $L = \frac{b}{1-a}$: $x_n = a^{n-1}x_1 + L(1 - a
 
 Portanto $H_{n+1} = 2H_n + 1$, com $H_1 = 1$. Ponto fixo: $L = 2L + 1 \Rightarrow L = -1$. Então $H_n + 1 = (H_1 + 1)2^{n-1} = 2^n$, ou seja, $H_n = 2^n - 1$. Com 64 discos (a lenda dos monges), seriam $2^{64} - 1 \approx 1{,}8\times 10^{19}$ movimentos!` },
     { tipo: 'widget', widget: 'TorreHanoi', props: { discos: 3 } },
-    { tipo: 'figura', svg: '<svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="400" height="200" rx="10" fill="var(--card)" stroke="var(--muted)"/><line x1="20" y1="180" x2="400" y2="60" stroke="var(--accent)" stroke-width="3"/><line x1="20" y1="40" x2="400" y2="190" stroke="var(--accent-2)" stroke-width="3"/><line x1="250" y1="15" x2="170" y2="205" stroke="currentColor" stroke-width="3"/><g fill="currentColor" font-size="16" text-anchor="middle"><text x="60" y="110">1</text><text x="210" y="45">2</text><text x="360" y="40">3</text><text x="370" y="140">4</text><text x="290" y="195">5</text><text x="80" y="200">6</text><text x="208" y="115">7</text></g></svg>', legenda: 'Três retas, sem paralelas e sem três concorrentes num ponto, dividem o plano em 7 regiões. A terceira reta cortou as duas anteriores em 2 pontos, ficou dividida em 3 pedaços e cada pedaço criou uma região nova: 4 + 3 = 7.' },
+    { tipo: 'figura', svg: '<svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="400" height="200" rx="4" fill="var(--card)" stroke="var(--muted)"/><line x1="20" y1="180" x2="400" y2="60" stroke="var(--accent)" stroke-width="3"/><line x1="20" y1="40" x2="400" y2="190" stroke="var(--accent-2)" stroke-width="3"/><line x1="250" y1="15" x2="170" y2="205" stroke="currentColor" stroke-width="3"/><g fill="currentColor" font-size="16" text-anchor="middle"><text x="60" y="110">1</text><text x="210" y="45">2</text><text x="360" y="40">3</text><text x="370" y="140">4</text><text x="290" y="195">5</text><text x="80" y="200">6</text><text x="208" y="115">7</text></g></svg>', legenda: 'Três retas, sem paralelas e sem três concorrentes num ponto, dividem o plano em 7 regiões. A terceira reta cortou as duas anteriores em 2 pontos, ficou dividida em 3 pedaços e cada pedaço criou uma região nova: 4 + 3 = 7.' },
     { tipo: 'exemplo', titulo: 'Exemplo 5 — retas cortando o plano', md: String.raw`Em quantas regiões $n$ retas dividem o plano, se não há duas paralelas nem três concorrentes num mesmo ponto?`, solucao: String.raw`Seja $R_n$ o número de regiões. Sem retas há 1 região: $R_0 = 1$.
 
 Acrescente a $n$-ésima reta. Ela corta cada uma das $n-1$ anteriores em um ponto, e esses $n-1$ pontos são distintos (não há três concorrentes). Esses pontos dividem a nova reta em $n$ pedaços (duas semirretas e $n-2$ segmentos). Cada pedaço atravessa uma região antiga e a divide em duas. Logo surgem exatamente $n$ regiões novas:
@@ -293,7 +293,7 @@ Mas $g(n)\,a_n = a_{n+1}$ (é assim que escolhemos $a_n$). Então $a_{n+1}y_{n+1
 
 **Passo 4 (volta):** $x_n = (n+1)\,3^{n-1}$.
 
-**Conferência:** $x_2 = 3\cdot 2 + 3 = 9$ e a fórmula dá $3\cdot 3 = 9$; $x_3 = 27 + 9 = 36$ e a fórmula dá $4 \cdot 9 = 36$. ✓
+**Conferência:** $x_2 = 3\cdot 2 + 3 = 9$ e a fórmula dá $3\cdot 3 = 9$; $x_3 = 27 + 9 = 36$ e a fórmula dá $4 \cdot 9 = 36$. Confere.
 
 Observe: o ponto fixo **não** funcionaria aqui, pois $h(n) = 3^n$ não é constante.` },
     { tipo: 'exemplo', titulo: 'Exemplo 7 — chutando uma solução particular', md: String.raw`Resolva $x_1 = 1$, $x_{n+1} = 2x_n + n$.`, solucao: String.raw`Um atalho muito usado: **toda solução = (uma solução particular) + (solução geral da homogênea)**. Isso vale porque, se $p_n$ e $x_n$ satisfazem a recorrência, a diferença $d_n = x_n - p_n$ satisfaz $d_{n+1} = 2d_n$.
@@ -306,7 +306,7 @@ Igualando coeficientes: $A = 2A + 1 \Rightarrow A = -1$; $A + B = 2B \Rightarrow
 
 **Condição inicial:** $x_1 = 2c - 2 = 1 \Rightarrow c = \frac{3}{2}$. Portanto $x_n = 3\cdot 2^{n-1} - n - 1$.
 
-**Conferência:** $x_2 = 2 + 1 = 3$ e $6 - 3 = 3$ ✓; $x_3 = 6 + 2 = 8$ e $12 - 4 = 8$ ✓.` },
+**Conferência:** $x_2 = 2 + 1 = 3$ e $6 - 3 = 3$ (confere); $x_3 = 6 + 2 = 8$ e $12 - 4 = 8$ (confere).` },
     { tipo: 'dica', md: String.raw`**Que forma chutar para a solução particular de $x_{n+1} = a\,x_n + h(n)$?**
 - $h(n)$ constante → tente uma constante $A$ (é o ponto fixo!), se $a \ne 1$.
 - $h(n)$ polinômio de grau $d$ → tente polinômio de grau $d$ (se $a = 1$, tente grau $d+1$).

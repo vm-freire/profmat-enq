@@ -1,4 +1,4 @@
-// Módulo 2 — Congruência de triângulos e desigualdade triangular
+// Módulo 2� Congruência de triângulos e desigualdade triangular
 const FIG_LAL = `<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg">
   <g stroke="currentColor" stroke-width="2" fill="none">
     <polygon points="30,150 170,150 70,40"/>
@@ -29,9 +29,9 @@ const FIG_LLA = `<svg viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg">
   </g>
   <g fill="currentColor" font-size="15">
     <text x="16" y="198">A</text><text x="134" y="50">B</text>
-    <text x="72" y="200" fill="var(--accent)">C₁</text><text x="194" y="200" fill="var(--accent-2)">C₂</text>
+    <text x="72" y="200" fill="var(--accent)">C��</text><text x="194" y="200" fill="var(--accent-2)">C��</text>
     <text x="70" y="172" font-size="13">α</text>
-    <text x="250" y="110" font-size="13">BC₁ = BC₂</text>
+    <text x="250" y="110" font-size="13">BC�� = BC��</text>
   </g>
 </svg>`;
 
@@ -152,7 +152,7 @@ $$AB = A'B',\ BC = B'C',\ CA = C'A' \quad\text{e}\quad \hat{A} = \hat{A}',\ \hat
 São **seis** igualdades. A ordem das letras importa: ela diz quem corresponde a quem!` },
     { tipo: 'texto', titulo: 'Seis igualdades? Três bastam!', md: String.raw`Seria cansativo verificar seis igualdades toda vez. A boa notícia: **três informações bem escolhidas já determinam o triângulo**. Pense em construir um triângulo com régua e transferidor: se eu te der dois lados e o ângulo entre eles, só existe um jeito de fechar o triângulo. Os "jeitos" que funcionam são os **casos de congruência**.
 
-Na construção axiomática (Hilbert, e o livro do PROFMAT), um desses casos precisa ser **aceito como axioma** — normalmente o **LAL**. Os demais são **demonstrados** a partir dele.` },
+Na construção axiomática (Hilbert, e o livro do PROFMAT), um desses casos precisa ser **aceito como axioma**� normalmente o **LAL**. Os demais são **demonstrados** a partir dele.` },
     { tipo: 'definicao', titulo: 'Axioma LAL (lado-ângulo-lado)', md: String.raw`Se $AB = A'B'$, $\hat{A} = \hat{A}'$ e $AC = A'C'$ (dois lados e o ângulo **compreendido entre eles**), então $\triangle ABC \equiv \triangle A'B'C'$.` },
     { tipo: 'figura', svg: FIG_LAL, legenda: 'Caso LAL: os traços duplos e simples indicam lados iguais; o arco indica o ângulo entre eles.' },
     { tipo: 'teorema', titulo: 'Caso ALA (ângulo-lado-ângulo)', md: String.raw`Se $\hat{A} = \hat{A}'$, $AB = A'B'$ e $\hat{B} = \hat{B}'$ (um lado e os **dois ângulos adjacentes** a ele), então $\triangle ABC \equiv \triangle A'B'C'$.`, prova: String.raw`**Estratégia:** fabricar um triângulo congruente a $ABC$ por LAL e mostrar que ele coincide com $A'B'C'$.
@@ -185,7 +185,7 @@ Por **LAL**, $\triangle ABC \equiv \triangle ACB$. Pela correspondência $B \lef
 **Comentário:** a prova tem casos (o segmento $CD$ pode passar dentro, fora ou por um vértice do lado $AB$), mas todos se resolvem com a mesma ideia dos dois isósceles.` },
     { tipo: 'teorema', titulo: 'Caso LAAo (lado, ângulo adjacente e ângulo oposto)', md: String.raw`Se $BC = B'C'$, $\hat{B} = \hat{B}'$ e $\hat{A} = \hat{A}'$ (o ângulo **oposto** ao lado), então os triângulos são congruentes.`, prova: String.raw`Pela soma dos ângulos internos, $\hat{C} = 180^\circ - \hat{A} - \hat{B} = 180^\circ - \hat{A}' - \hat{B}' = \hat{C}'$. Agora temos $\hat{B} = \hat{B}'$, $BC = B'C'$ e $\hat{C} = \hat{C}'$: caso **ALA**. $\blacksquare$
 
-(Também dá para provar sem a soma $180^\circ$, usando a desigualdade do ângulo externo — por isso o caso vale até em geometria neutra.)` },
+(Também dá para provar sem a soma $180^\circ$, usando a desigualdade do ângulo externo� por isso o caso vale até em geometria neutra.)` },
     { tipo: 'teorema', titulo: 'Caso especial do triângulo retângulo: hipotenusa-cateto', md: String.raw`Se dois triângulos retângulos têm **hipotenusas iguais** e **um cateto igual**, eles são congruentes.`, prova: String.raw`Sejam $ABC$ e $A'B'C'$ retos em $C$ e $C'$, com $AB = A'B'$ e $AC = A'C'$.
 
 1. Prolongue $BC$ além de $C$ até $D$ com $CD = C'B'$. Os triângulos $ACD$ e $A'C'B'$ têm $AC = A'C'$, ângulo reto, $CD = C'B'$: por **LAL**, são congruentes. Logo $AD = A'B' = AB$.
@@ -194,16 +194,16 @@ Por **LAL**, $\triangle ABC \equiv \triangle ACB$. Pela correspondência $B \lef
     { tipo: 'widget', widget: 'CasosCongruencia' },
     { tipo: 'atencao', titulo: 'LLA não é caso de congruência!', md: String.raw`Dois lados e um ângulo **não compreendido** entre eles podem gerar **dois triângulos diferentes**. Na figura: o ângulo $\alpha$ em $A$ e o lado $AB$ estão fixos; o lado $BC$ tem comprimento fixo, mas o círculo de centro $B$ corta a reta em **dois** pontos $C_1$ e $C_2$. Os triângulos $ABC_1$ e $ABC_2$ têm dois lados e um ângulo iguais, mas **não** são congruentes.
 
-Exceção: se o ângulo dado for reto (ou obtuso), o LLA funciona — é exatamente o caso hipotenusa-cateto.` },
-    { tipo: 'figura', svg: FIG_LLA, legenda: 'Ambiguidade do LLA: mesmo ângulo α, mesmo lado AB, mesmo comprimento BC₁ = BC₂, triângulos diferentes.' },
+Exceção: se o ângulo dado for reto (ou obtuso), o LLA funciona� é exatamente o caso hipotenusa-cateto.` },
+    { tipo: 'figura', svg: FIG_LLA, legenda: 'Ambiguidade do LLA: mesmo ângulo α, mesmo lado AB, mesmo comprimento BC�� = BC��, triângulos diferentes.' },
     { tipo: 'quiz', pergunta: 'Qual das combinações abaixo NÃO garante a congruência de dois triângulos?', opcoes: ['Três lados respectivamente iguais', 'Dois lados e o ângulo entre eles', 'Dois lados e um ângulo oposto a um deles (agudo)', 'Um lado, um ângulo adjacente e o ângulo oposto'], correta: 2, explicacao: String.raw`É o LLA com ângulo agudo, que pode gerar dois triângulos distintos. Os outros são LLL, LAL e LAAo.` },
-    { tipo: 'exemplo', titulo: 'Exemplo 1 — a mediana do isósceles', md: String.raw`Seja $ABC$ isósceles com $AB = AC$ e $M$ o ponto médio de $BC$. Prove que $AM$ é bissetriz de $\hat{A}$ e perpendicular a $BC$.`, solucao: String.raw`**Passo 1 — escolher triângulos.** Compare $ABM$ e $ACM$.
+    { tipo: 'exemplo', titulo: 'Exemplo 1� a mediana do isósceles', md: String.raw`Seja $ABC$ isósceles com $AB = AC$ e $M$ o ponto médio de $BC$. Prove que $AM$ é bissetriz de $\hat{A}$ e perpendicular a $BC$.`, solucao: String.raw`**Passo 1� escolher triângulos.** Compare $ABM$ e $ACM$.
 
-**Passo 2 — listar o que é igual.** $AB = AC$ (hipótese), $BM = CM$ ($M$ é ponto médio), $AM = AM$ (lado comum).
+**Passo 2� listar o que é igual.** $AB = AC$ (hipótese), $BM = CM$ ($M$ é ponto médio), $AM = AM$ (lado comum).
 
-**Passo 3 — caso.** Por **LLL**, $\triangle ABM \equiv \triangle ACM$.
+**Passo 3� caso.** Por **LLL**, $\triangle ABM \equiv \triangle ACM$.
 
-**Passo 4 — colher os frutos.**
+**Passo 4� colher os frutos.**
 - $B\hat{A}M = C\hat{A}M$: $AM$ é bissetriz.
 - $A\hat{M}B = A\hat{M}C$, e esses ângulos são suplementares (somam um raso). Dois ângulos iguais que somam $180^\circ$ medem $90^\circ$ cada: $AM \perp BC$. $\blacksquare$
 
@@ -218,7 +218,7 @@ $$P \text{ está na mediatriz de } AB \iff PA = PB.$$`, prova: String.raw`**($\R
 **($\Rightarrow$)** Se $P$ está na bissetriz, os triângulos retângulos $OPD$ e $OPE$ têm $OP$ comum (hipotenusa), $P\hat{O}D = P\hat{O}E$ e ângulos retos em $D$, $E$. Por **LAAo**, são congruentes: $PD = PE$.
 
 **($\Leftarrow$)** Se $PD = PE$, os triângulos retângulos $OPD$ e $OPE$ têm hipotenusa comum e catetos $PD = PE$. Pelo caso **hipotenusa-cateto**, são congruentes: $P\hat{O}D = P\hat{O}E$. $\blacksquare$` },
-    { tipo: 'figura', svg: FIG_BISS, legenda: 'P na bissetriz do ângulo O ⟺ PD = PE (distâncias aos lados).' },
+    { tipo: 'figura', svg: FIG_BISS, legenda: 'P na bissetriz do ângulo O�� PD = PE (distâncias aos lados).' },
     { tipo: 'texto', titulo: 'Agora, as desigualdades', md: String.raw`Até aqui comparamos coisas **iguais**. A segunda metade do módulo compara coisas **diferentes**: qual ângulo é maior, qual lado é maior, quando três segmentos formam um triângulo. A ferramenta-chave é uma versão "fraca" do teorema do ângulo externo, que **não usa** o postulado das paralelas.` },
     { tipo: 'teorema', titulo: 'Desigualdade do ângulo externo', md: String.raw`Todo ângulo externo de um triângulo é **maior** que cada um dos ângulos internos não adjacentes a ele.`, prova: String.raw`Seja $ABC$ e $D$ no prolongamento de $BC$ além de $C$. Vamos mostrar que $A\hat{C}D > \hat{A}$.
 
@@ -228,8 +228,8 @@ $$P \text{ está na mediatriz de } AB \iff PA = PB.$$`, prova: String.raw`**($\R
 
 Para comparar com $\hat{B}$, repita o argumento usando o ponto médio de $BC$ e o ângulo oposto pelo vértice a $A\hat{C}D$. $\blacksquare$
 
-**Comentário:** não usamos a soma $180^\circ$! Por isso esse resultado vale também na geometria hiperbólica — e foi ele que usamos no módulo 1 para provar a recíproca das paralelas.` },
-    { tipo: 'figura', svg: FIG_EXT_DESIG, legenda: 'Construção da prova: M ponto médio de AC, ME = BM. O ângulo ∠MCE copia ∠A e cabe dentro do externo ∠ACD.' },
+**Comentário:** não usamos a soma $180^\circ$! Por isso esse resultado vale também na geometria hiperbólica� e foi ele que usamos no módulo 1 para provar a recíproca das paralelas.` },
+    { tipo: 'figura', svg: FIG_EXT_DESIG, legenda: 'Construção da prova: M ponto médio de AC, ME = BM. O ângulo��MCE copia��A e cabe dentro do externo��ACD.' },
     { tipo: 'teorema', titulo: 'Maior lado opõe-se ao maior ângulo', md: String.raw`Num triângulo $ABC$: $\;AC > AB \iff \hat{B} > \hat{C}$.`, prova: String.raw`**($\Rightarrow$)** Se $AC > AB$, marque $D$ no lado $AC$ com $AD = AB$. O triângulo $ABD$ é isósceles: $A\hat{B}D = A\hat{D}B$.
 - $A\hat{D}B$ é externo ao triângulo $BDC$, logo $A\hat{D}B > \hat{C}$ (desigualdade do ângulo externo).
 - $D$ está entre $A$ e $C$, logo $\hat{B} = A\hat{B}C > A\hat{B}D$.
@@ -248,14 +248,14 @@ Consequência: cada lado é **maior que a diferença** dos outros dois, $|AB - A
 Portanto $BC < AB + AC$. $\blacksquare$
 
 **Diferença:** de $AB < AC + BC$ vem $AB - AC < BC$; trocando os papéis, $AC - AB < BC$. Logo $|AB - AC| < BC$.` },
-    { tipo: 'figura', svg: FIG_DESIG, legenda: 'Prova da desigualdade triangular: AD = AC "estica" o caminho B → A → C numa linha reta BD.' },
+    { tipo: 'figura', svg: FIG_DESIG, legenda: 'Prova da desigualdade triangular: AD = AC "estica" o caminho B�� A�� C numa linha reta BD.' },
     { tipo: 'widget', widget: 'DesigualdadeTriangular' },
-    { tipo: 'exemplo', titulo: 'Exemplo 2 — quantos triângulos?', md: String.raw`Dois lados de um triângulo medem $4$ e $10$. Quantos valores inteiros pode ter o terceiro lado? E se o triângulo for isósceles, qual o seu perímetro?`, solucao: String.raw`**Passo 1.** Pela desigualdade triangular, $10 - 4 < x < 10 + 4$, isto é, $6 < x < 14$.
+    { tipo: 'exemplo', titulo: 'Exemplo 2� quantos triângulos?', md: String.raw`Dois lados de um triângulo medem $4$ e $10$. Quantos valores inteiros pode ter o terceiro lado? E se o triângulo for isósceles, qual o seu perímetro?`, solucao: String.raw`**Passo 1.** Pela desigualdade triangular, $10 - 4 < x < 10 + 4$, isto é, $6 < x < 14$.
 
-**Passo 2.** Inteiros: $7, 8, \dots, 13$ — são $13 - 7 + 1 = 7$ valores.
+**Passo 2.** Inteiros: $7, 8, \dots, 13$� são $13 - 7 + 1 = 7$ valores.
 
 **Passo 3 (isósceles).** O terceiro lado teria que ser $4$ ou $10$. Mas $4$ não satisfaz $6 < x$ (o triângulo $4, 4, 10$ não fecha, pois $4 + 4 < 10$). Logo é $10$, e o perímetro é $4 + 10 + 10 = 24$.` },
-    { tipo: 'exemplo', titulo: 'Exemplo 3 — nível ENQ: o ângulo de 36°', md: String.raw`No triângulo $ABC$, $AB = AC$. Um ponto $D$ do lado $AC$ satisfaz $AD = BD = BC$. Calcule $\hat{A}$.`, solucao: String.raw`**Passo 1.** Seja $\hat{A} = x$. Como $AD = BD$, o triângulo $ABD$ é isósceles: $A\hat{B}D = x$.
+    { tipo: 'exemplo', titulo: 'Exemplo 3� nível ENQ: o ângulo de 36°', md: String.raw`No triângulo $ABC$, $AB = AC$. Um ponto $D$ do lado $AC$ satisfaz $AD = BD = BC$. Calcule $\hat{A}$.`, solucao: String.raw`**Passo 1.** Seja $\hat{A} = x$. Como $AD = BD$, o triângulo $ABD$ é isósceles: $A\hat{B}D = x$.
 
 **Passo 2.** $B\hat{D}C$ é externo ao triângulo $ABD$: $B\hat{D}C = x + x = 2x$.
 
@@ -344,7 +344,7 @@ A banca desconta quando o caso não é citado ou quando se usa LLA.` },
         { enunciado: String.raw`(b) Prove que $AM \perp BC$.`, valor: 0.5, solucao: String.raw`$\triangle ABM \equiv \triangle ACM$ por LLL ($AB = AC$, $BM = CM$, $AM$ comum). Logo $A\hat{M}B = A\hat{M}C$; como somam $180^\circ$, cada um mede $90^\circ$.` },
       ],
       solucao: String.raw`Ver itens.`,
-      rubrica: ['(a) 0,25: estabelece a correspondência adequada e as três igualdades', '(a) 0,25: cita LAL e conclui', '(b) 0,25: prova a congruência ABM ≡ ACM citando o caso', '(b) 0,25: conclui que os ângulos em M são retos (iguais e suplementares)'] },
+      rubrica: ['(a) 0,25: estabelece a correspondência adequada e as três igualdades', '(a) 0,25: cita LAL e conclui', '(b) 0,25: prova a congruência ABM�� ACM citando o caso', '(b) 0,25: conclui que os ângulos em M são retos (iguais e suplementares)'] },
     { id: 'ge-cong-q14', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1,
       enunciado: String.raw`Prove que um ponto $P$ do plano está na mediatriz do segmento $AB$ se, e somente se, $PA = PB$.`,
       solucao: String.raw`Seja $M$ o ponto médio de $AB$ e $m$ a mediatriz.
@@ -358,9 +358,9 @@ A banca desconta quando o caso não é citado ou quando se usa LLA.` },
 (b) Use (a) para provar a desigualdade triangular $BC < AB + AC$.`,
       itens: [
         { enunciado: String.raw`(a) Se $AC > AB$, então $\hat{B} > \hat{C}$.`, valor: 0.5, solucao: String.raw`Tome $D$ em $AC$ com $AD = AB$ (possível pois $AC > AB$). $\triangle ABD$ é isósceles: $A\hat{B}D = A\hat{D}B$. $A\hat{D}B$ é externo ao $\triangle BDC$, logo $A\hat{D}B > \hat{C}$. Como $D$ está no interior do ângulo $\hat{B}$, $\hat{B} > A\hat{B}D$. Logo $\hat{B} > A\hat{B}D = A\hat{D}B > \hat{C}$.` },
-        { enunciado: String.raw`(b) Prove que $BC < AB + AC$.`, valor: 0.75, solucao: String.raw`Prolongue $BA$ até $D$ com $AD = AC$; então $BD = AB + AC$. $\triangle ACD$ é isósceles, logo $A\hat{C}D = A\hat{D}C$. Como $A$ está entre $B$ e $D$, $B\hat{C}D > A\hat{C}D = B\hat{D}C$. Pela recíproca de (a) (maior ângulo opõe-se a maior lado — que segue de (a) e do teorema do isósceles por exclusão), no $\triangle BCD$: $BD > BC$. Logo $BC < AB + AC$.` },
+        { enunciado: String.raw`(b) Prove que $BC < AB + AC$.`, valor: 0.75, solucao: String.raw`Prolongue $BA$ até $D$ com $AD = AC$; então $BD = AB + AC$. $\triangle ACD$ é isósceles, logo $A\hat{C}D = A\hat{D}C$. Como $A$ está entre $B$ e $D$, $B\hat{C}D > A\hat{C}D = B\hat{D}C$. Pela recíproca de (a) (maior ângulo opõe-se a maior lado� que segue de (a) e do teorema do isósceles por exclusão), no $\triangle BCD$: $BD > BC$. Logo $BC < AB + AC$.` },
       ],
-      solucao: String.raw`A desigualdade triangular decorre de "maior ângulo ↔ maior lado", que por sua vez decorre da desigualdade do ângulo externo.`,
+      solucao: String.raw`A desigualdade triangular decorre de "maior ângulo� maior lado", que por sua vez decorre da desigualdade do ângulo externo.`,
       rubrica: ['(a) 0,25: construção de D com AD = AB e isósceles', '(a) 0,25: uso correto do ângulo externo e encadeamento', '(b) 0,25: construção de D com AD = AC no prolongamento', '(b) 0,25: comparação dos ângulos em C e D', '(b) 0,25: aplica a recíproca de (a) (justificada) e conclui'] },
     { id: 'ge-cong-q16', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1,
       enunciado: String.raw`Seja $P$ um ponto interior ao ângulo $A\hat{O}B$, e sejam $D$ e $E$ os pés das perpendiculares de $P$ às retas $OA$ e $OB$. Prove que $P$ pertence à bissetriz de $A\hat{O}B$ se, e somente se, $PD = PE$.`,

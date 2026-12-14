@@ -325,7 +325,7 @@ Repare: se tivéssemos começado pela unidade ($10$ opções), depois a dezena (
 
 Pelo princípio aditivo: $72 + 256 = 328$.
 
-**Conferência:** os ímpares são $5 \cdot 8 \cdot 8 = 320$ (unidade ímpar, centena diferente de $0$ e da unidade, dezena). E $328 + 320 = 648$, o total do Exemplo 4. ✓`,
+**Conferência:** os ímpares são $5 \cdot 8 \cdot 8 = 320$ (unidade ímpar, centena diferente de $0$ e da unidade, dezena). E $328 + 320 = 648$, o total do Exemplo 4. Confere.`,
     },
     {
       tipo: 'quiz',

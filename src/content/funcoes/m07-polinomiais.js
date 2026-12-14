@@ -72,7 +72,7 @@ $$(x-1)(ax^2+bx+c) = ax^3 + (b - a)x^2 + (c - b)x - c.$$
 - $x^3$: $a = 2$;
 - $x^2$: $b - a = -1 \Rightarrow b = 1$;
 - $x^1$: $c - b = -4 \Rightarrow c = -3$;
-- $x^0$: $-c = 3 \Rightarrow c = -3$. ✓ (confere!)
+- $x^0$: $-c = 3 \Rightarrow c = -3$. (confere)
 
 **Resposta:** $a = 2$, $b = 1$, $c = -3$. Note que a última equação serviu de **conferência** — se não batesse, a igualdade seria impossível.`,
     },
@@ -100,7 +100,7 @@ $$p - 2x\,d = -3x^2 + 2x - 5.$$
 $$(-3x^2 + 2x - 5) - (-3x^2 - 3) = 2x - 2.$$
 **Passo 3:** o grau de $2x - 2$ é $1 < 2$: paramos.
 
-**Resposta:** $q(x) = 2x - 3$, $r(x) = 2x - 2$. Conferência: $(x^2+1)(2x-3) + 2x - 2 = 2x^3 - 3x^2 + 2x - 3 + 2x - 2 = 2x^3 - 3x^2 + 4x - 5$. ✓`,
+**Resposta:** $q(x) = 2x - 3$, $r(x) = 2x - 2$. Conferência: $(x^2+1)(2x-3) + 2x - 2 = 2x^3 - 3x^2 + 2x - 3 + 2x - 2 = 2x^3 - 3x^2 + 4x - 5$.`,
     },
     {
       tipo: 'texto', titulo: 'Dividir por $x - a$: o dispositivo de Briot-Ruffini',
@@ -222,11 +222,11 @@ $-a\sigma_1 = b$, $a\sigma_2 = c$, $-a\sigma_3 = d$. Isolando, saem as fórmulas
 
 **Passo 2 — Girard (soma):** $(m - d) + m + (m + d) = 3m = 9$, então $m = 3$.
 
-**Passo 3 — conferir que 3 é raiz:** $27 - 81 + 69 - 15 = 0$. ✓
+**Passo 3 — conferir que 3 é raiz:** $27 - 81 + 69 - 15 = 0$.
 
 **Passo 4 — Girard (produto):** $(3 - d)\cdot 3 \cdot (3 + d) = 15 \Rightarrow 9 - d^2 = 5 \Rightarrow d = \pm 2$.
 
-**Resposta:** as raízes são $1, 3, 5$. Conferência com $\sigma_2$: $1\cdot3 + 1\cdot5 + 3\cdot5 = 23$. ✓`,
+**Resposta:** as raízes são $1, 3, 5$. Conferência com $\sigma_2$: $1\cdot3 + 1\cdot5 + 3\cdot5 = 23$.`,
     },
     {
       tipo: 'dica',

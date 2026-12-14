@@ -1,4 +1,4 @@
-// Módulo 6 — Trigonometria no triângulo: razões, lei dos senos e lei dos cossenos
+// Módulo 6� Trigonometria no triângulo: razões, lei dos senos e lei dos cossenos
 
 // Tag que troca \sen e \tg pelos operadores do KaTeX (que não conhece \sen).
 const R = (s, ...v) => String.raw(s, ...v)
@@ -25,17 +25,17 @@ const FIG_NOTAVEIS = `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/s
   <line x1="30" y1="160" x2="150" y2="40" stroke="var(--accent)" stroke-width="2.5"/>
   <path d="M60,160 A30,30 0 0 0 51.2,138.8" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
   <text x="62" y="150" fill="var(--accent)" font-size="13">45°</text>
-  <text x="84" y="180" fill="currentColor" font-size="14" font-style="italic">ℓ</text>
-  <text x="156" y="104" fill="currentColor" font-size="14" font-style="italic">ℓ</text>
-  <text x="66" y="92" fill="var(--accent)" font-size="14">ℓ√2</text>
+  <text x="84" y="180" fill="currentColor" font-size="14" font-style="italic">�</text>
+  <text x="156" y="104" fill="currentColor" font-size="14" font-style="italic">�</text>
+  <text x="66" y="92" fill="var(--accent)" font-size="14">���2</text>
   <polygon points="220,190 380,190 300,51.4" fill="none" stroke="currentColor" stroke-width="2"/>
   <line x1="300" y1="51.4" x2="300" y2="190" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
   <path d="M300,178 L312,178 L312,190" fill="none" stroke="currentColor" stroke-width="1.3"/>
   <text x="234" y="184" fill="currentColor" font-size="13">60°</text>
   <text x="284" y="88" fill="currentColor" font-size="13">30°</text>
-  <text x="236" y="118" fill="currentColor" font-size="14" font-style="italic">ℓ</text>
-  <text x="250" y="208" fill="currentColor" font-size="14" font-style="italic">ℓ/2</text>
-  <text x="306" y="136" fill="var(--accent)" font-size="14">ℓ√3/2</text>
+  <text x="236" y="118" fill="currentColor" font-size="14" font-style="italic">�</text>
+  <text x="250" y="208" fill="currentColor" font-size="14" font-style="italic">�/2</text>
+  <text x="306" y="136" fill="var(--accent)" font-size="14">���3/2</text>
 </svg>`;
 
 const FIG_LEICOS = `<svg viewBox="0 0 410 225" xmlns="http://www.w3.org/2000/svg">
@@ -50,7 +50,7 @@ const FIG_LEICOS = `<svg viewBox="0 0 410 225" xmlns="http://www.w3.org/2000/svg
   <text x="140" y="120" fill="currentColor" font-size="14" font-style="italic">a</text>
   <text x="86" y="130" fill="var(--accent)" font-size="14" font-style="italic">h</text>
   <text x="48" y="184" fill="var(--ink-2)" font-size="13" font-style="italic">x</text>
-  <text x="124" y="184" fill="var(--ink-2)" font-size="13" font-style="italic">c − x</text>
+  <text x="124" y="184" fill="var(--ink-2)" font-size="13" font-style="italic">c�� x</text>
   <text x="60" y="222" fill="currentColor" font-size="13">Â agudo</text>
   <line x1="250" y1="190" x2="300" y2="190" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 4"/>
   <polygon points="300,190 390,190 250,70" fill="color-mix(in srgb, var(--accent) 8%, transparent)" stroke="currentColor" stroke-width="2"/>
@@ -95,8 +95,8 @@ const FIG_AMBIGUO = `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/sv
   <circle cx="110.6" cy="190" r="3.5" fill="var(--accent)"/><circle cx="229.4" cy="190" r="3.5" fill="currentColor"/>
   <text x="24" y="206" fill="currentColor" font-size="15">A</text>
   <text x="166" y="72" fill="currentColor" font-size="15">C</text>
-  <text x="100" y="210" fill="var(--accent)" font-size="14">B₁</text>
-  <text x="224" y="210" fill="currentColor" font-size="14">B₂</text>
+  <text x="100" y="210" fill="var(--accent)" font-size="14">B��</text>
+  <text x="224" y="210" fill="currentColor" font-size="14">B��</text>
   <text x="90" y="128" fill="currentColor" font-size="14" font-style="italic">b</text>
   <text x="124" y="142" fill="var(--accent)" font-size="14" font-style="italic">a</text>
   <text x="206" y="134" fill="currentColor" font-size="14" font-style="italic">a</text>
@@ -116,7 +116,7 @@ const FIG_MEDIANA = `<svg viewBox="0 0 370 220" xmlns="http://www.w3.org/2000/sv
   <text x="248" y="110" fill="currentColor" font-size="14" font-style="italic">b</text>
   <text x="100" y="208" fill="currentColor" font-size="13">a/2</text>
   <text x="250" y="208" fill="currentColor" font-size="13">a/2</text>
-  <text x="174" y="118" fill="var(--accent)" font-size="14" font-style="italic">mₐ</text>
+  <text x="174" y="118" fill="var(--accent)" font-size="14" font-style="italic">m��</text>
   <text x="146" y="180" fill="var(--ink-2)" font-size="12">θ</text>
 </svg>`;
 
@@ -137,9 +137,9 @@ export default {
     {
       tipo: 'texto',
       titulo: 'Da semelhança às razões trigonométricas',
-      md: R`Imagine dois triângulos retângulos com o mesmo ângulo agudo $\alpha$ — um pequeno, desenhado no caderno, e um enorme, formado por um prédio, sua sombra e o raio de sol. Pelo caso **AA** eles são semelhantes. Então as **razões** entre lados correspondentes são iguais: "cateto oposto ÷ hipotenusa" dá o mesmo número nos dois.
+      md: R`Imagine dois triângulos retângulos com o mesmo ângulo agudo $\alpha$� um pequeno, desenhado no caderno, e um enorme, formado por um prédio, sua sombra e o raio de sol. Pelo caso **AA** eles são semelhantes. Então as **razões** entre lados correspondentes são iguais: "cateto oposto ÷ hipotenusa" dá o mesmo número nos dois.
 
-Isso é extraordinário: essa razão **não depende do tamanho do triângulo, só do ângulo**. Dá para dar nome a ela e tabelá-la. É assim que nasce a trigonometria — "medida de triângulos" — e é por isso que ela permite medir alturas de prédios, larguras de rios e distâncias até estrelas sem sair do lugar.`,
+Isso é extraordinário: essa razão **não depende do tamanho do triângulo, só do ângulo**. Dá para dar nome a ela e tabelá-la. É assim que nasce a trigonometria� "medida de triângulos"� e é por isso que ela permite medir alturas de prédios, larguras de rios e distâncias até estrelas sem sair do lugar.`,
     },
     {
       tipo: 'definicao',
@@ -165,10 +165,10 @@ $$\sen^2\alpha + \cos^2\alpha = 1, \qquad \tg\alpha = \frac{\sen\alpha}{\cos\alp
       titulo: 'Os ângulos notáveis, sem decorar',
       md: R`Os valores para $30^\circ$, $45^\circ$ e $60^\circ$ saem de duas figuras simples.
 
-**$45^\circ$ — metade de um quadrado.** A diagonal de um quadrado de lado $\ell$ mede $\ell\sqrt2$ e forma $45^\circ$ com os lados. Então
+**$45^\circ$� metade de um quadrado.** A diagonal de um quadrado de lado $\ell$ mede $\ell\sqrt2$ e forma $45^\circ$ com os lados. Então
 $$\sen 45^\circ = \cos 45^\circ = \frac{\ell}{\ell\sqrt2} = \frac{\sqrt2}{2}, \qquad \tg 45^\circ = 1.$$
 
-**$30^\circ$ e $60^\circ$ — metade de um triângulo equilátero.** A altura de um equilátero de lado $\ell$ divide-o em dois triângulos retângulos com ângulos $30^\circ$ (no topo), $60^\circ$ (na base), hipotenusa $\ell$, cateto menor $\frac{\ell}{2}$ e altura $\frac{\ell\sqrt3}{2}$. Então
+**$30^\circ$ e $60^\circ$� metade de um triângulo equilátero.** A altura de um equilátero de lado $\ell$ divide-o em dois triângulos retângulos com ângulos $30^\circ$ (no topo), $60^\circ$ (na base), hipotenusa $\ell$, cateto menor $\frac{\ell}{2}$ e altura $\frac{\ell\sqrt3}{2}$. Então
 $$\sen 30^\circ = \cos 60^\circ = \frac12, \qquad \sen 60^\circ = \cos 30^\circ = \frac{\sqrt3}{2}, \qquad \tg 30^\circ = \frac{\sqrt3}{3}, \quad \tg 60^\circ = \sqrt3.$$
 
 | | $30^\circ$ | $45^\circ$ | $60^\circ$ |
@@ -223,7 +223,7 @@ Repare: foi **justamente** a definição $\cos(180^\circ - A) = -\cos A$ que fez
     { tipo: 'widget', widget: 'LeiCossenos' },
     {
       tipo: 'exemplo',
-      titulo: 'Exemplo 1 — lado oposto a um ângulo conhecido',
+      titulo: 'Exemplo 1� lado oposto a um ângulo conhecido',
       md: R`Num triângulo, $b = 5$, $c = 8$ e $A = 60^\circ$. Calcule $a$ e o cosseno do ângulo $B$.`,
       solucao: R`**Passo 1:** $a^2 = 5^2 + 8^2 - 2\cdot5\cdot8\cdot\cos60^\circ = 25 + 64 - 80\cdot\frac12 = 49$, logo $a = 7$.
 
@@ -231,7 +231,7 @@ Repare: foi **justamente** a definição $\cos(180^\circ - A) = -\cos A$ que fez
 $$\cos B = \frac{a^2 + c^2 - b^2}{2ac} = \frac{49 + 64 - 25}{2\cdot7\cdot8} = \frac{88}{112} = \frac{11}{14}.$$
 Como $\cos B > 0$, $B$ é agudo.
 
-**Lição:** a lei dos cossenos serve nos dois sentidos — dados dois lados e o ângulo entre eles, achamos o terceiro lado (LAL); dados os três lados, achamos qualquer ângulo (LLL).`,
+**Lição:** a lei dos cossenos serve nos dois sentidos� dados dois lados e o ângulo entre eles, achamos o terceiro lado (LAL); dados os três lados, achamos qualquer ângulo (LLL).`,
     },
     {
       tipo: 'quiz',
@@ -246,11 +246,11 @@ Como $\cos B > 0$, $B$ é agudo.
       md: R`Em todo triângulo $ABC$ inscrito numa circunferência de raio $R$:
 $$\frac{a}{\sen A} = \frac{b}{\sen B} = \frac{c}{\sen C} = 2R.$$
 Ou seja, os lados são proporcionais aos senos dos ângulos opostos, e a constante de proporcionalidade é o **diâmetro** da circunferência circunscrita.`,
-      prova: R`Basta provar $a = 2R\sen A$ (os outros lados são análogos). Seja $O$ o circuncentro e $D$ o ponto diametralmente oposto a $B$, de modo que $BD = 2R$. Como $BD$ é diâmetro, o ângulo inscrito $\angle BCD$ é **reto** (enxerga uma semicircunferência — módulo do círculo).
+      prova: R`Basta provar $a = 2R\sen A$ (os outros lados são análogos). Seja $O$ o circuncentro e $D$ o ponto diametralmente oposto a $B$, de modo que $BD = 2R$. Como $BD$ é diâmetro, o ângulo inscrito $\angle BCD$ é **reto** (enxerga uma semicircunferência� módulo do círculo).
 
 **Caso 1: $A$ agudo.** $A$ e $D$ ficam do mesmo lado da corda $BC$, então $\angle BDC = \angle BAC = A$ (ângulos inscritos que enxergam o mesmo arco $BC$). No triângulo retângulo $BCD$: $BC = BD\cdot\sen\angle BDC$, isto é, $a = 2R\sen A$.
 
-**Caso 2: $A$ obtuso.** Agora $A$ e $D$ ficam em lados opostos de $BC$, e $ABDC$ é um quadrilátero inscrito: $\angle BDC = 180^\circ - A$. Então $a = 2R\sen(180^\circ - A) = 2R\sen A$ — de novo, graças à definição $\sen(180^\circ - A) = \sen A$.
+**Caso 2: $A$ obtuso.** Agora $A$ e $D$ ficam em lados opostos de $BC$, e $ABDC$ é um quadrilátero inscrito: $\angle BDC = 180^\circ - A$. Então $a = 2R\sen(180^\circ - A) = 2R\sen A$� de novo, graças à definição $\sen(180^\circ - A) = \sen A$.
 
 **Caso 3: $A$ reto.** Então $BC$ é diâmetro: $a = 2R = 2R\sen 90^\circ$. $\blacksquare$`,
     },
@@ -258,7 +258,7 @@ Ou seja, os lados são proporcionais aos senos dos ângulos opostos, e a constan
     { tipo: 'widget', widget: 'LeiSenos' },
     {
       tipo: 'exemplo',
-      titulo: 'Exemplo 2 — resolvendo um triângulo (ALA)',
+      titulo: 'Exemplo 2� resolvendo um triângulo (ALA)',
       md: R`Num triângulo, $a = 10$, $A = 30^\circ$ e $B = 45^\circ$. Calcule o raio $R$ da circunferência circunscrita e os lados $b$ e $c$.`,
       solucao: R`**Passo 1 (o diâmetro):** $2R = \dfrac{a}{\sen A} = \dfrac{10}{1/2} = 20$, logo $R = 10$.
 
@@ -304,19 +304,19 @@ Na lei dos senos isso aparece assim: $\sen B = \dfrac{b\sen A}{a}$ tem **duas** 
     },
     {
       tipo: 'exemplo',
-      titulo: 'Exemplo 3 — o comprimento da mediana (Apolônio)',
+      titulo: 'Exemplo 3� o comprimento da mediana (Apolônio)',
       md: R`Seja $M$ o ponto médio de $BC$ e $m_a = AM$ a mediana relativa ao lado $a$. Prove que
 $$m_a^2 = \frac{2b^2 + 2c^2 - a^2}{4}$$
 e calcule $m_a$ para $a = 8$, $b = 7$, $c = 9$.`,
-      solucao: R`**Passo 1 — dois triângulos com ângulos suplementares em $M$.** Seja $\theta = \angle AMB$. Então $\angle AMC = 180^\circ - \theta$ e $\cos\angle AMC = -\cos\theta$.
+      solucao: R`**Passo 1� dois triângulos com ângulos suplementares em $M$.** Seja $\theta = \angle AMB$. Então $\angle AMC = 180^\circ - \theta$ e $\cos\angle AMC = -\cos\theta$.
 
-**Passo 2 — lei dos cossenos em cada um** (com $BM = MC = \frac a2$):
+**Passo 2� lei dos cossenos em cada um** (com $BM = MC = \frac a2$):
 $$c^2 = m_a^2 + \frac{a^2}{4} - a\,m_a\cos\theta, \qquad b^2 = m_a^2 + \frac{a^2}{4} + a\,m_a\cos\theta.$$
 
-**Passo 3 — somar** (os termos com $\cos\theta$ se cancelam):
+**Passo 3� somar** (os termos com $\cos\theta$ se cancelam):
 $$b^2 + c^2 = 2m_a^2 + \frac{a^2}{2} \;\Longrightarrow\; m_a^2 = \frac{2b^2 + 2c^2 - a^2}{4}.$$
 
-**Passo 4 — números:** $m_a^2 = \dfrac{2\cdot49 + 2\cdot81 - 64}{4} = \dfrac{196}{4} = 49$, logo $m_a = 7$.
+**Passo 4� números:** $m_a^2 = \dfrac{2\cdot49 + 2\cdot81 - 64}{4} = \dfrac{196}{4} = 49$, logo $m_a = 7$.
 
 *Bônus:* num paralelogramo de lados $b, c$ e diagonais $d_1, d_2$, as diagonais se cortam ao meio; aplicando Apolônio obtém-se a **lei do paralelogramo** $d_1^2 + d_2^2 = 2(b^2 + c^2)$.`,
     },
@@ -326,19 +326,19 @@ $$b^2 + c^2 = 2m_a^2 + \frac{a^2}{2} \;\Longrightarrow\; m_a^2 = \frac{2b^2 + 2c
       md: R`**Qual lei usar?**
 - Conheço **dois lados e o ângulo entre eles** (LAL) ou **os três lados** (LLL): **lei dos cossenos**.
 - Conheço **dois ângulos e um lado** (ALA, LAA), ou o problema fala em **circunferência circunscrita**: **lei dos senos**.
-- Conheço **dois lados e um ângulo oposto a um deles** (LLA): lei dos senos, mas cuidado com o caso ambíguo (ou lei dos cossenos, que vira uma equação do $2^\circ$ grau no lado desconhecido — duas raízes positivas = dois triângulos).
+- Conheço **dois lados e um ângulo oposto a um deles** (LLA): lei dos senos, mas cuidado com o caso ambíguo (ou lei dos cossenos, que vira uma equação do $2^\circ$ grau no lado desconhecido� duas raízes positivas = dois triângulos).
 - Pediram **área** com um ângulo: $\frac12 bc\sen A$. Pediram $R$ com os três lados: $R = \frac{abc}{4S}$.`,
     },
   ],
   pontosChave: [
     { ideia: 'Seno, cosseno e tangente são razões entre lados do triângulo retângulo que dependem só do ângulo (semelhança)', termos: ['seno', 'cosseno', 'tangente', 'cateto oposto', 'hipotenusa', 'semelhanca'] },
     { ideia: 'Relação fundamental sen² + cos² = 1 (é Pitágoras) e valores notáveis de 30°, 45°, 60°', termos: ['sen^2', 'sen²', 'relacao fundamental', '30', '45', '60'] },
-    { ideia: 'Para ângulo obtuso: sen(180° − x) = sen x e cos(180° − x) = −cos x; o sinal do cosseno classifica o ângulo', termos: ['obtuso', '180', 'suplementar', 'cosseno negativo'] },
-    { ideia: 'Lei dos cossenos: a² = b² + c² − 2bc cos A (Pitágoras corrigido)', termos: ['lei dos cossenos', '2bc', 'cos a'] },
+    { ideia: 'Para ângulo obtuso: sen(180°�� x) = sen x e cos(180°�� x) =��cos x; o sinal do cosseno classifica o ângulo', termos: ['obtuso', '180', 'suplementar', 'cosseno negativo'] },
+    { ideia: 'Lei dos cossenos: a² = b² + c²�� 2bc cos A (Pitágoras corrigido)', termos: ['lei dos cossenos', '2bc', 'cos a'] },
     { ideia: 'Lei dos senos: a/sen A = b/sen B = c/sen C = 2R (diâmetro da circunscrita)', termos: ['lei dos senos', '2r', 'circunscrita', 'diametro'] },
     { ideia: 'Área S = ½ bc sen A e S = abc/4R', termos: ['area', 'bc sen', 'abc/4r', 'metade'] },
     { ideia: 'Caso ambíguo LLA: dois lados e um ângulo oposto podem dar zero, um ou dois triângulos', termos: ['ambiguo', 'lla', 'dois triangulos'] },
-    { ideia: 'Mediana (Apolônio): m² = (2b² + 2c² − a²)/4', termos: ['mediana', 'apolonio', '2b^2', '2b²'] },
+    { ideia: 'Mediana (Apolônio): m² = (2b² + 2c²�� a²)/4', termos: ['mediana', 'apolonio', '2b^2', '2b²'] },
   ],
   questoes: [
     {
@@ -440,7 +440,7 @@ $$b^2 + c^2 = 2m_a^2 + \frac{a^2}{2} \;\Longrightarrow\; m_a^2 = \frac{2b^2 + 2c
       rubrica: [
         '0,25: traça a altura e identifica a posição de H em cada caso',
         '0,5: caso agudo completo (x = b cos A, Pitágoras duas vezes)',
-        '0,375: caso obtuso completo, usando cos(180° − A) = −cos A',
+        '0,375: caso obtuso completo, usando cos(180°�� A) =��cos A',
         '0,125: menciona o caso reto (Pitágoras)',
       ],
     },
@@ -461,7 +461,7 @@ Em todos os casos $\dfrac{a}{\sen A} = 2R$. $\blacksquare$`,
       rubrica: [
         '0,25: constrói o diâmetro BD e justifica que BCD é retângulo em C',
         '0,5: caso agudo: ângulos inscritos no mesmo arco e razão seno no triângulo BCD',
-        '0,375: caso obtuso via quadrilátero inscrito e sen(180° − A) = sen A',
+        '0,375: caso obtuso via quadrilátero inscrito e sen(180°�� A) = sen A',
         '0,125: caso reto',
       ],
     },
@@ -480,7 +480,7 @@ Em todos os casos $\dfrac{a}{\sen A} = 2R$. $\blacksquare$`,
       solucao: R`Ver itens.`,
       rubrica: [
         '0,375: expressa a altura como b sen A no caso agudo',
-        '0,25: trata o caso obtuso (e reto) usando sen(180° − A) = sen A',
+        '0,25: trata o caso obtuso (e reto) usando sen(180°�� A) = sen A',
         '0,375: substitui sen A = a/(2R) e conclui abc = 4RS',
         '0,25: calcula R = 5 e relaciona com a hipotenusa',
       ],
@@ -499,7 +499,7 @@ Em todos os casos $\dfrac{a}{\sen A} = 2R$. $\blacksquare$`,
       solucao: R`Ver itens. O truque central é usar os ângulos suplementares em $M$, cujos cossenos são opostos.`,
       rubrica: [
         '0,25: aplica a lei dos cossenos nos dois triângulos ABM e ACM',
-        '0,25: usa cos(180° − θ) = −cos θ',
+        '0,25: usa cos(180°�� θ) =��cos θ',
         '0,25: soma e isola AM²',
         '0,25: identifica a mediana no paralelogramo (diagonais se bissectam)',
         '0,25: conclui a lei do paralelogramo',
@@ -542,7 +542,7 @@ Como $A, B \in (0^\circ, 180^\circ)$ e nenhum é reto: se $\tg A = \tg B > 0$, a
       R`LAL ou LLL $\Rightarrow$ lei dos cossenos; ALA, LAA ou circunferência circunscrita $\Rightarrow$ lei dos senos.`,
       R`Para saber se um triângulo é obtusângulo, basta o sinal de $b^2 + c^2 - a^2$ para o maior lado $a$.`,
       R`$\sen75^\circ = \frac{\sqrt6 + \sqrt2}{4}$ e $\sen15^\circ = \frac{\sqrt6 - \sqrt2}{4}$ aparecem com frequência.`,
-      R`Medianas: ângulos suplementares no ponto médio têm cossenos opostos — some as duas leis dos cossenos.`,
+      R`Medianas: ângulos suplementares no ponto médio têm cossenos opostos� some as duas leis dos cossenos.`,
     ],
     erros: [
       R`Esquecer que $\sen B = k$ tem duas soluções em $(0^\circ, 180^\circ)$: $B$ e $180^\circ - B$ (caso ambíguo).`,

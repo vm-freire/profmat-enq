@@ -1,4 +1,4 @@
-// Módulo 1 — Conceitos primitivos, ângulos e paralelismo
+// Módulo 1� Conceitos primitivos, ângulos e paralelismo
 const FIG_PRIMITIVOS = `<svg viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg">
   <g stroke="currentColor" stroke-width="2" fill="none">
     <line x1="20" y1="40" x2="400" y2="40"/>
@@ -66,7 +66,7 @@ const FIG_SOMA = `<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg">
     <text x="144" y="40">A</text><text x="42" y="196">B</text><text x="344" y="196">C</text>
     <text x="96" y="170">β</text><text x="285" y="174">γ</text>
     <text x="108" y="68">β</text><text x="182" y="68">γ</text><text x="147" y="84">α</text>
-    <text x="320" y="44" fill="var(--accent)" font-style="italic">r ∥ BC</text>
+    <text x="320" y="44" fill="var(--accent)" font-style="italic">r�� BC</text>
   </g>
 </svg>`;
 
@@ -127,7 +127,7 @@ export default {
   titulo: 'Conceitos primitivos, ângulos e paralelismo',
   nivel: 1,
   duracao: 45,
-  resumo: 'Do ponto e da reta até as paralelas cortadas por transversal e a soma dos ângulos do triângulo — a base de toda a geometria plana.',
+  resumo: 'Do ponto e da reta até as paralelas cortadas por transversal e a soma dos ângulos do triângulo� a base de toda a geometria plana.',
   objetivos: [
     'Entender o papel dos conceitos primitivos e dos axiomas na geometria',
     'Trabalhar com ângulos complementares, suplementares e opostos pelo vértice',
@@ -165,27 +165,27 @@ Medimos ângulos em **graus**: uma volta completa tem $360^\circ$. Nomes que voc
 - **Bissetriz** de um ângulo: semirreta que o divide em dois ângulos iguais.
 - Ângulos **adjacentes**: têm o vértice e um lado em comum, e não se sobrepõem.` },
     { tipo: 'definicao', titulo: 'Complementares, suplementares e replementares', md: String.raw`Dois ângulos de medidas $x$ e $y$ são:
-- **complementares** se $x + y = 90^\circ$ — o complemento de $x$ é $90^\circ - x$;
-- **suplementares** se $x + y = 180^\circ$ — o suplemento de $x$ é $180^\circ - x$;
+- **complementares** se $x + y = 90^\circ$� o complemento de $x$ é $90^\circ - x$;
+- **suplementares** se $x + y = 180^\circ$� o suplemento de $x$ é $180^\circ - x$;
 - **replementares** se $x + y = 360^\circ$.
 
 Truque de memória: "**C**omplemento" vem antes de "**S**uplemento" no alfabeto, e $90 < 180$.` },
-    { tipo: 'exemplo', titulo: 'Exemplo 1 — traduzindo o enunciado', md: String.raw`Um ângulo mede o triplo do seu complemento. Quanto mede esse ângulo?`, solucao: String.raw`**Passo 1 — dar nome ao que não sabemos.** Seja $x$ a medida do ângulo. Seu complemento mede $90^\circ - x$.
+    { tipo: 'exemplo', titulo: 'Exemplo 1� traduzindo o enunciado', md: String.raw`Um ângulo mede o triplo do seu complemento. Quanto mede esse ângulo?`, solucao: String.raw`**Passo 1� dar nome ao que não sabemos.** Seja $x$ a medida do ângulo. Seu complemento mede $90^\circ - x$.
 
-**Passo 2 — traduzir a frase.** "O ângulo mede o triplo do complemento": $x = 3(90^\circ - x)$.
+**Passo 2� traduzir a frase.** "O ângulo mede o triplo do complemento": $x = 3(90^\circ - x)$.
 
-**Passo 3 — resolver.** $x = 270^\circ - 3x \Rightarrow 4x = 270^\circ \Rightarrow x = 67{,}5^\circ$.
+**Passo 3� resolver.** $x = 270^\circ - 3x \Rightarrow 4x = 270^\circ \Rightarrow x = 67{,}5^\circ$.
 
-**Passo 4 — conferir.** Complemento: $90 - 67{,}5 = 22{,}5$, e $3 \cdot 22{,}5 = 67{,}5$. ✓` },
+**Passo 4� conferir.** Complemento: $90 - 67{,}5 = 22{,}5$, e $3 \cdot 22{,}5 = 67{,}5$.` },
     { tipo: 'quiz', pergunta: String.raw`O suplemento do complemento de um ângulo de $40^\circ$ mede:`, opcoes: [String.raw`$50^\circ$`, String.raw`$130^\circ$`, String.raw`$140^\circ$`, String.raw`$220^\circ$`], correta: 1, explicacao: String.raw`Complemento de $40^\circ$: $50^\circ$. Suplemento de $50^\circ$: $180^\circ - 50^\circ = 130^\circ$. Atenção à ordem: primeiro o complemento, depois o suplemento.` },
-    { tipo: 'teorema', titulo: 'Ângulos opostos pelo vértice (o.p.v.) são congruentes', md: String.raw`Quando duas retas se cortam num ponto $O$, formam quatro ângulos. Os que ficam "um de frente para o outro" são chamados **opostos pelo vértice** — e eles têm **a mesma medida**.`, prova: String.raw`Chame de $\alpha$ e $\alpha'$ dois ângulos opostos pelo vértice, e de $\beta$ o ângulo que fica entre eles (adjacente a ambos).
+    { tipo: 'teorema', titulo: 'Ângulos opostos pelo vértice (o.p.v.) são congruentes', md: String.raw`Quando duas retas se cortam num ponto $O$, formam quatro ângulos. Os que ficam "um de frente para o outro" são chamados **opostos pelo vértice**� e eles têm **a mesma medida**.`, prova: String.raw`Chame de $\alpha$ e $\alpha'$ dois ângulos opostos pelo vértice, e de $\beta$ o ângulo que fica entre eles (adjacente a ambos).
 
 - $\alpha$ e $\beta$ juntos formam um ângulo raso (os lados externos estão sobre uma mesma reta): $\alpha + \beta = 180^\circ$.
 - $\beta$ e $\alpha'$ também formam um ângulo raso: $\beta + \alpha' = 180^\circ$.
 
 Igualando: $\alpha + \beta = \beta + \alpha'$, logo $\alpha = \alpha'$. $\blacksquare$
 
-**Comentário:** a prova usa só uma ideia — "dois ângulos que completam o mesmo raso são iguais". Essa ideia (suplementos de um mesmo ângulo são iguais) aparece em muitas demonstrações.` },
+**Comentário:** a prova usa só uma ideia� "dois ângulos que completam o mesmo raso são iguais". Essa ideia (suplementos de um mesmo ângulo são iguais) aparece em muitas demonstrações.` },
     { tipo: 'figura', svg: FIG_OPV, legenda: 'Duas retas concorrentes: os ângulos α são opostos pelo vértice, assim como os β; e α + β = 180°.' },
     { tipo: 'texto', titulo: 'Paralelas e o famoso quinto postulado', md: String.raw`Duas retas de um mesmo plano são **paralelas** quando não têm ponto em comum (ou são iguais). Escrevemos $r \parallel s$.
 
@@ -193,7 +193,7 @@ Agora vem o axioma mais famoso da história da matemática, o **postulado das pa
 
 > Por um ponto fora de uma reta passa **uma única** reta paralela a ela.
 
-Durante séculos, matemáticos tentaram prová-lo a partir dos outros axiomas — sem sucesso. No século XIX, Gauss, Bolyai e Lobachevsky perceberam que, trocando esse axioma, nascem outras geometrias perfeitamente coerentes (as **não euclidianas**). Moral: tudo o que depender deste postulado — e a soma $180^\circ$ do triângulo depende! — é marca registrada da geometria **euclidiana**.` },
+Durante séculos, matemáticos tentaram prová-lo a partir dos outros axiomas� sem sucesso. No século XIX, Gauss, Bolyai e Lobachevsky perceberam que, trocando esse axioma, nascem outras geometrias perfeitamente coerentes (as **não euclidianas**). Moral: tudo o que depender deste postulado� e a soma $180^\circ$ do triângulo depende!� é marca registrada da geometria **euclidiana**.` },
     { tipo: 'definicao', titulo: 'Os oito ângulos de uma transversal', md: String.raw`Uma reta $t$ que corta duas retas $r$ e $s$ é uma **transversal**. Ela forma 8 ângulos, numerados na figura abaixo. Os pares recebem nomes:
 
 - **correspondentes** (mesma posição em cada cruzamento): $1$ e $5$, $2$ e $6$, $3$ e $7$, $4$ e $8$;
@@ -207,20 +207,20 @@ Durante séculos, matemáticos tentaram prová-lo a partir dos outros axiomas �
 2. ângulos **alternos** (internos ou externos) são congruentes;
 3. ângulos **colaterais** são **suplementares** (somam $180^\circ$).
 
-E vale a **recíproca**: se um par de alternos internos (ou correspondentes) for congruente, então $r \parallel s$.`, prova: String.raw`**Recíproca primeiro** (não usa o postulado das paralelas). Suponha alternos internos iguais e, por absurdo, que $r$ e $s$ se encontrem num ponto $P$. Forma-se um triângulo com um ângulo externo igual a um ângulo interno não adjacente — mas o **teorema do ângulo externo na forma de desigualdade** (provado só com congruência, no módulo 2) diz que o externo é **maior** que cada interno não adjacente. Contradição. Logo $r \parallel s$.
+E vale a **recíproca**: se um par de alternos internos (ou correspondentes) for congruente, então $r \parallel s$.`, prova: String.raw`**Recíproca primeiro** (não usa o postulado das paralelas). Suponha alternos internos iguais e, por absurdo, que $r$ e $s$ se encontrem num ponto $P$. Forma-se um triângulo com um ângulo externo igual a um ângulo interno não adjacente� mas o **teorema do ângulo externo na forma de desigualdade** (provado só com congruência, no módulo 2) diz que o externo é **maior** que cada interno não adjacente. Contradição. Logo $r \parallel s$.
 
 **Agora a ida.** Seja $r \parallel s$. Pela recíproca, a reta $r'$ que passa pelo cruzamento de $t$ com $r$ e forma alterno interno igual ao de $s$ é paralela a $s$. Pelo **postulado das paralelas**, só existe uma paralela a $s$ por aquele ponto; logo $r' = r$, e os alternos internos de $r$ e $s$ são iguais.
 
 Daí saem os outros: correspondentes = alternos internos (pois o.p.v. são iguais), e colaterais internos somam $180^\circ$ porque um deles é suplementar ao alterno do outro. $\blacksquare$
 
-**Comentário:** veja onde o postulado entrou — exatamente na unicidade da paralela.` },
+**Comentário:** veja onde o postulado entrou� exatamente na unicidade da paralela.` },
     { tipo: 'widget', widget: 'ParalelasTransversal' },
     { tipo: 'dica', md: String.raw`Regra prática para provas de múltipla escolha: em paralelas cortadas por transversal, **todos os ângulos agudos são iguais entre si, todos os obtusos são iguais entre si, e um agudo mais um obtuso dá $180^\circ$.** Isso resolve 90% dos exercícios sem decorar nomes.` },
-    { tipo: 'exemplo', titulo: 'Exemplo 2 — montando a equação', md: String.raw`Duas retas paralelas são cortadas por uma transversal. Dois ângulos colaterais internos medem $3x + 15^\circ$ e $2x - 10^\circ$. Determine os ângulos.`, solucao: String.raw`**Passo 1.** Colaterais internos são suplementares: $(3x + 15) + (2x - 10) = 180$.
+    { tipo: 'exemplo', titulo: 'Exemplo 2� montando a equação', md: String.raw`Duas retas paralelas são cortadas por uma transversal. Dois ângulos colaterais internos medem $3x + 15^\circ$ e $2x - 10^\circ$. Determine os ângulos.`, solucao: String.raw`**Passo 1.** Colaterais internos são suplementares: $(3x + 15) + (2x - 10) = 180$.
 
 **Passo 2.** $5x + 5 = 180 \Rightarrow x = 35$.
 
-**Passo 3.** Os ângulos medem $3 \cdot 35 + 15 = 120^\circ$ e $2 \cdot 35 - 10 = 60^\circ$. Conferindo: $120 + 60 = 180$. ✓` },
+**Passo 3.** Os ângulos medem $3 \cdot 35 + 15 = 120^\circ$ e $2 \cdot 35 - 10 = 60^\circ$. Conferindo: $120 + 60 = 180$.` },
     { tipo: 'quiz', pergunta: String.raw`Duas paralelas cortadas por uma transversal formam alternos internos de medidas $4x - 20^\circ$ e $2x + 30^\circ$. Qual é a medida de cada um?`, opcoes: [String.raw`$25^\circ$`, String.raw`$50^\circ$`, String.raw`$80^\circ$`, String.raw`$100^\circ$`], correta: 2, explicacao: String.raw`Alternos internos são iguais: $4x - 20 = 2x + 30 \Rightarrow x = 25$. Logo cada ângulo mede $4\cdot 25 - 20 = 80^\circ$. Cuidado: $25$ é o valor de $x$, não do ângulo!` },
     { tipo: 'teorema', titulo: 'Soma dos ângulos internos do triângulo', md: String.raw`Em todo triângulo $ABC$, $\hat{A} + \hat{B} + \hat{C} = 180^\circ$.`, prova: String.raw`**Ideia:** "transportar" os ângulos $\hat{B}$ e $\hat{C}$ para junto de $\hat{A}$, usando uma paralela.
 
@@ -240,7 +240,7 @@ Pela soma dos ângulos do triângulo: $\hat{A} + \hat{B} + \hat{C} = 180^\circ$.
 Comparando as duas igualdades: $e + \hat{C} = \hat{A} + \hat{B} + \hat{C}$, logo $e = \hat{A} + \hat{B}$. $\blacksquare$
 
 **Consequência:** a soma dos três ângulos externos (um em cada vértice) é $3 \cdot 180^\circ - 180^\circ = 360^\circ$.` },
-    { tipo: 'figura', svg: FIG_EXTERNO, legenda: 'O ângulo externo e = ∠ACD é a soma de ∠A e ∠B.' },
+    { tipo: 'figura', svg: FIG_EXTERNO, legenda: 'O ângulo externo e =��ACD é a soma de��A e��B.' },
     { tipo: 'quiz', pergunta: String.raw`Num triângulo, o ângulo externo em um vértice mede $130^\circ$ e um dos internos não adjacentes mede $55^\circ$. O outro interno não adjacente mede:`, opcoes: [String.raw`$50^\circ$`, String.raw`$65^\circ$`, String.raw`$75^\circ$`, String.raw`$125^\circ$`], correta: 2, explicacao: String.raw`Externo = soma dos internos não adjacentes: $130 = 55 + x \Rightarrow x = 75^\circ$.` },
     { tipo: 'teorema', titulo: 'O "bico" entre paralelas (zigue-zague)', md: String.raw`Sejam $r \parallel s$, $A \in r$, $B \in s$ e $P$ um ponto entre as paralelas. Se $\alpha$ é o ângulo entre $r$ e $AP$ e $\beta$ o ângulo entre $s$ e $BP$ (ambos voltados para o mesmo lado em que está o "bico" $P$), então
 $$A\hat{P}B = \alpha + \beta.$$`, prova: String.raw`Trace por $P$ a reta $t$ paralela a $r$ (e, portanto, também a $s$).
@@ -251,24 +251,24 @@ $$A\hat{P}B = \alpha + \beta.$$`, prova: String.raw`Trace por $P$ a reta $t$ par
 
 **Generalização (zigue-zague):** numa poligonal entre duas paralelas, a soma dos ângulos com "bico" apontando para um lado é igual à soma dos ângulos com "bico" apontando para o outro lado. A prova é a mesma: uma paralela auxiliar por cada vértice.` },
     { tipo: 'figura', svg: FIG_BICO, legenda: 'A paralela auxiliar t por P divide o ângulo x em α e β.' },
-    { tipo: 'exemplo', titulo: 'Exemplo 3 — bissetrizes e ângulo entre elas', md: String.raw`No triângulo $ABC$, $\hat{A} = 70^\circ$. As bissetrizes internas de $\hat{B}$ e $\hat{C}$ se encontram em $I$. Calcule $B\hat{I}C$.`, solucao: String.raw`**Passo 1.** $\hat{B} + \hat{C} = 180^\circ - 70^\circ = 110^\circ$.
+    { tipo: 'exemplo', titulo: 'Exemplo 3� bissetrizes e ângulo entre elas', md: String.raw`No triângulo $ABC$, $\hat{A} = 70^\circ$. As bissetrizes internas de $\hat{B}$ e $\hat{C}$ se encontram em $I$. Calcule $B\hat{I}C$.`, solucao: String.raw`**Passo 1.** $\hat{B} + \hat{C} = 180^\circ - 70^\circ = 110^\circ$.
 
 **Passo 2.** As bissetrizes cortam esses ângulos ao meio: $I\hat{B}C + I\hat{C}B = \frac{110^\circ}{2} = 55^\circ$.
 
 **Passo 3.** No triângulo $BIC$: $B\hat{I}C = 180^\circ - 55^\circ = 125^\circ$.
 
-**Fórmula geral:** $B\hat{I}C = 90^\circ + \frac{\hat{A}}{2}$. Confira: $90 + 35 = 125$. ✓` },
+**Fórmula geral:** $B\hat{I}C = 90^\circ + \frac{\hat{A}}{2}$. Confira: $90 + 35 = 125$.` },
     { tipo: 'atencao', md: String.raw`Erros clássicos do ENQ neste assunto:
 - Confundir o valor de $x$ com a medida do ângulo (sempre substitua no final!).
 - Usar "alternos são iguais" quando as retas **não** são paralelas. A igualdade só vale com $r \parallel s$.
 - Achar que o externo é a soma de **todos** os internos. É só dos **dois não adjacentes**.` },
-    { tipo: 'exemplo', titulo: 'Exemplo 4 — nível ENQ: a estrela de cinco pontas', md: String.raw`Na estrela de cinco pontas da figura abaixo (traçada como $A \to C \to E \to B \to D \to A$, não necessariamente regular), mostre que a soma dos ângulos das pontas é $\hat{A} + \hat{B} + \hat{C} + \hat{D} + \hat{E} = 180^\circ$.`, solucao: String.raw`**Passo 1 — dar nome aos cruzamentos.** O segmento $EB$ corta $AC$ em $P$ e $AD$ em $Q$. Assim nasce o pequeno triângulo $APQ$ (destacado), que contém a ponta $A$.
+    { tipo: 'exemplo', titulo: 'Exemplo 4� nível ENQ: a estrela de cinco pontas', md: String.raw`Na estrela de cinco pontas da figura abaixo (traçada como $A \to C \to E \to B \to D \to A$, não necessariamente regular), mostre que a soma dos ângulos das pontas é $\hat{A} + \hat{B} + \hat{C} + \hat{D} + \hat{E} = 180^\circ$.`, solucao: String.raw`**Passo 1� dar nome aos cruzamentos.** O segmento $EB$ corta $AC$ em $P$ e $AD$ em $Q$. Assim nasce o pequeno triângulo $APQ$ (destacado), que contém a ponta $A$.
 
-**Passo 2 — ângulo externo no triângulo $CEP$.** O ângulo $A\hat{P}Q$ é formado pelo prolongamento de $CP$ (até $A$) e pelo lado $PE$. Logo é **externo** ao triângulo $CEP$ em $P$, e vale a soma dos internos não adjacentes: $A\hat{P}Q = \hat{C} + \hat{E}$.
+**Passo 2� ângulo externo no triângulo $CEP$.** O ângulo $A\hat{P}Q$ é formado pelo prolongamento de $CP$ (até $A$) e pelo lado $PE$. Logo é **externo** ao triângulo $CEP$ em $P$, e vale a soma dos internos não adjacentes: $A\hat{P}Q = \hat{C} + \hat{E}$.
 
-**Passo 3 — ângulo externo no triângulo $DBQ$.** Do mesmo modo, $A\hat{Q}P$ é externo ao triângulo $DBQ$ em $Q$: $A\hat{Q}P = \hat{D} + \hat{B}$.
+**Passo 3� ângulo externo no triângulo $DBQ$.** Do mesmo modo, $A\hat{Q}P$ é externo ao triângulo $DBQ$ em $Q$: $A\hat{Q}P = \hat{D} + \hat{B}$.
 
-**Passo 4 — soma no triângulo $APQ$.**
+**Passo 4� soma no triângulo $APQ$.**
 $$\hat{A} + (\hat{C} + \hat{E}) + (\hat{D} + \hat{B}) = 180^\circ. \;\blacksquare$$
 
 Repare que nunca usamos que a estrela é regular!` },
@@ -301,7 +301,7 @@ Repare que nunca usamos que a estrela é regular!` },
     { id: 'ge-ang-q04', tipo: 'num', categoria: 'calculo', dificuldade: 2,
       enunciado: String.raw`O suplemento de um ângulo excede o triplo do seu complemento em $10^\circ$. Quantos graus mede o ângulo?`,
       resposta: 50,
-      solucao: String.raw`$180 - x = 3(90 - x) + 10 \Rightarrow 180 - x = 280 - 3x \Rightarrow 2x = 100 \Rightarrow x = 50^\circ$. Conferindo: suplemento $130$, complemento $40$, e $3\cdot 40 + 10 = 130$. ✓` },
+      solucao: String.raw`$180 - x = 3(90 - x) + 10 \Rightarrow 180 - x = 280 - 3x \Rightarrow 2x = 100 \Rightarrow x = 50^\circ$. Conferindo: suplemento $130$, complemento $40$, e $3\cdot 40 + 10 = 130$.` },
     { id: 'ge-ang-q05', tipo: 'mc', categoria: 'calculo', dificuldade: 1,
       enunciado: String.raw`Duas retas paralelas são cortadas por uma transversal, formando ângulos alternos internos de medidas $3x + 10^\circ$ e $5x - 30^\circ$. A medida de cada um desses ângulos é:`,
       opcoes: [String.raw`$20^\circ$`, String.raw`$50^\circ$`, String.raw`$70^\circ$`, String.raw`$110^\circ$`, String.raw`$140^\circ$`], correta: 2,

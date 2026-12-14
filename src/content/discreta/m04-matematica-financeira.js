@@ -274,7 +274,7 @@ Para a mudança de data focal: se os fluxos têm valores $A$ e $B$ na data $t$ c
     { tipo: 'exemplo', titulo: 'Exemplo 3 — Trocando uma dívida', md: String.raw`Uma dívida será paga com R\$ 1.100,00 daqui a 1 mês e R\$ 1.210,00 daqui a 2 meses, a juros de $10\%$ ao mês. (a) Qual o pagamento único equivalente hoje? (b) E daqui a 3 meses?`,
       solucao: String.raw`(a) Traga cada valor para a data 0: $\frac{1100}{1{,}1} + \frac{1210}{1{,}1^2} = 1000 + 1000 = 2000$ reais.
 
-(b) Pode-se levar os 2000 de hoje para a data 3: $2000\cdot 1{,}1^3 = 2662$. Conferindo diretamente: $1100\cdot 1{,}1^2 + 1210\cdot 1{,}1 = 1331 + 1331 = 2662$. ✓ — a data focal não altera a equivalência.
+(b) Pode-se levar os 2000 de hoje para a data 3: $2000\cdot 1{,}1^3 = 2662$. Conferindo diretamente: $1100\cdot 1{,}1^2 + 1210\cdot 1{,}1 = 1331 + 1331 = 2662$. Confere. — a data focal não altera a equivalência.
 
 Somar $1100 + 1210 = 2310$ e dizer que "a dívida é 2310" é o erro número 1: são valores em datas diferentes.` },
     { tipo: 'widget', widget: 'LinhaDoTempo', props: {} },

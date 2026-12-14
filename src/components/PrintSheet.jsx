@@ -6,19 +6,19 @@ import { byId } from '../content/index.js';
 const fmt = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
 
 // Folha para imprimir (ou salvar em PDF pelo navegador)
-export default function PrintSheet({ title, subtitle, questions, gabarito = true, espaco = true, codigo, showAnswersInline = false }) {
+export default function PrintSheet({ title, subtitle, questions, gabarito = true, espaco = true, codigo, showAnswersInline = false, eyebrow = 'PROFMAT · ENQ · lista de exercícios', semCabecalhoAluno = false }) {
   const total = questions.reduce((a, q) => a + (q.valor || 1), 0);
   return (
     <div className="print-sheet card pad">
       <div className="ps-head">
         <div>
-          <div className="eyebrow" style={{ color: 'var(--pen)' }}>PROFMAT · ENQ · lista de exercícios</div>
+          <div className="eyebrow" style={{ color: 'var(--pen)' }}>{eyebrow}</div>
           <h2 style={{ margin: '4px 0 0' }}>{title}</h2>
           {subtitle && <div className="small muted">{subtitle}</div>}
         </div>
         <div className="small" style={{ textAlign: 'right', minWidth: 220 }}>
-          <div>Nome: ________________________</div>
-          <div>Data: ____/____/______</div>
+          {!semCabecalhoAluno && <><div>Nome: ________________________</div>
+          <div>Data: ____/____/______</div></>}
           <div className="muted tiny">{questions.length} questões · {fmt(total)} pts{codigo ? ` · código ${codigo}` : ''}</div>
         </div>
       </div>

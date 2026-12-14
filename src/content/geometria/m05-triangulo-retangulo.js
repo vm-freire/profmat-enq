@@ -1,4 +1,4 @@
-// Módulo 5 — Relações métricas no triângulo retângulo e Teorema de Pitágoras
+// Módulo 5� Relações métricas no triângulo retângulo e Teorema de Pitágoras
 
 const FIG_ALT = `<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
   <polygon points="40,200 360,200 136,53.4" fill="color-mix(in srgb, var(--accent) 8%, transparent)" stroke="currentColor" stroke-width="2"/>
@@ -78,8 +78,8 @@ const FIG_CUBO = `<svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg">
   <line x1="60" y1="200" x2="230" y2="40" stroke="var(--accent)" stroke-width="3"/>
   <text x="110" y="222" fill="currentColor" font-size="14" font-style="italic">a</text>
   <text x="238" y="104" fill="currentColor" font-size="14" font-style="italic">a</text>
-  <text x="150" y="196" fill="var(--accent-2)" font-size="14">a√2</text>
-  <text x="122" y="126" fill="var(--accent)" font-size="15">a√3</text>
+  <text x="150" y="196" fill="var(--accent-2)" font-size="14">a��2</text>
+  <text x="122" y="126" fill="var(--accent)" font-size="15">a��3</text>
 </svg>`;
 
 export default {
@@ -99,11 +99,11 @@ export default {
     {
       tipo: 'texto',
       titulo: 'Por que o triângulo retângulo é tão importante?',
-      md: String.raw`Pense numa escada encostada na parede, na diagonal da tela do seu celular ou na distância entre duas cidades num mapa quadriculado. Em todos esses casos aparece um **ângulo reto** — e, com ele, um triângulo retângulo.
+      md: String.raw`Pense numa escada encostada na parede, na diagonal da tela do seu celular ou na distância entre duas cidades num mapa quadriculado. Em todos esses casos aparece um **ângulo reto**� e, com ele, um triângulo retângulo.
 
 O triângulo retângulo é uma espécie de "átomo" da geometria: qualquer triângulo pode ser cortado em dois triângulos retângulos traçando uma altura, e qualquer polígono pode ser cortado em triângulos. Por isso, entender bem o triângulo retângulo é entender metade da geometria plana.
 
-Neste módulo vamos partir de uma única ideia — **semelhança de triângulos** (módulo anterior) — e dela tirar, quase de graça, um monte de fórmulas: as relações métricas e o famoso Teorema de Pitágoras.`,
+Neste módulo vamos partir de uma única ideia� **semelhança de triângulos** (módulo anterior)� e dela tirar, quase de graça, um monte de fórmulas: as relações métricas e o famoso Teorema de Pitágoras.`,
     },
     {
       tipo: 'definicao',
@@ -154,7 +154,7 @@ $$\frac{n}{h} = \frac{h}{m} \;\Longrightarrow\; h^2 = mn.$$
     { tipo: 'widget', widget: 'RelacoesMetricas' },
     {
       tipo: 'exemplo',
-      titulo: 'Exemplo 1 — conhecendo as projeções',
+      titulo: 'Exemplo 1� conhecendo as projeções',
       md: String.raw`A altura relativa à hipotenusa de um triângulo retângulo divide a hipotenusa em segmentos de medidas $m = 4$ e $n = 9$. Calcule $h$, $a$, $b$ e $c$.`,
       solucao: String.raw`**Passo 1 (altura):** $h^2 = mn = 4 \cdot 9 = 36$, logo $h = 6$.
 
@@ -162,7 +162,7 @@ $$\frac{n}{h} = \frac{h}{m} \;\Longrightarrow\; h^2 = mn.$$
 
 **Passo 3 (catetos):** $b^2 = am = 13 \cdot 4 = 52$, logo $b = 2\sqrt{13}$. E $c^2 = an = 13 \cdot 9 = 117$, logo $c = 3\sqrt{13}$.
 
-**Conferência:** $bc = 2\sqrt{13}\cdot 3\sqrt{13} = 6 \cdot 13 = 78$ e $ah = 13 \cdot 6 = 78$. ✔ E ainda $b^2 + c^2 = 52 + 117 = 169 = a^2$. ✔`,
+**Conferência:** $bc = 2\sqrt{13}\cdot 3\sqrt{13} = 6 \cdot 13 = 78$ e $ah = 13 \cdot 6 = 78$. E ainda $b^2 + c^2 = 52 + 117 = 169 = a^2$.`,
     },
     {
       tipo: 'quiz',
@@ -201,13 +201,13 @@ $$a^2 = b^2 + c^2.$$`,
     { tipo: 'figura', svg: FIG_REARR, legenda: 'Mesmo quadrado de lado $b+c$, mesmos quatro triângulos: o que sobra à esquerda ($a^2$) tem a mesma área do que sobra à direita ($b^2 + c^2$).' },
     {
       tipo: 'exemplo',
-      titulo: 'Exemplo 2 — a prova do presidente Garfield',
+      titulo: 'Exemplo 2� a prova do presidente Garfield',
       md: String.raw`Em 1876, James Garfield (que depois seria presidente dos EUA) publicou uma prova usando um **trapézio**. Coloque dois triângulos retângulos congruentes de catetos $b$, $c$ e hipotenusa $a$ como na figura abaixo, formando com o triângulo do meio um trapézio retângulo de bases $b$ e $c$ e altura $b + c$. Mostre que $a^2 = b^2 + c^2$.`,
-      solucao: String.raw`**Passo 1 — o triângulo do meio é retângulo.** No ponto $M$ chegam três ângulos que somam $180^\circ$: um ângulo agudo do triângulo da esquerda, o ângulo do meio e um ângulo agudo do triângulo da direita. Pela posição dos triângulos, esses dois ângulos agudos são $\gamma$ e $\beta$, que somam $90^\circ$. Logo o ângulo do meio é $90^\circ$. Ele tem dois lados iguais a $a$, então sua área é $\frac{a^2}{2}$.
+      solucao: String.raw`**Passo 1� o triângulo do meio é retângulo.** No ponto $M$ chegam três ângulos que somam $180^\circ$: um ângulo agudo do triângulo da esquerda, o ângulo do meio e um ângulo agudo do triângulo da direita. Pela posição dos triângulos, esses dois ângulos agudos são $\gamma$ e $\beta$, que somam $90^\circ$. Logo o ângulo do meio é $90^\circ$. Ele tem dois lados iguais a $a$, então sua área é $\frac{a^2}{2}$.
 
-**Passo 2 — área do trapézio de dois jeitos.** Pela fórmula: $\dfrac{(b + c)}{2}\cdot(b + c) = \dfrac{(b+c)^2}{2}$. Somando as três peças: $\dfrac{bc}{2} + \dfrac{bc}{2} + \dfrac{a^2}{2}$.
+**Passo 2� área do trapézio de dois jeitos.** Pela fórmula: $\dfrac{(b + c)}{2}\cdot(b + c) = \dfrac{(b+c)^2}{2}$. Somando as três peças: $\dfrac{bc}{2} + \dfrac{bc}{2} + \dfrac{a^2}{2}$.
 
-**Passo 3 — igualar.** $\dfrac{b^2 + 2bc + c^2}{2} = bc + \dfrac{a^2}{2}$. Multiplicando por $2$: $b^2 + 2bc + c^2 = 2bc + a^2$, isto é, $a^2 = b^2 + c^2$. $\blacksquare$
+**Passo 3� igualar.** $\dfrac{b^2 + 2bc + c^2}{2} = bc + \dfrac{a^2}{2}$. Multiplicando por $2$: $b^2 + 2bc + c^2 = 2bc + a^2$, isto é, $a^2 = b^2 + c^2$. $\blacksquare$
 
 (É exatamente metade da figura do quadrado de lado $b+c$!)`,
     },
@@ -256,11 +256,11 @@ $$(m^2 - n^2)^2 + (2mn)^2 = m^4 - 2m^2n^2 + n^4 + 4m^2n^2 = m^4 + 2m^2n^2 + n^4 
 |---|---|---|---|---|---|
 | terna | $(3,4,5)$ | $(5,12,13)$ | $(15,8,17)$ | $(7,24,25)$ | $(21,20,29)$ |
 
-Fato (de Aritmética): toda terna **primitiva** (sem fator comum) aparece assim, com $m, n$ primos entre si e de paridades diferentes. Para provas é útil lembrar também: *numa terna pitagórica, pelo menos um cateto é par* — se ambos fossem ímpares, $x^2 + y^2$ deixaria resto $2$ na divisão por $4$, e nenhum quadrado deixa resto $2$ por $4$.`,
+Fato (de Aritmética): toda terna **primitiva** (sem fator comum) aparece assim, com $m, n$ primos entre si e de paridades diferentes. Para provas é útil lembrar também: *numa terna pitagórica, pelo menos um cateto é par*� se ambos fossem ímpares, $x^2 + y^2$ deixaria resto $2$ na divisão por $4$, e nenhum quadrado deixa resto $2$ por $4$.`,
     },
     {
       tipo: 'exemplo',
-      titulo: 'Exemplo 3 — diagonais e alturas que caem sempre na prova',
+      titulo: 'Exemplo 3� diagonais e alturas que caem sempre na prova',
       md: String.raw`Calcule: (a) a diagonal de um quadrado de lado $\ell$; (b) a altura de um triângulo equilátero de lado $\ell$; (c) a diagonal de um cubo de aresta $a$; (d) a diagonal de um paralelepípedo de dimensões $2$, $3$ e $6$.`,
       solucao: String.raw`**(a)** A diagonal divide o quadrado em dois triângulos retângulos isósceles de catetos $\ell$: $d^2 = \ell^2 + \ell^2 = 2\ell^2$, logo $d = \ell\sqrt{2}$.
 
@@ -270,10 +270,10 @@ Fato (de Aritmética): toda terna **primitiva** (sem fator comum) aparece assim,
 
 **(d)** Mesmo raciocínio, aplicando Pitágoras duas vezes: $D^2 = 2^2 + 3^2 + 6^2 = 4 + 9 + 36 = 49$, logo $D = 7$.`,
     },
-    { tipo: 'figura', svg: FIG_CUBO, legenda: 'Diagonal do cubo: Pitágoras duas vezes — primeiro na face ($a\sqrt{2}$), depois no triângulo formado com a aresta vertical ($a\sqrt{3}$).' },
+    { tipo: 'figura', svg: FIG_CUBO, legenda: 'Diagonal do cubo: Pitágoras duas vezes� primeiro na face ($a\sqrt{2}$), depois no triângulo formado com a aresta vertical ($a\sqrt{3}$).' },
     {
       tipo: 'exemplo',
-      titulo: 'Exemplo 4 — a escada que escorrega',
+      titulo: 'Exemplo 4� a escada que escorrega',
       md: String.raw`Uma escada de $5\,\text{m}$ está apoiada numa parede vertical, com o pé a $3\,\text{m}$ da parede. Se o topo escorregar $1\,\text{m}$ para baixo, quanto o pé da escada se afasta da parede?`,
       solucao: String.raw`**Antes:** a escada é a hipotenusa. Altura do topo: $\sqrt{5^2 - 3^2} = \sqrt{16} = 4\,\text{m}$.
 
@@ -297,7 +297,7 @@ Fato (de Aritmética): toda terna **primitiva** (sem fator comum) aparece assim,
     },
     {
       tipo: 'dica',
-      md: String.raw`**Estratégia para problemas do ENQ.** Quando aparece um ângulo reto, procure logo: (1) qual é a hipotenusa; (2) se há uma altura relativa à hipotenusa (então use as quatro relações métricas); (3) se há distâncias "escondidas" — distância de ponto a reta, raio perpendicular à tangente, altura de triângulo isósceles — que formam triângulos retângulos. Em problemas espaciais, aplique Pitágoras "em camadas", um plano de cada vez.`,
+      md: String.raw`**Estratégia para problemas do ENQ.** Quando aparece um ângulo reto, procure logo: (1) qual é a hipotenusa; (2) se há uma altura relativa à hipotenusa (então use as quatro relações métricas); (3) se há distâncias "escondidas"� distância de ponto a reta, raio perpendicular à tangente, altura de triângulo isósceles� que formam triângulos retângulos. Em problemas espaciais, aplique Pitágoras "em camadas", um plano de cada vez.`,
     },
   ],
   pontosChave: [
@@ -306,8 +306,8 @@ Fato (de Aritmética): toda terna **primitiva** (sem fator comum) aparece assim,
     { ideia: 'A altura ao quadrado é o produto das projeções: h² = mn, e ah = bc', termos: ['h^2 = mn', 'h² = mn', 'ah = bc', 'produto das projecoes'] },
     { ideia: 'Teorema de Pitágoras: a² = b² + c², com várias provas (semelhança, rearranjo de áreas, trapézio)', termos: ['pitagoras', 'a^2 = b^2 + c^2', 'a² = b² + c²', 'hipotenusa', 'catetos'] },
     { ideia: 'Recíproca e classificação: comparar o quadrado do maior lado com a soma dos quadrados dos outros', termos: ['reciproca', 'acutangulo', 'obtusangulo', 'maior lado', 'classificacao'] },
-    { ideia: 'Fórmula de Euclides para ternas pitagóricas: (m² − n², 2mn, m² + n²)', termos: ['terna', 'euclides', 'm^2 - n^2', '2mn', 'pitagorica'] },
-    { ideia: 'Diagonal do quadrado ℓ√2, altura do equilátero ℓ√3/2, diagonal do cubo a√3', termos: ['diagonal', 'raiz de 2', 'raiz de 3', 'equilatero', 'cubo'] },
+    { ideia: 'Fórmula de Euclides para ternas pitagóricas: (m²�� n², 2mn, m² + n²)', termos: ['terna', 'euclides', 'm^2 - n^2', '2mn', 'pitagorica'] },
+    { ideia: 'Diagonal do quadrado���2, altura do equilátero���3/2, diagonal do cubo a��3', termos: ['diagonal', 'raiz de 2', 'raiz de 3', 'equilatero', 'cubo'] },
   ],
   questoes: [
     {
@@ -459,7 +459,7 @@ Fato (de Aritmética): toda terna **primitiva** (sem fator comum) aparece assim,
       solucao: String.raw`Ver itens. Ferramentas: identidade algébrica, comparação de expressões e análise de restos módulo $4$.`,
       rubrica: [
         '0,375: desenvolve corretamente a identidade de Euclides',
-        '0,375: identifica o maior cateto e calcula a diferença (m − n)² = 1',
+        '0,375: identifica o maior cateto e calcula a diferença (m�� n)² = 1',
         '0,25: mostra que quadrados deixam resto 0 ou 1 por 4',
         '0,25: conclui por contradição que um cateto é par',
       ],

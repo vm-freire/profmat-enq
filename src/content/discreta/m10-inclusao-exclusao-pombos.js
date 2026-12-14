@@ -320,7 +320,7 @@ Veja como o binômio de Newton (módulo anterior) faz o trabalho pesado!`,
 
 **Fórmula geral:** se $n = p_1^{a_1}\cdots p_r^{a_r}$, a mesma conta dá
 $$\varphi(n) = n\left(1 - \frac1{p_1}\right)\cdots\left(1 - \frac1{p_r}\right).$$
-Conferindo: $360\cdot\frac12\cdot\frac23\cdot\frac45 = 96$. ✔`,
+Conferindo: $360\cdot\frac12\cdot\frac23\cdot\frac45 = 96$. Confere.`,
     },
     {
       tipo: 'exemplo', titulo: 'Exemplo 4 — funções sobrejetoras',

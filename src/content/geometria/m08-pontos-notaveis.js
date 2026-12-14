@@ -1,4 +1,4 @@
-// Módulo 8 — Pontos notáveis do triângulo.
+// Módulo 8� Pontos notáveis do triângulo.
 
 const FIG_CIRCUNCENTRO = `<svg viewBox="0 0 380 340" xmlns="http://www.w3.org/2000/svg">
   <circle cx="185" cy="169.2" r="153.6" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="7 5"/>
@@ -38,12 +38,12 @@ const FIG_INCENTRO = `<svg viewBox="0 0 370 240" xmlns="http://www.w3.org/2000/s
   <text x="112" y="22" fill="currentColor" font-size="14">A</text>
   <text x="22" y="232" fill="currentColor" font-size="14">B</text>
   <text x="336" y="232" fill="currentColor" font-size="14">C</text>
-  <text x="140" y="236" fill="currentColor" font-size="12">T₁</text>
-  <text x="200" y="92" fill="currentColor" font-size="12">T₂</text>
-  <text x="60" y="118" fill="currentColor" font-size="12">T₃</text>
-  <text x="70" y="80" fill="currentColor" font-size="12">p − a</text>
-  <text x="80" y="214" fill="currentColor" font-size="12">p − b</text>
-  <text x="240" y="214" fill="currentColor" font-size="12">p − c</text>
+  <text x="140" y="236" fill="currentColor" font-size="12">T��</text>
+  <text x="200" y="92" fill="currentColor" font-size="12">T��</text>
+  <text x="60" y="118" fill="currentColor" font-size="12">T��</text>
+  <text x="70" y="80" fill="currentColor" font-size="12">p�� a</text>
+  <text x="80" y="214" fill="currentColor" font-size="12">p�� b</text>
+  <text x="240" y="214" fill="currentColor" font-size="12">p�� c</text>
 </svg>`;
 
 const FIG_BARICENTRO = `<svg viewBox="0 0 370 240" xmlns="http://www.w3.org/2000/svg">
@@ -57,7 +57,7 @@ const FIG_BARICENTRO = `<svg viewBox="0 0 370 240" xmlns="http://www.w3.org/2000
   <text x="112" y="22" fill="currentColor" font-size="14">A</text>
   <text x="22" y="232" fill="currentColor" font-size="14">B</text>
   <text x="336" y="232" fill="currentColor" font-size="14">C</text>
-  <text x="180" y="236" fill="currentColor" font-size="12">Mₐ</text>
+  <text x="180" y="236" fill="currentColor" font-size="12">M��</text>
   <text x="230" y="120" fill="currentColor" font-size="12">M_b</text>
   <text x="58" y="122" fill="currentColor" font-size="12">M_c</text>
   <text x="122" y="100" fill="var(--accent)" font-size="13">2k</text>
@@ -138,7 +138,7 @@ export default {
 | mediatrizes dos lados | **circuncentro** $O$ | equidista dos **vértices** |
 | bissetrizes internas | **incentro** $I$ | equidista dos **lados** |
 | medianas | **baricentro** $G$ | centro de massa; divide medianas em $2:1$ |
-| alturas | **ortocentro** $H$ | — (mas tem uma linda relação com $O$ e $G$) |
+| alturas | **ortocentro** $H$ |� (mas tem uma linda relação com $O$ e $G$) |
 
 O "milagre" da concorrência não é milagre: cada um tem uma prova curta e bonita. Vamos ver todas, começando pelo vocabulário.` },
     { tipo: 'definicao', titulo: 'Cevianas e mediatriz', md: String.raw`Uma **ceviana** é um segmento que liga um vértice a um ponto da reta do lado oposto. As três cevianas clássicas a partir do vértice $A$ do triângulo $ABC$:
@@ -152,17 +152,17 @@ A **mediatriz** de $BC$ é a reta perpendicular a $BC$ pelo seu ponto médio. El
 *Notação usual:* $a = BC$, $b = CA$, $c = AB$; $p = \frac{a+b+c}{2}$ é o semiperímetro e $S$ a área.` },
     { tipo: 'teorema', titulo: 'Mediatriz como lugar geométrico', md: String.raw`Um ponto $P$ está na mediatriz de $AB$ **se, e somente se**, $PA = PB$.`, prova: String.raw`Seja $M$ o ponto médio de $AB$.
 
-**(⇒)** Se $P$ está na mediatriz, os triângulos $PMA$ e $PMB$ têm $PM$ comum, $MA = MB$ e ângulos retos em $M$. Por LAL são congruentes, logo $PA = PB$.
+**(��)** Se $P$ está na mediatriz, os triângulos $PMA$ e $PMB$ têm $PM$ comum, $MA = MB$ e ângulos retos em $M$. Por LAL são congruentes, logo $PA = PB$.
 
-**(⇐)** Se $PA = PB$, o triângulo $PAB$ é isósceles e a mediana $PM$ é também altura (os triângulos $PMA$ e $PMB$ são congruentes por LLL, então os ângulos em $M$ são iguais e somam $180^\circ$: são retos). Logo $P$ está na perpendicular a $AB$ por $M$. (Se $P = M$, nada a provar.) $\blacksquare$` },
+**(��)** Se $PA = PB$, o triângulo $PAB$ é isósceles e a mediana $PM$ é também altura (os triângulos $PMA$ e $PMB$ são congruentes por LLL, então os ângulos em $M$ são iguais e somam $180^\circ$: são retos). Logo $P$ está na perpendicular a $AB$ por $M$. (Se $P = M$, nada a provar.) $\blacksquare$` },
     { tipo: 'teorema', titulo: 'Circuncentro', md: String.raw`As três mediatrizes de um triângulo são concorrentes num ponto $O$, o **circuncentro**, que é o centro da única circunferência que passa pelos três vértices (circunferência **circunscrita**), de raio $R = OA = OB = OC$.
 
 **Posição de $O$:**
 - triângulo **acutângulo**: $O$ é interior;
 - triângulo **retângulo**: $O$ é o **ponto médio da hipotenusa** ($R$ = metade da hipotenusa);
 - triângulo **obtusângulo**: $O$ é exterior (do lado oposto ao ângulo obtuso).`, prova: String.raw`As mediatrizes de $AB$ e $BC$ não são paralelas (são perpendiculares a retas concorrentes), então se cortam num ponto $O$. Pelo lugar geométrico:
-- $O$ na mediatriz de $AB$ ⇒ $OA = OB$;
-- $O$ na mediatriz de $BC$ ⇒ $OB = OC$.
+- $O$ na mediatriz de $AB$�� $OA = OB$;
+- $O$ na mediatriz de $BC$�� $OB = OC$.
 
 Logo $OA = OC$, e pela recíproca $O$ está também na mediatriz de $AC$. As três passam por $O$, e a circunferência de centro $O$ e raio $OA$ contém $A$, $B$ e $C$. $\blacksquare$
 
@@ -171,9 +171,9 @@ Logo $OA = OC$, e pela recíproca $O$ está também na mediatriz de $AC$. As tr�
     { tipo: 'quiz', pergunta: String.raw`Um triângulo retângulo tem catetos $6$ e $8$. Quanto mede o raio da circunferência circunscrita?`, opcoes: ['$4$', '$5$', '$7$', '$10$'], correta: 1, explicacao: String.raw`A hipotenusa mede $10$ e, no triângulo retângulo, o circuncentro é o ponto médio da hipotenusa: $R = 5$.` },
     { tipo: 'teorema', titulo: 'Bissetriz como lugar geométrico', md: String.raw`Um ponto $P$ no interior do ângulo $X\hat{V}Y$ está na bissetriz desse ângulo **se, e somente se**, $P$ equidista dos lados $VX$ e $VY$.`, prova: String.raw`Sejam $E$ e $F$ os pés das perpendiculares de $P$ sobre $VX$ e $VY$.
 
-**(⇒)** Se $P$ está na bissetriz, os triângulos retângulos $PEV$ e $PFV$ têm a hipotenusa $VP$ comum e $P\hat{V}E = P\hat{V}F$. Pelo caso LAA$_o$, são congruentes, logo $PE = PF$.
+**(��)** Se $P$ está na bissetriz, os triângulos retângulos $PEV$ e $PFV$ têm a hipotenusa $VP$ comum e $P\hat{V}E = P\hat{V}F$. Pelo caso LAA$_o$, são congruentes, logo $PE = PF$.
 
-**(⇐)** Se $PE = PF$, os triângulos retângulos $PEV$ e $PFV$ têm hipotenusa comum e um cateto igual; pelo caso hipotenusa-cateto, são congruentes e $P\hat{V}E = P\hat{V}F$. $\blacksquare$` },
+**(��)** Se $PE = PF$, os triângulos retângulos $PEV$ e $PFV$ têm hipotenusa comum e um cateto igual; pelo caso hipotenusa-cateto, são congruentes e $P\hat{V}E = P\hat{V}F$. $\blacksquare$` },
     { tipo: 'teorema', titulo: 'Incentro e raio inscrito', md: String.raw`As três bissetrizes internas concorrem num ponto $I$, o **incentro**, centro da circunferência **inscrita** (tangente aos três lados). Seu raio é
 $$r = \frac{S}{p}.$$
 Além disso, se a circunferência inscrita toca $BC$, $CA$, $AB$ em $T_1, T_2, T_3$, os **segmentos tangentes** valem
@@ -182,17 +182,17 @@ $$AT_2 = AT_3 = p - a,\qquad BT_1 = BT_3 = p - b,\qquad CT_1 = CT_2 = p - c.$$`,
 **$r = S/p$.** Divida o triângulo em três a partir de $I$: $S = S_{IBC} + S_{ICA} + S_{IAB} = \frac{a r}{2} + \frac{b r}{2} + \frac{c r}{2} = p\, r$.
 
 **Tangentes.** De cada vértice saem duas tangentes iguais: chame-as $x$ (de $A$), $y$ (de $B$), $z$ (de $C$). Então $x + y = c$, $y + z = a$, $z + x = b$. Somando, $x + y + z = p$; logo $x = p - a$, $y = p - b$, $z = p - c$. $\blacksquare$` },
-    { tipo: 'figura', svg: FIG_INCENTRO, legenda: 'As bissetrizes concorrem no incentro I; os raios até os pontos de tangência são perpendiculares aos lados, e os segmentos tangentes medem p − a, p − b, p − c.' },
-    { tipo: 'exemplo', titulo: 'Exemplo 1 — o triângulo 13, 14, 15', md: String.raw`Num triângulo de lados $AB = 13$, $BC = 14$ e $CA = 15$, calcule a área $S$, o inraio $r$, os segmentos tangentes e o circunraio $R$.`, solucao: String.raw`**Passo 1 (área por Heron).** $p = \frac{13 + 14 + 15}{2} = 21$, e
+    { tipo: 'figura', svg: FIG_INCENTRO, legenda: 'As bissetrizes concorrem no incentro I; os raios até os pontos de tangência são perpendiculares aos lados, e os segmentos tangentes medem p�� a, p�� b, p�� c.' },
+    { tipo: 'exemplo', titulo: 'Exemplo 1� o triângulo 13, 14, 15', md: String.raw`Num triângulo de lados $AB = 13$, $BC = 14$ e $CA = 15$, calcule a área $S$, o inraio $r$, os segmentos tangentes e o circunraio $R$.`, solucao: String.raw`**Passo 1 (área por Heron).** $p = \frac{13 + 14 + 15}{2} = 21$, e
 $$S = \sqrt{21\cdot(21-14)(21-15)(21-13)} = \sqrt{21\cdot 7\cdot 6\cdot 8} = \sqrt{7056} = 84.$$
 
 **Passo 2 (inraio).** $r = S/p = 84/21 = 4$.
 
-**Passo 3 (tangentes).** Com $a = 14$, $b = 15$, $c = 13$: de $A$, $p - a = 7$; de $B$, $p - b = 6$; de $C$, $p - c = 8$. Conferindo: $AB = 7 + 6 = 13$ ✓, $BC = 6 + 8 = 14$ ✓, $CA = 7 + 8 = 15$ ✓.
+**Passo 3 (tangentes).** Com $a = 14$, $b = 15$, $c = 13$: de $A$, $p - a = 7$; de $B$, $p - b = 6$; de $C$, $p - c = 8$. Conferindo: $AB = 7 + 6 = 13$, $BC = 6 + 8 = 14$, $CA = 7 + 8 = 15$.
 
 **Passo 4 (circunraio).** Usando $R = \frac{abc}{4S}$ (que vem de $a = 2R\,\text{sen}\,\hat{A}$ e $S = \tfrac12 bc\,\text{sen}\,\hat{A}$):
 $$R = \frac{13\cdot 14\cdot 15}{4 \cdot 84} = \frac{2730}{336} = \frac{65}{8}.$$` },
-    { tipo: 'quiz', pergunta: String.raw`O incentro de um triângulo é o ponto que…`, opcoes: ['equidista dos três vértices', 'equidista das retas suporte dos três lados e está no interior do triângulo', 'divide as medianas na razão 2:1', 'é o encontro das alturas'], correta: 1, explicacao: String.raw`O incentro está nas três bissetrizes internas e, portanto, equidista dos três lados (a distância é o inraio $r$). Quem equidista dos vértices é o circuncentro.` },
+    { tipo: 'quiz', pergunta: String.raw`O incentro de um triângulo é o ponto que��`, opcoes: ['equidista dos três vértices', 'equidista das retas suporte dos três lados e está no interior do triângulo', 'divide as medianas na razão 2:1', 'é o encontro das alturas'], correta: 1, explicacao: String.raw`O incentro está nas três bissetrizes internas e, portanto, equidista dos três lados (a distância é o inraio $r$). Quem equidista dos vértices é o circuncentro.` },
     { tipo: 'teorema', titulo: 'Baricentro: a razão 2 : 1', md: String.raw`As três medianas de um triângulo concorrem num ponto $G$, o **baricentro**, que divide cada mediana na razão $2:1$ a partir do vértice:
 $$AG = 2\,GM_a,\qquad BG = 2\,GM_b,\qquad CG = 2\,GM_c.$$
 Em coordenadas, $G = \left(\frac{x_A + x_B + x_C}{3}, \frac{y_A + y_B + y_C}{3}\right)$.`, prova: String.raw`Sejam $BM_b$ e $CM_c$ duas medianas, que se cortam em $G$.
@@ -201,7 +201,7 @@ Em coordenadas, $G = \left(\frac{x_A + x_B + x_C}{3}, \frac{y_A + y_B + y_C}{3}\
 
 **Passo 2 (outra base média).** Sejam $X$ e $Y$ os pontos médios de $GB$ e $GC$. No triângulo $GBC$, $XY \parallel BC$ e $XY = \tfrac12 BC$.
 
-**Passo 3 (paralelogramo).** Então $M_cM_b$ e $XY$ são paralelos e iguais, logo $M_cM_bYX$ é um paralelogramo. Suas diagonais $M_bX$ e $M_cY$ se cortam ao meio — e elas se cortam em $G$. Daí $GM_b = GX = XB$, isto é, $BG = 2\,GM_b$. Do mesmo modo, $CG = 2\,GM_c$.
+**Passo 3 (paralelogramo).** Então $M_cM_b$ e $XY$ são paralelos e iguais, logo $M_cM_bYX$ é um paralelogramo. Suas diagonais $M_bX$ e $M_cY$ se cortam ao meio� e elas se cortam em $G$. Daí $GM_b = GX = XB$, isto é, $BG = 2\,GM_b$. Do mesmo modo, $CG = 2\,GM_c$.
 
 **Passo 4 (concorrência).** Repetindo com as medianas $AM_a$ e $BM_b$, o ponto de encontro também divide $BM_b$ na razão $2:1$ a partir de $B$. Mas só existe **um** ponto de $BM_b$ com essa propriedade: o próprio $G$. Logo a terceira mediana também passa por $G$. $\blacksquare$` },
     { tipo: 'figura', svg: FIG_BARICENTRO, legenda: 'As medianas concorrem no baricentro G, que fica a 2/3 de cada mediana a partir do vértice.' },
@@ -209,7 +209,7 @@ Em coordenadas, $G = \left(\frac{x_A + x_B + x_C}{3}, \frac{y_A + y_B + y_C}{3}\
 $$m_a = \frac{1}{2}\sqrt{2b^2 + 2c^2 - a^2}.$$`, prova: String.raw`Seja $M$ o ponto médio de $BC$ e $\theta = A\hat{M}B$; então $A\hat{M}C = 180^\circ - \theta$ e $\cos(180^\circ - \theta) = -\cos\theta$. Lei dos cossenos nos triângulos $AMB$ e $AMC$ (com $BM = MC = a/2$):
 $$c^2 = m_a^2 + \tfrac{a^2}{4} - a\,m_a\cos\theta,\qquad b^2 = m_a^2 + \tfrac{a^2}{4} + a\,m_a\cos\theta.$$
 Somando, os cossenos se cancelam: $b^2 + c^2 = 2m_a^2 + \tfrac{a^2}{2}$, isto é, $4m_a^2 = 2b^2 + 2c^2 - a^2$. $\blacksquare$ (É o Teorema de Apolônio.)` },
-    { tipo: 'exemplo', titulo: 'Exemplo 2 — mediana e baricentro', md: String.raw`Num triângulo de lados $a = 8$, $b = 7$ e $c = 9$, calcule a mediana $m_a$ e a distância $AG$.`, solucao: String.raw`**Passo 1.** $4m_a^2 = 2\cdot 49 + 2\cdot 81 - 64 = 98 + 162 - 64 = 196$, então $m_a^2 = 49$ e $m_a = 7$.
+    { tipo: 'exemplo', titulo: 'Exemplo 2� mediana e baricentro', md: String.raw`Num triângulo de lados $a = 8$, $b = 7$ e $c = 9$, calcule a mediana $m_a$ e a distância $AG$.`, solucao: String.raw`**Passo 1.** $4m_a^2 = 2\cdot 49 + 2\cdot 81 - 64 = 98 + 162 - 64 = 196$, então $m_a^2 = 49$ e $m_a = 7$.
 
 **Passo 2.** O baricentro está a $\tfrac23$ da mediana a partir do vértice: $AG = \tfrac23\cdot 7 = \tfrac{14}{3}$.` },
     { tipo: 'widget', widget: 'PontosNotaveis' },
@@ -256,7 +256,7 @@ $$\frac{BD}{DC} = \frac{BA}{AE} = \frac{c}{b}. \qquad \blacksquare$$
 **Prova alternativa por áreas.** $D$ equidista de $AB$ e $AC$ (está na bissetriz), digamos à distância $h'$. Então $\frac{S_{ABD}}{S_{ADC}} = \frac{c\,h'/2}{b\,h'/2} = \frac{c}{b}$. Por outro lado, os dois triângulos têm a mesma altura relativa a $BC$ (baixada de $A$), logo a razão das áreas também é $\frac{BD}{DC}$.` },
     { tipo: 'figura', svg: FIG_BISSETRIZ, legenda: 'A bissetriz interna divide o lado oposto na razão dos lados adjacentes: BD/DC = AB/AC.' },
     { tipo: 'widget', widget: 'BissetrizInterna' },
-    { tipo: 'exemplo', titulo: 'Exemplo 3 — bissetriz interna e externa', md: String.raw`No triângulo $ABC$, $AB = 6$, $AC = 4$ e $BC = 5$.
+    { tipo: 'exemplo', titulo: 'Exemplo 3� bissetriz interna e externa', md: String.raw`No triângulo $ABC$, $AB = 6$, $AC = 4$ e $BC = 5$.
 
 (a) A bissetriz interna de $\hat{A}$ corta $BC$ em $D$. Calcule $BD$ e $DC$.
 
@@ -276,25 +276,25 @@ $$\frac{EB}{EC} = \frac{AB}{AF} = \frac{AB}{AC}. \qquad \blacksquare$$` },
 $$r_a = \frac{S}{p - a}.$$
 (Prova: $S = S_{I_aAB} + S_{I_aAC} - S_{I_aBC} = \tfrac{r_a}{2}(c + b - a) = r_a(p - a)$.) No triângulo $13, 14, 15$: $r_a = \frac{84}{21 - 14} = 12$.
 
-**Caso equilátero.** No triângulo equilátero, cada mediana é também bissetriz, altura e (contida na) mediatriz — logo $O = G = I = H$. E vale a recíproca: se **dois** desses pontos coincidem, o triângulo é equilátero. Por exemplo, se $G = I$, a mediana $AM_a$ é bissetriz; pelo teorema da bissetriz, $\frac{BM_a}{M_aC} = \frac{c}{b}$, mas $BM_a = M_aC$, logo $b = c$. Repetindo para outro vértice, $a = b = c$.
+**Caso equilátero.** No triângulo equilátero, cada mediana é também bissetriz, altura e (contida na) mediatriz� logo $O = G = I = H$. E vale a recíproca: se **dois** desses pontos coincidem, o triângulo é equilátero. Por exemplo, se $G = I$, a mediana $AM_a$ é bissetriz; pelo teorema da bissetriz, $\frac{BM_a}{M_aC} = \frac{c}{b}$, mas $BM_a = M_aC$, logo $b = c$. Repetindo para outro vértice, $a = b = c$.
 
 **Para os curiosos:** a distância entre o circuncentro e o incentro satisfaz a **fórmula de Euler** $OI^2 = R^2 - 2Rr$. No triângulo $13, 14, 15$: $OI^2 = \frac{4225}{64} - 65 = \frac{65}{64}$. Uma consequência imediata é a **desigualdade de Euler** $R \geq 2r$.` },
-    { tipo: 'exemplo', titulo: 'Exemplo 4 — nível ENQ: tudo no 13, 14, 15', md: String.raw`Considere $B = (0, 0)$, $C = (14, 0)$ e $A = (5, 12)$ (lados $13$, $14$, $15$). Determine $G$, $I$, $O$ e $H$ e verifique que $\vec{OH} = 3\,\vec{OG}$ e $AH = 2\,OM_a$.`, solucao: String.raw`**Baricentro:** $G = \left(\frac{5 + 0 + 14}{3}, \frac{12}{3}\right) = \left(\frac{19}{3}, 4\right)$.
+    { tipo: 'exemplo', titulo: 'Exemplo 4� nível ENQ: tudo no 13, 14, 15', md: String.raw`Considere $B = (0, 0)$, $C = (14, 0)$ e $A = (5, 12)$ (lados $13$, $14$, $15$). Determine $G$, $I$, $O$ e $H$ e verifique que $\vec{OH} = 3\,\vec{OG}$ e $AH = 2\,OM_a$.`, solucao: String.raw`**Baricentro:** $G = \left(\frac{5 + 0 + 14}{3}, \frac{12}{3}\right) = \left(\frac{19}{3}, 4\right)$.
 
 **Incentro:** média ponderada pelos lados opostos, $I = \frac{a A + b B + c C}{a + b + c}$ com $a = 14$, $b = 15$, $c = 13$:
-$I = \frac{14(5,12) + 15(0,0) + 13(14,0)}{42} = \frac{(252, 168)}{42} = (6, 4)$. A ordenada é $4 = r$ ✓.
+$I = \frac{14(5,12) + 15(0,0) + 13(14,0)}{42} = \frac{(252, 168)}{42} = (6, 4)$. A ordenada é $4 = r$.
 
-**Circuncentro:** está na mediatriz $x = 7$ de $BC$. Impondo $OB = OA$: $49 + y^2 = 4 + (12 - y)^2 \Rightarrow 24y = 99 \Rightarrow y = \frac{33}{8}$. Então $O = \left(7, \frac{33}{8}\right)$ e $R^2 = 49 + \frac{1089}{64} = \frac{4225}{64}$, $R = \frac{65}{8}$ ✓.
+**Circuncentro:** está na mediatriz $x = 7$ de $BC$. Impondo $OB = OA$: $49 + y^2 = 4 + (12 - y)^2 \Rightarrow 24y = 99 \Rightarrow y = \frac{33}{8}$. Então $O = \left(7, \frac{33}{8}\right)$ e $R^2 = 49 + \frac{1089}{64} = \frac{4225}{64}$, $R = \frac{65}{8}$.
 
 **Ortocentro:** $H = A + B + C - 2O = (19 - 14,\ 12 - \tfrac{33}{4}) = \left(5, \frac{15}{4}\right)$. De fato, está na altura $x = 5$ por $A$.
 
-**Verificações:** $\vec{OG} = \left(-\frac{2}{3}, -\frac{1}{8}\right)$ e $\vec{OH} = \left(-2, -\frac{3}{8}\right) = 3\,\vec{OG}$ ✓. $AH = 12 - \frac{15}{4} = \frac{33}{4}$ e $OM_a = \frac{33}{8}$ (distância de $O$ a $BC$), logo $AH = 2\,OM_a$ ✓.` },
+**Verificações:** $\vec{OG} = \left(-\frac{2}{3}, -\frac{1}{8}\right)$ e $\vec{OH} = \left(-2, -\frac{3}{8}\right) = 3\,\vec{OG}$. $AH = 12 - \frac{15}{4} = \frac{33}{4}$ e $OM_a = \frac{33}{8}$ (distância de $O$ a $BC$), logo $AH = 2\,OM_a$.` },
     { tipo: 'dica', md: String.raw`**Qual ponto usar?**
-- Falou em "equidistante dos vértices" ou circunferência **circunscrita** → mediatrizes, circuncentro, $R = \frac{abc}{4S}$.
-- Falou em "equidistante dos lados" ou circunferência **inscrita** → bissetrizes, incentro, $r = \frac{S}{p}$, tangentes $p - a$.
-- Falou em "medianas" ou "centro de massa" → baricentro, razão $2:1$, média das coordenadas.
-- Falou em "alturas" → ortocentro; lembre do anticomplementar e da reta de Euler.
-- Uma bissetriz cortando o lado oposto → **teorema da bissetriz**: $\frac{BD}{DC} = \frac{c}{b}$.` },
+- Falou em "equidistante dos vértices" ou circunferência **circunscrita**�� mediatrizes, circuncentro, $R = \frac{abc}{4S}$.
+- Falou em "equidistante dos lados" ou circunferência **inscrita**�� bissetrizes, incentro, $r = \frac{S}{p}$, tangentes $p - a$.
+- Falou em "medianas" ou "centro de massa"�� baricentro, razão $2:1$, média das coordenadas.
+- Falou em "alturas"�� ortocentro; lembre do anticomplementar e da reta de Euler.
+- Uma bissetriz cortando o lado oposto�� **teorema da bissetriz**: $\frac{BD}{DC} = \frac{c}{b}$.` },
     { tipo: 'quiz', pergunta: String.raw`No triângulo $ABC$, $AB = 6$, $AC = 9$ e $BC = 10$. A bissetriz interna de $\hat{A}$ corta $BC$ em $D$. Quanto mede $BD$?`, opcoes: ['$4$', '$5$', '$6$', '$\\dfrac{20}{3}$'], correta: 0, explicacao: String.raw`$\frac{BD}{DC} = \frac{6}{9} = \frac23$ e $BD + DC = 10$; logo $BD = 10\cdot\frac{2}{5} = 4$.` },
   ],
   pontosChave: [
@@ -304,7 +304,7 @@ $I = \frac{14(5,12) + 15(0,0) + 13(14,0)}{42} = \frac{(252, 168)}{42} = (6, 4)$.
     { ideia: 'Alturas concorrem no ortocentro (alturas = mediatrizes do triângulo anticomplementar)', termos: ['altura', 'ortocentro', 'anticomplementar'] },
     { ideia: 'Reta de Euler: O, G, H colineares com OG:GH = 1:2', termos: ['euler', 'colineares', 'og', 'gh', '1:2'] },
     { ideia: 'Teorema da bissetriz interna: BD/DC = AB/AC', termos: ['teorema da bissetriz', 'bd/dc', 'ab/ac', 'razao dos lados'] },
-    { ideia: 'Segmentos tangentes à inscrita medem p − a, p − b, p − c', termos: ['p - a', 'semiperimetro', 'tangentes'] },
+    { ideia: 'Segmentos tangentes à inscrita medem p�� a, p�� b, p�� c', termos: ['p - a', 'semiperimetro', 'tangentes'] },
     { ideia: 'Posição de O e H depende do tipo (acutângulo, retângulo, obtusângulo); no retângulo O é o ponto médio da hipotenusa', termos: ['acutangulo', 'obtusangulo', 'ponto medio da hipotenusa', 'exterior'] },
   ],
   questoes: [
@@ -432,7 +432,7 @@ Aplicando o mesmo argumento às medianas $AM_a$ e $BM_b$, o ponto de encontro di
       { tipo: 'Fórmula', nome: 'Euler (distância OI)', md: String.raw`$OI^2 = R^2 - 2Rr$, logo $R \ge 2r$.` },
     ],
     dicas: [
-      String.raw`Inscrita ⇒ $r = S/p$ e tangentes $p - a$; circunscrita ⇒ $R = abc/(4S)$ ou lei dos senos $a = 2R\,\text{sen}\,\hat A$.`,
+      String.raw`Inscrita�� $r = S/p$ e tangentes $p - a$; circunscrita�� $R = abc/(4S)$ ou lei dos senos $a = 2R\,\text{sen}\,\hat A$.`,
       String.raw`Triângulo retângulo: $R$ = metade da hipotenusa; $r = \frac{b + c - a}{2}$.`,
       String.raw`Baricentro em coordenadas: média dos vértices.`,
       String.raw`Para provar concorrência, use lugares geométricos (equidistância) ou transforme em outra concorrência já conhecida.`,

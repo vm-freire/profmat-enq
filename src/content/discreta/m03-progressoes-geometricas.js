@@ -240,7 +240,7 @@ $$a_n = a_1 \cdot q^{\,n-1}.$$
 Mais geralmente, para quaisquer índices $m, n$: $a_n = a_m \cdot q^{\,n-m}$.
 
 **Intuição:** para ir de $a_1$ até $a_n$ damos $n - 1$ "passos", e cada passo multiplica por $q$.`,
-      prova: String.raw`Por indução em $n$. Para $n = 1$: $a_1 = a_1 q^0$. ✓
+      prova: String.raw`Por indução em $n$. Para $n = 1$: $a_1 = a_1 q^0$. Confere.
 
 Suponha que $a_k = a_1 q^{k-1}$ para algum $k \ge 1$ (hipótese de indução). Pela definição de PG, $a_{k+1} = a_k \cdot q = a_1 q^{k-1}\cdot q = a_1 q^{k}$, que é exatamente a fórmula para $n = k+1$. Pelo princípio de indução, vale para todo $n \ge 1$.
 
@@ -381,7 +381,7 @@ $$T = 10\cdot 2^{11} - (2 + 2^2 + \cdots + 2^{10}) = 20480 - (2^{11} - 2) = 2048
       solucao: String.raw`$2\cdot 3^{n-1} < 10^6 \iff 3^{n-1} < 500\,000$. Como $3^{11} = 177\,147 < 500\,000 < 531\,441 = 3^{12}$, vale para $n - 1 \le 11$, isto é, $n \le 12$: são $12$ termos.` },
     { id: 'md-pg-q13', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1,
       enunciado: String.raw`Prove, por indução em $n$, que para $q \ne 1$: $\;1 + q + q^2 + \cdots + q^{n-1} = \dfrac{q^n - 1}{q - 1}$ para todo $n \ge 1$.`,
-      solucao: String.raw`**Base** ($n = 1$): o lado esquerdo é $1$ e o direito é $\frac{q - 1}{q - 1} = 1$. ✓
+      solucao: String.raw`**Base** ($n = 1$): o lado esquerdo é $1$ e o direito é $\frac{q - 1}{q - 1} = 1$. Confere.
 
 **Passo:** suponha válido para $n = k$. Então
 $$1 + q + \cdots + q^{k-1} + q^k = \frac{q^k - 1}{q - 1} + q^k = \frac{q^k - 1 + q^{k+1} - q^k}{q - 1} = \frac{q^{k+1} - 1}{q - 1},$$

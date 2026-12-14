@@ -330,7 +330,7 @@ pela hipótese de indução e por Stifel.`,
 
 **Passo 4 — concluir.** $S = 2\binom{n+2}{3} = 2\cdot\dfrac{(n+2)(n+1)n}{6} = \dfrac{n(n+1)(n+2)}{3}$.
 
-Conferindo com $n = 2$: $1\cdot2 + 2\cdot 3 = 8$ e $\frac{2\cdot3\cdot4}{3} = 8$. ✔
+Conferindo com $n = 2$: $1\cdot2 + 2\cdot 3 = 8$ e $\frac{2\cdot3\cdot4}{3} = 8$. Confere.
 
 Essa é uma técnica poderosa: **qualquer soma de polinômios em $k$** pode ser escrita como combinação de colunas do triângulo.`,
     },
@@ -408,7 +408,7 @@ $$\frac{c_{k+1}}{c_k} = \frac{\binom{10}{k+1}2^{k+1}}{\binom{10}{k}2^k} = \frac{
 
 Logo os coeficientes **crescem** até $c_7$ e depois **decrescem**. O maior é $c_7 = \binom{10}{7}2^7 = 120\cdot 128 = 15360$ (termo em $x^7$, que é o 8º termo).
 
-Conferindo: $c_6 = 210 \cdot 64 = 13440$ e $c_8 = 45\cdot 256 = 11520$, ambos menores. ✔`,
+Conferindo: $c_6 = 210 \cdot 64 = 13440$ e $c_8 = 45\cdot 256 = 11520$, ambos menores. Confere.`,
     },
     {
       tipo: 'teorema', titulo: 'Identidade de Vandermonde',

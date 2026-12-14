@@ -55,7 +55,7 @@ Consequência prática: **conhecendo dois valores, conhecemos a função inteira
 
 **Passo 2 (valor inicial):** $b = f(2) - 3 \cdot 2 = 7 - 6 = 1$.
 
-**Passo 3:** $f(x) = 3x + 1$. Conferindo: $f(5) = 16$ ✔. Então $f(10) = 31$.
+**Passo 3:** $f(x) = 3x + 1$. Conferindo: $f(5) = 16$. Então $f(10) = 31$.
 
 Atalho mental: de 5 para 10 são 5 unidades, cada uma vale 3, logo $f(10) = 16 + 15 = 31$.`,
     },

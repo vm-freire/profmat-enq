@@ -60,7 +60,7 @@ Se $A \cap B = \varnothing$, dizemos que $A$ e $B$ são **disjuntos**. Repare: o
 4. $B \setminus A = \{6, 8, 10\}$. Note que $A \setminus B \neq B \setminus A$: a diferença não é comutativa.
 5. $(A \cup B)^c$: o que falta em $U$: $\{7, 9\}$.
 
-Confira a contagem: $|A \cup B| = |A| + |B| - |A \cap B| = 5 + 5 - 2 = 8$. ✓`,
+Confira a contagem: $|A \cup B| = |A| + |B| - |A \cap B| = 5 + 5 - 2 = 8$.`,
     },
     {
       tipo: 'texto',
@@ -104,11 +104,11 @@ $$|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |
       solucao: String.raw`1. Pela inclusão-exclusão: $|A \cup G \cup E| = 22 + 18 + 15 - 8 - 6 - 5 + 3 = 39$.
 2. Os que não lecionam nenhuma: $40 - 39 = 1$.
 
-**Conferência pelo diagrama**, de dentro para fora. Centro: $3$. Só A e G: $8 - 3 = 5$; só A e E: $6 - 3 = 3$; só G e E: $5 - 3 = 2$. Só A: $22 - 5 - 3 - 3 = 11$; só G: $18 - 5 - 2 - 3 = 8$; só E: $15 - 3 - 2 - 3 = 7$. Soma: $3+5+3+2+11+8+7 = 39$. ✓`,
+**Conferência pelo diagrama**, de dentro para fora. Centro: $3$. Só A e G: $8 - 3 = 5$; só A e E: $6 - 3 = 3$; só G e E: $5 - 3 = 2$. Só A: $22 - 5 - 3 - 3 = 11$; só G: $18 - 5 - 2 - 3 = 8$; só E: $15 - 3 - 2 - 3 = 7$. Soma: $3+5+3+2+11+8+7 = 39$.`,
     },
     {
       tipo: 'figura',
-      svg: `<svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="404" height="214" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="20" y="30" fill="currentColor" font-size="14">U</text><circle cx="170" cy="95" r="62" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" stroke-width="2"/><circle cx="250" cy="95" r="62" fill="var(--accent-2)" fill-opacity="0.15" stroke="var(--accent-2)" stroke-width="2"/><circle cx="210" cy="152" r="62" fill="var(--muted)" fill-opacity="0.15" stroke="var(--ink-2)" stroke-width="2"/><text x="112" y="58" fill="currentColor" font-size="15">A</text><text x="298" y="58" fill="currentColor" font-size="15">G</text><text x="276" y="212" fill="currentColor" font-size="15">E</text><text x="140" y="95" fill="currentColor" font-size="14">11</text><text x="270" y="95" fill="currentColor" font-size="14">8</text><text x="204" y="80" fill="currentColor" font-size="14">5</text><text x="168" y="140" fill="currentColor" font-size="14">3</text><text x="240" y="140" fill="currentColor" font-size="14">2</text><text x="204" y="122" fill="var(--accent)" font-size="15" font-weight="bold">3</text><text x="204" y="185" fill="currentColor" font-size="14">7</text><text x="370" y="205" fill="currentColor" font-size="14">1</text></svg>`,
+      svg: `<svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="404" height="214" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="20" y="30" fill="currentColor" font-size="14">U</text><circle cx="170" cy="95" r="62" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" stroke-width="2"/><circle cx="250" cy="95" r="62" fill="var(--accent-2)" fill-opacity="0.15" stroke="var(--accent-2)" stroke-width="2"/><circle cx="210" cy="152" r="62" fill="var(--muted)" fill-opacity="0.15" stroke="var(--ink-2)" stroke-width="2"/><text x="112" y="58" fill="currentColor" font-size="15">A</text><text x="298" y="58" fill="currentColor" font-size="15">G</text><text x="276" y="212" fill="currentColor" font-size="15">E</text><text x="140" y="95" fill="currentColor" font-size="14">11</text><text x="270" y="95" fill="currentColor" font-size="14">8</text><text x="204" y="80" fill="currentColor" font-size="14">5</text><text x="168" y="140" fill="currentColor" font-size="14">3</text><text x="240" y="140" fill="currentColor" font-size="14">2</text><text x="204" y="122" fill="var(--accent)" font-size="15" font-weight="bold">3</text><text x="204" y="185" fill="currentColor" font-size="14">7</text><text x="370" y="205" fill="currentColor" font-size="14">1</text></svg>`,
       legenda: 'Diagrama de Venn do Exemplo 2, preenchido de dentro para fora: o centro (3) primeiro, depois as interseções duplas, depois as regiões exclusivas. Fora dos círculos: 1 professor.',
     },
     {

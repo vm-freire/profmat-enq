@@ -1,4 +1,4 @@
-// Módulo 7 — Círculo: ângulos, tangência, quadriláteros inscritíveis e potência de ponto.
+// Módulo 7� Círculo: ângulos, tangência, quadriláteros inscritíveis e potência de ponto.
 
 const FIG_ELEMENTOS = `<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
   <circle cx="170" cy="130" r="95" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -96,7 +96,7 @@ const FIG_INSCRITIVEL = `<svg viewBox="0 0 300 240" xmlns="http://www.w3.org/200
   <text x="250" y="112" fill="currentColor" font-size="14">C</text>
   <text x="92" y="226" fill="currentColor" font-size="14">D</text>
   <text x="74" y="104" fill="var(--accent)" font-size="13">α</text>
-  <text x="196" y="128" fill="var(--accent)" font-size="13">180° − α</text>
+  <text x="196" y="128" fill="var(--accent)" font-size="13">180°�� α</text>
 </svg>`;
 
 const FIG_POTENCIA = `<svg viewBox="0 0 440 250" xmlns="http://www.w3.org/2000/svg">
@@ -151,7 +151,7 @@ Esse é o segredo de tudo neste módulo: *distâncias iguais ao centro*. Quase t
 
 > **Dois raios formam um triângulo isósceles.**
 
-Uma palavrinha de vocabulário: **circunferência** é a "linha" (o contorno); **círculo** é a região inteira, contorno mais o miolo. Na prática, muita gente (e muitas provas) usa "círculo" para os dois — o contexto resolve.` },
+Uma palavrinha de vocabulário: **circunferência** é a "linha" (o contorno); **círculo** é a região inteira, contorno mais o miolo. Na prática, muita gente (e muitas provas) usa "círculo" para os dois� o contexto resolve.` },
     { tipo: 'definicao', titulo: 'Circunferência e seus elementos', md: String.raw`Dados um ponto $O$ e um número $r > 0$, a **circunferência** de centro $O$ e raio $r$ é o conjunto dos pontos $P$ do plano com $OP = r$.
 
 - **Raio**: qualquer segmento $OP$ com $P$ na circunferência (e também o número $r$).
@@ -164,18 +164,18 @@ Uma palavrinha de vocabulário: **circunferência** é a "linha" (o contorno); *
 
 Se $d$ é a distância do centro à reta: $d < r$ (secante), $d = r$ (tangente), $d > r$ (exterior).` },
     { tipo: 'figura', svg: FIG_ELEMENTOS, legenda: 'Raio, diâmetro, corda, arco, reta tangente (em T), reta secante e reta exterior.' },
-    { tipo: 'exemplo', titulo: 'Exemplo 1 — distância do centro a uma corda', md: String.raw`Numa circunferência de raio $10$, uma corda mede $16$. Qual a distância do centro até essa corda?`, solucao: String.raw`**Passo 1.** Seja $AB$ a corda e $M$ o pé da perpendicular baixada do centro $O$ sobre $AB$. O triângulo $OAB$ é isósceles ($OA = OB = 10$, são raios!), então a altura $OM$ também é mediana: $M$ é o ponto médio de $AB$, logo $AM = 8$.
+    { tipo: 'exemplo', titulo: 'Exemplo 1� distância do centro a uma corda', md: String.raw`Numa circunferência de raio $10$, uma corda mede $16$. Qual a distância do centro até essa corda?`, solucao: String.raw`**Passo 1.** Seja $AB$ a corda e $M$ o pé da perpendicular baixada do centro $O$ sobre $AB$. O triângulo $OAB$ é isósceles ($OA = OB = 10$, são raios!), então a altura $OM$ também é mediana: $M$ é o ponto médio de $AB$, logo $AM = 8$.
 
 **Passo 2.** O triângulo $OMA$ é retângulo em $M$. Por Pitágoras:
 $$OM^2 = OA^2 - AM^2 = 100 - 64 = 36 \Rightarrow OM = 6.$$
 
-**Resposta:** a distância é $6$. Moral: *a perpendicular do centro a uma corda divide a corda ao meio* — e isso vem do triângulo isósceles de dois raios.` },
-    { tipo: 'teorema', titulo: 'A tangente é perpendicular ao raio', md: String.raw`Uma reta $t$ é tangente à circunferência de centro $O$ no ponto $T$ **se, e somente se**, $t$ é perpendicular ao raio $OT$.`, prova: String.raw`**(⇐) Perpendicular implica tangente.** Suponha $t \perp OT$ em $T$. Para qualquer outro ponto $X \neq T$ de $t$, o triângulo $OTX$ é retângulo em $T$, e $OX$ é a hipotenusa. A hipotenusa é maior que qualquer cateto, então $OX > OT = r$. Logo $X$ está **fora** da circunferência. Assim, $T$ é o único ponto comum: $t$ é tangente.
+**Resposta:** a distância é $6$. Moral: *a perpendicular do centro a uma corda divide a corda ao meio*� e isso vem do triângulo isósceles de dois raios.` },
+    { tipo: 'teorema', titulo: 'A tangente é perpendicular ao raio', md: String.raw`Uma reta $t$ é tangente à circunferência de centro $O$ no ponto $T$ **se, e somente se**, $t$ é perpendicular ao raio $OT$.`, prova: String.raw`**(��) Perpendicular implica tangente.** Suponha $t \perp OT$ em $T$. Para qualquer outro ponto $X \neq T$ de $t$, o triângulo $OTX$ é retângulo em $T$, e $OX$ é a hipotenusa. A hipotenusa é maior que qualquer cateto, então $OX > OT = r$. Logo $X$ está **fora** da circunferência. Assim, $T$ é o único ponto comum: $t$ é tangente.
 
-**(⇒) Tangente implica perpendicular.** Suponha, por absurdo, que $t$ é tangente em $T$ mas **não** é perpendicular a $OT$. Seja $H$ o pé da perpendicular de $O$ sobre $t$; então $H \neq T$. Marque em $t$ o ponto $T'$ simétrico de $T$ em relação a $H$ (isto é, $HT' = HT$, do outro lado). Os triângulos $OHT$ e $OHT'$ têm: $OH$ comum, ângulos retos em $H$, e $HT = HT'$. Pelo caso LAL eles são congruentes, logo $OT' = OT = r$. Então $T'$ também está na circunferência, e $t$ teria **dois** pontos comuns com ela — contradição com "tangente". Portanto $t \perp OT$. $\blacksquare$
+**(��) Tangente implica perpendicular.** Suponha, por absurdo, que $t$ é tangente em $T$ mas **não** é perpendicular a $OT$. Seja $H$ o pé da perpendicular de $O$ sobre $t$; então $H \neq T$. Marque em $t$ o ponto $T'$ simétrico de $T$ em relação a $H$ (isto é, $HT' = HT$, do outro lado). Os triângulos $OHT$ e $OHT'$ têm: $OH$ comum, ângulos retos em $H$, e $HT = HT'$. Pelo caso LAL eles são congruentes, logo $OT' = OT = r$. Então $T'$ também está na circunferência, e $t$ teria **dois** pontos comuns com ela� contradição com "tangente". Portanto $t \perp OT$. $\blacksquare$
 
 *Comentário:* a ideia do absurdo é "se a reta estivesse torta, ela entraria na circunferência e sairia do outro lado".` },
-    { tipo: 'teorema', titulo: 'Segmentos tangentes são iguais', md: String.raw`Se de um ponto $P$ exterior traçamos as duas tangentes $PT$ e $PT'$ à circunferência, então $PT = PT'$. Além disso, $PO$ é bissetriz do ângulo $T\hat{P}T'$.`, prova: String.raw`Pelo teorema anterior, $OT \perp PT$ e $OT' \perp PT'$. Os triângulos $OTP$ e $OT'P$ são retângulos, têm a **mesma hipotenusa** $OP$ e um cateto igual: $OT = OT' = r$. Pelo caso especial de congruência de triângulos retângulos (hipotenusa–cateto), eles são congruentes. Logo $PT = PT'$ e $O\hat{P}T = O\hat{P}T'$. $\blacksquare$
+    { tipo: 'teorema', titulo: 'Segmentos tangentes são iguais', md: String.raw`Se de um ponto $P$ exterior traçamos as duas tangentes $PT$ e $PT'$ à circunferência, então $PT = PT'$. Além disso, $PO$ é bissetriz do ângulo $T\hat{P}T'$.`, prova: String.raw`Pelo teorema anterior, $OT \perp PT$ e $OT' \perp PT'$. Os triângulos $OTP$ e $OT'P$ são retângulos, têm a **mesma hipotenusa** $OP$ e um cateto igual: $OT = OT' = r$. Pelo caso especial de congruência de triângulos retângulos (hipotenusa�cateto), eles são congruentes. Logo $PT = PT'$ e $O\hat{P}T = O\hat{P}T'$. $\blacksquare$
 
 *Numericamente:* $PT = \sqrt{OP^2 - r^2}$, por Pitágoras.` },
     { tipo: 'figura', svg: FIG_TANGENTES, legenda: "De um ponto P exterior saem duas tangentes de mesmo comprimento; os raios OT e OT' são perpendiculares a elas." },
@@ -204,7 +204,7 @@ $A\hat{P}Q = \tfrac12 A\hat{O}Q$ e $Q\hat{P}B = \tfrac12 Q\hat{O}B$. Somando: $A
 (2) O arco determinado pelo diâmetro mede $180^\circ$, logo $A\hat{P}B = 180^\circ/2 = 90^\circ$.
 
 (3) Seja $M$ o ponto médio de $AB$. No triângulo retângulo $APB$, a mediana relativa à hipotenusa mede metade da hipotenusa: $MP = MA = MB$ (complete o retângulo $APBQ$: as diagonais de um retângulo são iguais e se cortam ao meio). Logo $P$ está na circunferência de centro $M$ e raio $AB/2$. $\blacksquare$` },
-    { tipo: 'exemplo', titulo: 'Exemplo 2 — caçando ângulos', md: String.raw`Os pontos $A, B, C, D$ estão, nessa ordem, numa circunferência de centro $O$. Sabe-se que $A\hat{O}B = 110^\circ$ e que $B\hat{D}C = 25^\circ$. Calcule $A\hat{C}B$ e $A\hat{D}C$.`, solucao: String.raw`**Passo 1.** $A\hat{C}B$ é inscrito e enxerga o arco $\overset{\frown}{AB}$ (que não contém $C$), cujo central é $110^\circ$. Logo $A\hat{C}B = 110^\circ/2 = 55^\circ$.
+    { tipo: 'exemplo', titulo: 'Exemplo 2� caçando ângulos', md: String.raw`Os pontos $A, B, C, D$ estão, nessa ordem, numa circunferência de centro $O$. Sabe-se que $A\hat{O}B = 110^\circ$ e que $B\hat{D}C = 25^\circ$. Calcule $A\hat{C}B$ e $A\hat{D}C$.`, solucao: String.raw`**Passo 1.** $A\hat{C}B$ é inscrito e enxerga o arco $\overset{\frown}{AB}$ (que não contém $C$), cujo central é $110^\circ$. Logo $A\hat{C}B = 110^\circ/2 = 55^\circ$.
 
 **Passo 2.** $A\hat{D}C$ enxerga o arco $\overset{\frown}{ABC}$, que é a soma dos arcos $\overset{\frown}{AB}$ e $\overset{\frown}{BC}$.
 - $\overset{\frown}{AB} = 110^\circ$.
@@ -218,7 +218,7 @@ $A\hat{P}Q = \tfrac12 A\hat{O}Q$ e $Q\hat{P}B = \tfrac12 Q\hat{O}B$. Somando: $A
 $$\angle(t, AB) = 90^\circ - B\hat{A}D = 90^\circ - \tfrac12 \overset{\frown}{BD} = \tfrac12\left(180^\circ - \overset{\frown}{BD}\right) = \tfrac12 \overset{\frown}{AB},$$
 pois $\overset{\frown}{AB} + \overset{\frown}{BD} = \overset{\frown}{AD} = 180^\circ$ (semicircunferência). Os outros casos (diâmetro entre a tangente e a corda, ou $AB$ diâmetro) são análogos, trocando a subtração por soma. $\blacksquare$
 
-*Intuição:* pense na tangente como uma corda $AC$ em que $C$ "escorregou" até coincidir com $A$ — o ângulo inscrito vira ângulo de segmento.` },
+*Intuição:* pense na tangente como uma corda $AC$ em que $C$ "escorregou" até coincidir com $A$� o ângulo inscrito vira ângulo de segmento.` },
     { tipo: 'teorema', titulo: 'Ângulos excêntricos (vértice dentro ou fora)', md: String.raw`- **Vértice interior.** Se as cordas $AC$ e $BD$ se cortam em $P$ dentro do círculo, então
 $$A\hat{P}B = \frac{\overset{\frown}{AB} + \overset{\frown}{CD}}{2} \quad \text{(semissoma dos arcos).}$$
 - **Vértice exterior.** Se duas secantes por $P$ cortam a circunferência em $A, B$ e em $C, D$ ($A$ e $C$ mais próximos de $P$), então
@@ -231,16 +231,16 @@ $$A\hat{P}C = B\hat{A}D - A\hat{D}C = \tfrac12\overset{\frown}{BD} - \tfrac12\ov
 
 *Macete de memória:* dentro **soma**, fora **subtrai**; sempre metade. E o ângulo inscrito é o caso de fronteira: um dos arcos vira zero.` },
     { tipo: 'figura', svg: FIG_EXCENTRICOS, legenda: 'À esquerda, vértice interior: o ângulo APB é a semissoma dos arcos AB e CD. À direita, vértice exterior: semidiferença dos arcos BD e AC.' },
-    { tipo: 'exemplo', titulo: 'Exemplo 3 — semissoma e semidiferença', md: String.raw`(a) Duas cordas se cortam dentro de um círculo; os arcos opostos pelo vértice medem $100^\circ$ e $40^\circ$. Quanto mede o ângulo entre as cordas?
+    { tipo: 'exemplo', titulo: 'Exemplo 3� semissoma e semidiferença', md: String.raw`(a) Duas cordas se cortam dentro de um círculo; os arcos opostos pelo vértice medem $100^\circ$ e $40^\circ$. Quanto mede o ângulo entre as cordas?
 
 (b) De um ponto exterior saem duas secantes que determinam arcos de $130^\circ$ (o afastado) e $50^\circ$ (o próximo). Quanto mede o ângulo entre elas?`, solucao: String.raw`(a) Vértice interior: semissoma. $\dfrac{100^\circ + 40^\circ}{2} = 70^\circ$. (O ângulo adjacente, suplementar, mede $110^\circ$ e corresponde à semissoma dos outros dois arcos: $(360^\circ - 140^\circ)/2 = 110^\circ$. Confere!)
 
 (b) Vértice exterior: semidiferença. $\dfrac{130^\circ - 50^\circ}{2} = 40^\circ$.` },
     { tipo: 'teorema', titulo: 'Quadrilátero inscritível', md: String.raw`Um quadrilátero convexo $ABCD$ é **inscritível** (seus quatro vértices estão numa mesma circunferência) **se, e somente se**, seus ângulos opostos são suplementares:
-$$\hat{A} + \hat{C} = 180^\circ \quad (\text{e então também } \hat{B} + \hat{D} = 180^\circ).$$`, prova: String.raw`**(⇒)** Se $ABCD$ está inscrito, $\hat{A} = B\hat{A}D$ enxerga o arco $\overset{\frown}{BCD}$ e $\hat{C} = B\hat{C}D$ enxerga o arco $\overset{\frown}{BAD}$. Esses dois arcos juntos formam a circunferência inteira. Logo
+$$\hat{A} + \hat{C} = 180^\circ \quad (\text{e então também } \hat{B} + \hat{D} = 180^\circ).$$`, prova: String.raw`**(��)** Se $ABCD$ está inscrito, $\hat{A} = B\hat{A}D$ enxerga o arco $\overset{\frown}{BCD}$ e $\hat{C} = B\hat{C}D$ enxerga o arco $\overset{\frown}{BAD}$. Esses dois arcos juntos formam a circunferência inteira. Logo
 $$\hat{A} + \hat{C} = \tfrac12\left(\overset{\frown}{BCD} + \overset{\frown}{BAD}\right) = \tfrac12 \cdot 360^\circ = 180^\circ.$$
 
-**(⇐)** Suponha $\hat{A} + \hat{C} = 180^\circ$. Três pontos não colineares sempre determinam uma circunferência: seja $\Gamma$ a que passa por $A, B, D$. Tome $C'$ qualquer ponto de $\Gamma$ no arco $BD$ que não contém $A$; pela ida, $B\hat{C'}D = 180^\circ - \hat{A} = \hat{C}$.
+**(��)** Suponha $\hat{A} + \hat{C} = 180^\circ$. Três pontos não colineares sempre determinam uma circunferência: seja $\Gamma$ a que passa por $A, B, D$. Tome $C'$ qualquer ponto de $\Gamma$ no arco $BD$ que não contém $A$; pela ida, $B\hat{C'}D = 180^\circ - \hat{A} = \hat{C}$.
 - Se $C$ estivesse **fora** de $\Gamma$, o ângulo $B\hat{C}D$ teria vértice exterior e mediria $\tfrac12(\overset{\frown}{BD} - \text{outro arco}) < \tfrac12\overset{\frown}{BD} = B\hat{C'}D$. Contradição.
 - Se $C$ estivesse **dentro** de $\Gamma$, mediria $\tfrac12(\overset{\frown}{BD} + \text{outro arco}) > B\hat{C'}D$. Contradição.
 
@@ -254,7 +254,7 @@ $$AB + CD = BC + DA.$$
 $$AB = a + b,\quad BC = b + c,\quad CD = c + d,\quad DA = d + a.$$
 Então $AB + CD = a + b + c + d = BC + DA$. $\blacksquare$
 
-*Comentário:* a mesma ideia (tangentes iguais) resolve muitos problemas de triângulos com circunferência inscrita — veremos isso no módulo de pontos notáveis.` },
+*Comentário:* a mesma ideia (tangentes iguais) resolve muitos problemas de triângulos com circunferência inscrita� veremos isso no módulo de pontos notáveis.` },
     { tipo: 'quiz', pergunta: String.raw`Qual dos quadriláteros abaixo é **sempre** inscritível?`, opcoes: ['Paralelogramo', 'Losango', 'Trapézio isósceles', 'Trapézio retângulo'], correta: 2, explicacao: String.raw`No trapézio isósceles os ângulos de cada base são iguais, e ângulos adjacentes a um lado oblíquo são suplementares (paralelas!). Assim $\hat{A} + \hat{C} = \hat{A} + \hat{D} = 180^\circ$. Losangos e paralelogramos em geral não são inscritíveis (só os retângulos/quadrados).` },
     { tipo: 'teorema', titulo: 'Potência de um ponto', md: String.raw`Seja $P$ um ponto e uma circunferência de centro $O$ e raio $r$. Se uma reta por $P$ corta a circunferência em $A$ e $B$, o produto $PA \cdot PB$ **não depende da reta escolhida**. Esse valor comum é a **potência** de $P$:
 $$\text{Pot}(P) = PA\cdot PB = |OP^2 - r^2|.$$
@@ -270,7 +270,7 @@ Casos clássicos:
 **Valor $|OP^2 - r^2|$.** Use a reta que passa pelo centro: com $d = OP$, os pontos de corte distam $d - r$ e $d + r$ de $P$ (se $P$ é exterior), e $PA\cdot PB = (d - r)(d + r) = d^2 - r^2$. Se $P$ é interior, ficam $r - d$ e $r + d$, com produto $r^2 - d^2$. $\blacksquare$` },
     { tipo: 'figura', svg: FIG_POTENCIA, legenda: 'Potência de ponto: cordas que se cruzam (esquerda) e tangente com secante (direita).' },
     { tipo: 'widget', widget: 'PotenciaPonto' },
-    { tipo: 'exemplo', titulo: 'Exemplo 4 — potência em ação', md: String.raw`(a) Duas cordas $AB$ e $CD$ se cortam em $P$, com $PA = 4$, $PB = 6$ e $PC = 3$. Calcule $PD$.
+    { tipo: 'exemplo', titulo: 'Exemplo 4� potência em ação', md: String.raw`(a) Duas cordas $AB$ e $CD$ se cortam em $P$, com $PA = 4$, $PB = 6$ e $PC = 3$. Calcule $PD$.
 
 (b) De um ponto $P$ exterior traça-se uma tangente $PT$ e uma secante que corta a circunferência em $A$ e $B$, com $PA = 4$ e $AB = 5$. Calcule $PT$.
 
@@ -279,16 +279,16 @@ Casos clássicos:
 (b) Cuidado: $PB = PA + AB = 9$, não $5$. Então $PT^2 = 4 \cdot 9 = 36$ e $PT = 6$.
 
 (c) $P$ é interior, com potência $r^2 - d^2 = 25 - 9 = 16$. Então $PA \cdot PB = 16 \Rightarrow PB = 8$, e a corda mede $PA + PB = 10$. (Faz sentido: $10 = 2r$, a corda é um diâmetro! De fato, a corda por $P$ com $PA = r - d = 2$ é a que passa pelo centro.)` },
-    { tipo: 'atencao', md: String.raw`**Pegadinha clássica da potência:** os segmentos são sempre medidos **a partir de $P$**. Na secante, use $PA$ e $PB$ (o segmento inteiro até o ponto mais distante), **não** $PA$ e $AB$. Muita gente escreve $PT^2 = PA \cdot AB$ — errado!` },
+    { tipo: 'atencao', md: String.raw`**Pegadinha clássica da potência:** os segmentos são sempre medidos **a partir de $P$**. Na secante, use $PA$ e $PB$ (o segmento inteiro até o ponto mais distante), **não** $PA$ e $AB$. Muita gente escreve $PT^2 = PA \cdot AB$� errado!` },
     { tipo: 'texto', titulo: 'O comprimento da circunferência e o número π', md: String.raw`Todas as circunferências são **semelhantes** entre si (uma é ampliação da outra). Por isso, a razão entre o comprimento $C$ e o diâmetro $2r$ é a mesma para todas. Esse número constante é o famoso $\pi \approx 3{,}14159$:
 $$C = 2\pi r.$$
 
-Como se "mede" uma curva? Inscrevemos polígonos regulares com cada vez mais lados; seus perímetros crescem e se aproximam de um valor limite — esse limite é, por definição, o comprimento da circunferência. Arquimedes fez isso com polígonos de 96 lados e obteve $3\tfrac{10}{71} < \pi < 3\tfrac{1}{7}$.
+Como se "mede" uma curva? Inscrevemos polígonos regulares com cada vez mais lados; seus perímetros crescem e se aproximam de um valor limite� esse limite é, por definição, o comprimento da circunferência. Arquimedes fez isso com polígonos de 96 lados e obteve $3\tfrac{10}{71} < \pi < 3\tfrac{1}{7}$.
 
 **Comprimento de arco.** Um arco de $\alpha$ graus é a fração $\tfrac{\alpha}{360}$ da circunferência:
 $$\ell = \frac{\alpha}{360^\circ}\cdot 2\pi r.$$
-Em **radianos** fica ainda mais limpo: $\ell = \theta\, r$. Aliás, é exatamente assim que o radiano é definido — o ângulo central cujo arco tem comprimento igual ao raio.` },
-    { tipo: 'exemplo', titulo: 'Exemplo 5 — nível ENQ: cordas perpendiculares', md: String.raw`Duas cordas $AB$ e $CD$ de uma circunferência de raio $R$ são perpendiculares e se cortam em $P$. Mostre que
+Em **radianos** fica ainda mais limpo: $\ell = \theta\, r$. Aliás, é exatamente assim que o radiano é definido� o ângulo central cujo arco tem comprimento igual ao raio.` },
+    { tipo: 'exemplo', titulo: 'Exemplo 5� nível ENQ: cordas perpendiculares', md: String.raw`Duas cordas $AB$ e $CD$ de uma circunferência de raio $R$ são perpendiculares e se cortam em $P$. Mostre que
 $$PA^2 + PB^2 + PC^2 + PD^2 = 4R^2.$$
 Depois, calcule $R$ quando $PA = 2$, $PB = 6$ e $PC = 3$.`, solucao: String.raw`**Passo 1 (coordenadas).** Coloque $P$ na origem, $AB$ no eixo $x$ e $CD$ no eixo $y$: $A = (-a, 0)$, $B = (b, 0)$, $C = (0, c)$, $D = (0, -d)$, com $a = PA$, $b = PB$, $c = PC$, $d = PD$.
 
@@ -301,7 +301,7 @@ $$R^2 = OA^2 = \left(\tfrac{b-a}{2} + a\right)^2 + \left(\tfrac{c-d}{2}\right)^2
 
 **Passo 5 (números).** Pela potência, $PD = \tfrac{2 \cdot 6}{3} = 4$. Então $4R^2 = 4 + 36 + 9 + 16 = 65$, e $R = \dfrac{\sqrt{65}}{2}$.` },
     { tipo: 'dica', md: String.raw`**Roteiro para problemas de círculo no ENQ:**
-1. Ligue o centro aos pontos importantes — raios criam triângulos **isósceles**.
+1. Ligue o centro aos pontos importantes� raios criam triângulos **isósceles**.
 2. Viu tangente? Desenhe o raio até o ponto de tangência: **ângulo reto**.
 3. Viu diâmetro? Procure o **ângulo reto** inscrito.
 4. Muitos ângulos? Converta tudo em **arcos** (inscrito = metade, dentro = semissoma, fora = semidiferença).
@@ -314,8 +314,8 @@ $$R^2 = OA^2 = \left(\tfrac{b-a}{2} + a\right)^2 + \left(\tfrac{c-d}{2}\right)^2
     { ideia: 'O ângulo inscrito mede metade do ângulo central (ou do arco) correspondente', termos: ['inscrito', 'metade', 'central', 'arco'] },
     { ideia: 'Ângulo inscrito num semicírculo é reto', termos: ['semicirculo', 'diametro', 'reto', '90'] },
     { ideia: 'Ângulo com vértice interior é a semissoma dos arcos; com vértice exterior, a semidiferença', termos: ['semissoma', 'semidiferenca', 'vertice interior', 'vertice exterior', 'excentrico'] },
-    { ideia: 'Quadrilátero inscritível ⇔ ângulos opostos suplementares', termos: ['inscritivel', 'opostos', 'suplementares', '180'] },
-    { ideia: 'Potência de ponto: PA·PB constante; PT² = PA·PB; vale |d² − r²|', termos: ['potencia', 'pa·pb', 'pa.pb', 'pt²', 'produto', 'd² - r²'] },
+    { ideia: 'Quadrilátero inscritível� ângulos opostos suplementares', termos: ['inscritivel', 'opostos', 'suplementares', '180'] },
+    { ideia: 'Potência de ponto: PA·PB constante; PT² = PA·PB; vale |d²�� r²|', termos: ['potencia', 'pa·pb', 'pa.pb', 'pt²', 'produto', 'd² - r²'] },
     { ideia: 'Pitot: num quadrilátero circunscritível, somas de lados opostos são iguais', termos: ['pitot', 'circunscritivel', 'lados opostos'] },
   ],
   questoes: [
@@ -403,7 +403,7 @@ $$R^2 = OA^2 = \left(\tfrac{b-a}{2} + a\right)^2 + \left(\tfrac{c-d}{2}\right)^2
       rubrica: ['(a) 0,25: ângulo comum', '(a) 0,25: justifica a igualdade ângulo de segmento = ângulo inscrito', '(a) 0,25: proporção e conclusão', '(b) 0,25: monta a equação x(x+5)=36', '(b) 0,25: resolve e descarta a raiz negativa'] },
     { id: 'ge-circ-q19', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1.0,
       enunciado: String.raw`Prove que, se de um ponto $P$ exterior a uma circunferência de centro $O$ traçamos as tangentes $PT$ e $PT'$, então $PT = PT'$. Em seguida, prove o Teorema de Pitot: num quadrilátero convexo com circunferência inscrita, $AB + CD = BC + DA$.`,
-      solucao: String.raw`**Tangentes iguais.** $OT \perp PT$ e $OT' \perp PT'$ (tangente ⟂ raio). Os triângulos retângulos $OTP$ e $OT'P$ têm hipotenusa comum $OP$ e catetos $OT = OT' = r$. Logo são congruentes (caso hipotenusa-cateto, ou por Pitágoras: $PT^2 = OP^2 - r^2 = PT'^2$) e $PT = PT'$.
+      solucao: String.raw`**Tangentes iguais.** $OT \perp PT$ e $OT' \perp PT'$ (tangente�� raio). Os triângulos retângulos $OTP$ e $OT'P$ têm hipotenusa comum $OP$ e catetos $OT = OT' = r$. Logo são congruentes (caso hipotenusa-cateto, ou por Pitágoras: $PT^2 = OP^2 - r^2 = PT'^2$) e $PT = PT'$.
 
 **Pitot.** Sejam $a, b, c, d$ os comprimentos das tangentes a partir de $A, B, C, D$ (iguais dois a dois em cada vértice, pelo item anterior). Os pontos de tangência dividem os lados: $AB = a + b$, $BC = b + c$, $CD = c + d$, $DA = d + a$. Logo $AB + CD = a + b + c + d = BC + DA$. $\blacksquare$`,
       rubrica: ['0,25: usa tangente perpendicular ao raio', "0,25: conclui PT = PT' por congruência ou Pitágoras", '0,25: decompõe cada lado em dois segmentos tangentes', '0,25: soma e conclui'] },
@@ -430,7 +430,7 @@ $$R^2 = OA^2 = \left(\tfrac{b-a}{2} + a\right)^2 + \left(\tfrac{c-d}{2}\right)^2
       { nome: 'Inscritível / circunscritível', md: String.raw`Inscritível: vértices numa circunferência. Circunscritível: possui circunferência tangente a todos os lados.` },
     ],
     resultados: [
-      { tipo: 'Teorema', nome: 'Tangente ⟂ raio', md: String.raw`$t$ tangente em $T$ $\iff$ $t \perp OT$.` },
+      { tipo: 'Teorema', nome: 'Tangente�� raio', md: String.raw`$t$ tangente em $T$ $\iff$ $t \perp OT$.` },
       { tipo: 'Teorema', nome: 'Segmentos tangentes', md: String.raw`De $P$ exterior: $PT = PT' = \sqrt{OP^2 - r^2}$, e $PO$ é bissetriz de $T\hat{P}T'$.` },
       { tipo: 'Propriedade', nome: 'Perpendicular do centro à corda', md: String.raw`Passa pelo ponto médio da corda: $d^2 + (\ell/2)^2 = r^2$.` },
       { tipo: 'Teorema', nome: 'Ângulo inscrito', md: String.raw`$A\hat{P}B = \tfrac12 A\hat{O}B = \tfrac12\overset{\frown}{AB}$; inscritos no mesmo arco são iguais.` },
@@ -449,7 +449,7 @@ $$R^2 = OA^2 = \left(\tfrac{b-a}{2} + a\right)^2 + \left(\tfrac{c-d}{2}\right)^2
       String.raw`Tangente apareceu? Trace o raio até o ponto de tangência (ângulo reto).`,
       String.raw`Diâmetro apareceu? Procure o ângulo inscrito reto.`,
       String.raw`Converta ângulos em arcos: inscrito = metade; dentro = semissoma; fora = semidiferença.`,
-      String.raw`Segmentos se cruzando no círculo ⇒ potência de ponto (ou triângulos semelhantes).`,
+      String.raw`Segmentos se cruzando no círculo�� potência de ponto (ou triângulos semelhantes).`,
     ],
     erros: [
       String.raw`Na secante, usar $PA\cdot AB$ em vez de $PA\cdot PB$.`,

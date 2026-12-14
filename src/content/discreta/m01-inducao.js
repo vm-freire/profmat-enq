@@ -190,7 +190,7 @@ export const enq = [
     enunciado: String.raw`Considere a afirmação: para todo inteiro $n \ge 1$, $\displaystyle\sum_{k=1}^{n} k\cdot 2^k = (n-1)\,2^{n+1} + 2$.`,
     itens: [
       { enunciado: String.raw`(a) Verifique a afirmação para $n = 1, 2, 3$.`, valor: 0.25,
-        solucao: String.raw`$n=1$: $2 = 0 + 2$. $n=2$: $2 + 8 = 10 = 1\cdot 8 + 2$. $n=3$: $10 + 24 = 34 = 2 \cdot 16 + 2$. ✓` },
+        solucao: String.raw`$n=1$: $2 = 0 + 2$. $n=2$: $2 + 8 = 10 = 1\cdot 8 + 2$. $n=3$: $10 + 24 = 34 = 2 \cdot 16 + 2$. Confere.` },
       { enunciado: String.raw`(b) Demonstre a afirmação por indução em $n$.`, valor: 1.0,
         solucao: String.raw`Base: feita em (a). Hipótese: $\sum_{k=1}^{m} k 2^k = (m-1)2^{m+1} + 2$. Passo: $\sum_{k=1}^{m+1} k2^k = (m-1)2^{m+1} + 2 + (m+1)2^{m+1} = 2m\cdot 2^{m+1} + 2 = m\cdot 2^{m+2} + 2 = ((m+1)-1)2^{(m+1)+1} + 2$, que é a fórmula para $m+1$. Pelo PIM, vale para todo $n \ge 1$.` },
     ],
@@ -327,7 +327,7 @@ Logo $P(k) \Rightarrow P(k+1)$. Pelo PIM, $P(n)$ vale para todo $n \ge 1$. $\bla
     {
       tipo: 'exemplo', titulo: 'Exemplo 2 — A soma de Gauss',
       md: String.raw`Prove que $1 + 2 + \cdots + n = \dfrac{n(n+1)}{2}$ para todo $n \ge 1$.`,
-      solucao: String.raw`**Base.** $n = 1$: $1 = \frac{1\cdot 2}{2}$. ✓
+      solucao: String.raw`**Base.** $n = 1$: $1 = \frac{1\cdot 2}{2}$. Confere.
 
 **HI.** Para algum $k \ge 1$: $1 + 2 + \cdots + k = \frac{k(k+1)}{2}$.
 
@@ -354,7 +354,7 @@ Os corretores do ENQ costumam dar pontos separados para base, hipótese, passo e
       md: String.raw`Prove que $6$ divide $n^3 - n$ para todo inteiro $n \ge 1$.`,
       solucao: String.raw`Seja $P(n)$: "$6 \mid n^3 - n$".
 
-**Base.** $n = 1$: $1 - 1 = 0 = 6\cdot 0$. ✓
+**Base.** $n = 1$: $1 - 1 = 0 = 6\cdot 0$. Confere.
 
 **HI.** Suponha $6 \mid k^3 - k$, isto é, $k^3 - k = 6q$ para algum inteiro $q$.
 
@@ -369,7 +369,7 @@ Logo $6 \mid (k+1)^3 - (k+1)$, e pelo PIM a afirmação vale para todo $n \ge 1$
     {
       tipo: 'exemplo', titulo: 'Exemplo 4 — Uma potência',
       md: String.raw`Prove que $9 \mid 4^n + 6n - 1$ para todo $n \ge 1$.`,
-      solucao: String.raw`**Base.** $n = 1$: $4 + 6 - 1 = 9$. ✓
+      solucao: String.raw`**Base.** $n = 1$: $4 + 6 - 1 = 9$. Confere.
 
 **HI.** $4^k + 6k - 1 = 9q$, ou seja, $4^k = 9q - 6k + 1$.
 
@@ -410,7 +410,7 @@ Isso é útil quando a afirmação **só vale a partir de certo ponto** — típ
       md: String.raw`Mostre que $2^n > n^2$ para todo $n \ge 5$.`,
       solucao: String.raw`Antes, uma olhada na tabela: $n = 1$: $2 > 1$; $n=2$: $4 = 4$; $n=3$: $8 < 9$; $n = 4$: $16 = 16$; $n = 5$: $32 > 25$. Por isso a base é $n_0 = 5$.
 
-**Base.** $2^5 = 32 > 25 = 5^2$. ✓
+**Base.** $2^5 = 32 > 25 = 5^2$. Confere.
 
 **HI.** Para algum $k \ge 5$: $2^k > k^2$.
 
@@ -423,7 +423,7 @@ Logo $2^{k+1} > 2k^2 \ge (k+1)^2$. Pelo PIM com base $5$, vale para todo $n \ge 
     {
       tipo: 'exemplo', titulo: 'Exemplo 6 — Desigualdade de Bernoulli',
       md: String.raw`Seja $x \ge -1$ um real. Prove que $(1 + x)^n \ge 1 + nx$ para todo $n \ge 1$.`,
-      solucao: String.raw`**Base.** $n = 1$: $1 + x \ge 1 + x$. ✓
+      solucao: String.raw`**Base.** $n = 1$: $1 + x \ge 1 + x$. Confere.
 
 **HI.** $(1+x)^k \ge 1 + kx$.
 
@@ -485,7 +485,7 @@ $$k + 1 = 4(a + 1) + 5b.$$
     {
       tipo: 'exemplo', titulo: 'Exemplo 8 — Nível ENQ: uma soma com fatoriais',
       md: String.raw`Prove que $\displaystyle\sum_{k=1}^{n} k\cdot k! = (n+1)! - 1$ para todo $n \ge 1$.`,
-      solucao: String.raw`**Base.** $n = 1$: $1 \cdot 1! = 1 = 2! - 1$. ✓
+      solucao: String.raw`**Base.** $n = 1$: $1 \cdot 1! = 1 = 2! - 1$. Confere.
 
 **HI.** $\sum_{k=1}^{m} k\cdot k! = (m+1)! - 1$.
 

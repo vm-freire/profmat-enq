@@ -1,4 +1,4 @@
-// Geradores paramétricos — Geometria (MA13)
+// Geradores paramétricos� Geometria (MA13)
 import { gcd, binom } from '../../lib/math.js';
 import { mcOptions } from '../../lib/q.js';
 
@@ -12,14 +12,14 @@ function sqf(n) {
   for (let d = 2; d * d <= m; d++) while (m % (d * d) === 0) { m /= d * d; k *= d; }
   return [k, m];
 }
-// c·√n simplificado (c inteiro)
+// c·��n simplificado (c inteiro)
 function radTex(c, n) {
   const [k, m] = sqf(n);
   const cc = c * k;
   if (m === 1) return String(cc);
   return (cc === 1 ? '' : cc) + '\\sqrt{' + m + '}';
 }
-// (p/q)·√n simplificado
+// (p/q)·��n simplificado
 function fracRad(p, q, n = 1) {
   const [k, m] = sqf(n);
   p *= k;
@@ -64,7 +64,7 @@ for (let a = 1; a <= 30; a++) for (let b = a; b <= 30; b++) {
   const c2 = Math.sqrt(a * a + b * b - a * b);
   if (Number.isInteger(c2) && gcd(a, b) === 1 && a !== b && c2 !== a && c2 !== b) T60.push([a, b, c2]);
 }
-// seno de ângulos notáveis = √m / d  -> [d, m]
+// seno de ângulos notáveis =��m / d  -> [d, m]
 const SIN = { 30: [2, 1], 45: [2, 2], 60: [2, 3], 90: [1, 1], 120: [2, 3], 135: [2, 2], 150: [2, 1] };
 const sinTex = (A) => { const [d, m] = SIN[A]; return fracRad(1, d, m); };
 
@@ -113,7 +113,7 @@ const PLATAO = [
 ];
 
 const GENS = {
-  // =================== MÓDULO 1 — ÂNGULOS ===================
+  // =================== M�DULO 1� ÂNGULOS ===================
   'ge-gen-paralelas-expr': {
     modulo: 'angulos', titulo: 'Ângulos entre paralelas com expressões', categoria: 'calculo', dificuldade: 1,
     gen: (rng) => {
@@ -198,7 +198,7 @@ const GENS = {
     },
   },
 
-  // =================== MÓDULO 2 — CONGRUÊNCIA ===================
+  // =================== M�DULO 2� CONGRUÊNCIA ===================
   'ge-gen-terceiro-lado': {
     modulo: 'congruencia', titulo: 'Desigualdade triangular: terceiro lado', categoria: 'calculo', dificuldade: 1,
     gen: (rng) => {
@@ -219,7 +219,7 @@ const GENS = {
       const ans = 2 * b + a;
       const { opcoes, correta } = mcOptions(rng, M(ans), [M(2 * a + b), M(a + b), M(2 * a + 2 * b), M(3 * b)], { fill: numFill(rng, ans, 10) });
       return { tipo: 'mc', enunciado: `Um triângulo isósceles tem dois de seus lados medindo $${a}$ cm e $${b}$ cm. Seu perímetro, em cm, é:`, opcoes, correta,
-        solucao: `Há duas possibilidades: lados $${a}, ${a}, ${b}$ ou $${b}, ${b}, ${a}$. No primeiro caso, $${a} + ${a} = ${2 * a} \\le ${b}$, violando a desigualdade triangular — não existe. No segundo, $${b} < ${b} + ${a}$ e $${a} < 2\\cdot ${b}$: existe. Perímetro $= 2\\cdot ${b} + ${a} = ${ans}$ cm.` };
+        solucao: `Há duas possibilidades: lados $${a}, ${a}, ${b}$ ou $${b}, ${b}, ${a}$. No primeiro caso, $${a} + ${a} = ${2 * a} \\le ${b}$, violando a desigualdade triangular� não existe. No segundo, $${b} < ${b} + ${a}$ e $${a} < 2\\cdot ${b}$: existe. Perímetro $= 2\\cdot ${b} + ${a} = ${ans}$ cm.` };
     },
   },
   'ge-gen-existe-triangulo': {
@@ -233,7 +233,7 @@ const GENS = {
       const { opcoes, correta } = mcOptions(rng, bons, ruins);
       const un = rng.pick(['cm', 'm', 'dm', 'mm', 'km', 'unidades de comprimento']);
       return { tipo: 'mc', enunciado: `Qual dos ternos abaixo pode representar as medidas, em ${un}, dos lados de um triângulo?`, opcoes, correta,
-        solucao: `Basta testar se o **maior** lado é menor que a soma dos outros dois. Para $${a}, ${b}, ${c}$: $${c} < ${a} + ${b} = ${a + b}$ ✓. Nos demais ternos o maior lado é maior ou igual à soma dos outros dois (no caso de igualdade, os três pontos seriam colineares).` };
+        solucao: `Basta testar se o **maior** lado é menor que a soma dos outros dois. Para $${a}, ${b}, ${c}$: $${c} < ${a} + ${b} = ${a + b}$. Nos demais ternos o maior lado é maior ou igual à soma dos outros dois (no caso de igualdade, os três pontos seriam colineares).` };
     },
   },
   'ge-gen-caso-congruencia': {
@@ -270,7 +270,7 @@ const GENS = {
     },
   },
 
-  // =================== MÓDULO 3 — POLÍGONOS ===================
+  // =================== M�DULO 3� POLÍGONOS ===================
   'ge-gen-soma-internos': {
     modulo: 'poligonos', titulo: 'Soma dos ângulos internos', categoria: 'calculo', dificuldade: 1,
     gen: (rng) => {
@@ -345,7 +345,7 @@ const GENS = {
     },
   },
 
-  // =================== MÓDULO 4 — SEMELHANÇA ===================
+  // =================== M�DULO 4� SEMELHANÇA ===================
   'ge-gen-tales': {
     modulo: 'semelhanca', titulo: 'Teorema de Tales', categoria: 'calculo', dificuldade: 1,
     gen: (rng) => {
@@ -394,7 +394,7 @@ const GENS = {
     },
   },
 
-  // =================== MÓDULO 5 — TRIÂNGULO RETÂNGULO ===================
+  // =================== M�DULO 5� TRIÂNGULO RETÂNGULO ===================
   'ge-gen-pitagoras': {
     modulo: 'triangulo-retangulo', titulo: 'Teorema de Pitágoras', categoria: 'calculo', dificuldade: 1,
     gen: (rng) => {
@@ -476,7 +476,7 @@ const GENS = {
     },
   },
 
-  // =================== MÓDULO 6 — TRIGONOMETRIA ===================
+  // =================== M�DULO 6� TRIGONOMETRIA ===================
   'ge-gen-cossenos-lado': {
     modulo: 'trigonometria', titulo: 'Lei dos cossenos: calcular um lado', categoria: 'calculo', dificuldade: 2,
     gen: (rng) => {
@@ -510,7 +510,7 @@ const GENS = {
       const A = rng.pick([30, 45, 60, 90, 120, 135]);
       const B = rng.pick(angs.filter((t) => t !== A && t + A < 180));
       const [dA, mA] = SIN[A], [dB, mB] = SIN[B];
-      // AC = a·sinB/sinA = a·(dA/dB)·√mB/√mA = (a·dA/(dB·mA))·√(mA·mB)
+      // AC = a·sinB/sinA = a·(dA/dB)·��mB/��mA = (a·dA/(dB·mA))·��(mA·mB)
       const a = mA * rng.int(1, 6) * dB;
       const certo = fracRad(a * dA, dB * mA, mA * mB);
       const fill = () => M(fracRad(rng.int(1, 12), 1, rng.pick([1, 2, 3, 6])));
@@ -556,7 +556,7 @@ const GENS = {
       const A = rng.pick([30, 45, 60, 90, 120, 135, 150]);
       const a = rng.int(2, 18);
       const [d, m] = SIN[A];
-      // R = a/(2 sinA) = a·d/(2√m) = (a·d/(2m))·√m
+      // R = a/(2 sinA) = a·d/(2��m) = (a·d/(2m))·��m
       const certo = fracRad(a * d, 2 * m, m);
       const fill = () => M(fracRad(rng.int(1, 20), rng.pick([1, 2, 3]), rng.pick([1, 2, 3])));
       const { opcoes, correta } = mcOptions(rng, M(certo), [M(fracRad(a * d, m, m)), M(fracRad(a, 2 * d, m)), M(fracRad(4 * a, 1, 1)), M(fracRad(a * d, 4 * m, m))], { fill });
@@ -565,7 +565,7 @@ const GENS = {
     },
   },
 
-  // =================== MÓDULO 7 — CÍRCULO ===================
+  // =================== M�DULO 7� CÍRCULO ===================
   'ge-gen-inscrito-central': {
     modulo: 'circulo', titulo: 'Ângulo inscrito e ângulo central', categoria: 'calculo', dificuldade: 1,
     gen: (rng) => {
@@ -649,7 +649,7 @@ const GENS = {
     },
   },
 
-  // =================== MÓDULO 8 — PONTOS NOTÁVEIS ===================
+  // =================== M�DULO 8� PONTOS NOTÁVEIS ===================
   'ge-gen-baricentro': {
     modulo: 'pontos-notaveis', titulo: 'Baricentro divide a mediana na razão 2:1', categoria: 'calculo', dificuldade: 1,
     gen: (rng) => {
@@ -721,7 +721,7 @@ const GENS = {
     },
   },
 
-  // =================== MÓDULO 9 — ÁREAS ===================
+  // =================== M�DULO 9� ÁREAS ===================
   'ge-gen-heron': {
     modulo: 'areas', titulo: 'Fórmula de Heron', categoria: 'calculo', dificuldade: 2,
     gen: (rng) => {
@@ -781,7 +781,7 @@ const GENS = {
         const t = rng.int(2, 15);
         const { opcoes, correta } = mcOptions(rng, M(piTex(t * t)), [M(piTex(4 * t * t)), M(piTex(2 * t * t)), M(piTex(2 * t)), M(piTex(t * t, 2))], { fill });
         return { tipo: 'mc', enunciado: `Duas circunferências são concêntricas. Uma corda da maior, tangente à menor, mede $${2 * t}$. A área da coroa circular entre elas é:`, opcoes, correta,
-          solucao: `Sejam $R$ e $r$ os raios. O raio da menor até o ponto de tangência é perpendicular à corda e a divide ao meio. Pitágoras: $R^2 = r^2 + ${t}^2$, ou seja, $R^2 - r^2 = ${t * t}$. Área da coroa $= \\pi(R^2 - r^2) = ${piTex(t * t)}$ — sem precisar saber $R$ nem $r$!` };
+          solucao: `Sejam $R$ e $r$ os raios. O raio da menor até o ponto de tangência é perpendicular à corda e a divide ao meio. Pitágoras: $R^2 = r^2 + ${t}^2$, ou seja, $R^2 - r^2 = ${t * t}$. Área da coroa $= \\pi(R^2 - r^2) = ${piTex(t * t)}$� sem precisar saber $R$ nem $r$!` };
       }
       const r = rng.int(1, 10), R = rng.int(r + 1, 14);
       const certo = piTex(R * R - r * r);
@@ -791,7 +791,7 @@ const GENS = {
     },
   },
 
-  // =================== MÓDULO 10 — POLIEDROS ===================
+  // =================== M�DULO 10� POLIEDROS ===================
   'ge-gen-euler-faces': {
     modulo: 'poliedros', titulo: 'Relação de Euler a partir das faces', categoria: 'calculo', dificuldade: 2,
     gen: (rng) => {
@@ -870,7 +870,7 @@ const GENS = {
     },
   },
 
-  // =================== MÓDULO 11 — VOLUMES ===================
+  // =================== M�DULO 11� VOLUMES ===================
   'ge-gen-cilindro-cone': {
     modulo: 'volumes', titulo: 'Volume de cilindro e cone', categoria: 'calculo', dificuldade: 1,
     gen: (rng) => {
@@ -951,7 +951,7 @@ const GENS = {
         const certo = piTex(4 * r ** 3, 3);
         const { opcoes, correta } = mcOptions(rng, M(certo), [M(piTex(2 * r ** 3, 3)), M(piTex(2 * r ** 3)), M(piTex(r ** 3)), M(piTex(4 * r ** 3))], { fill });
         return { tipo: 'mc', enunciado: `Uma esfera está inscrita em um cilindro equilátero (altura igual ao diâmetro da base) cujo volume é $${piTex(2 * r ** 3)}$. O volume da esfera é:`, opcoes, correta,
-          solucao: `Volume do cilindro: $\\pi r^2\\cdot 2r = 2\\pi r^3 = ${piTex(2 * r ** 3)} \\Rightarrow r^3 = ${r ** 3}$. Esfera: $\\frac{4}{3}\\pi r^3 = ${certo}$ — exatamente $\\frac{2}{3}$ do cilindro (resultado de Arquimedes).` };
+          solucao: `Volume do cilindro: $\\pi r^2\\cdot 2r = 2\\pi r^3 = ${piTex(2 * r ** 3)} \\Rightarrow r^3 = ${r ** 3}$. Esfera: $\\frac{4}{3}\\pi r^3 = ${certo}$� exatamente $\\frac{2}{3}$ do cilindro (resultado de Arquimedes).` };
       }
       const certo = piTex(2 * r ** 3);
       const { opcoes, correta } = mcOptions(rng, M(certo), [M(piTex(4 * r ** 3, 3)), M(piTex(2 * r ** 3, 3)), M(piTex(6 * r ** 3)), M(piTex(4 * r ** 3))], { fill });

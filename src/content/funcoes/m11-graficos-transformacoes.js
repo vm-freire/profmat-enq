@@ -99,7 +99,7 @@ Regra mnemônica: **o que está dentro do parêntese mexe no eixo $x$ e age "ao 
 
 **Passo 4:** soma $1$ — sobe tudo $1$; imagem $[-1, 3]$.
 
-**Período:** $\frac{2\pi}{2} = \pi$. **Máximo:** $g = 3$ quando $2x - \frac{\pi}{2} = \frac{\pi}{2}$, isto é, $x = \frac{\pi}{2}$. Conferindo: $g(\frac{\pi}{2}) = 2\,\mathrm{sen}\,\frac{\pi}{2} + 1 = 3$. ✓`,
+**Período:** $\frac{2\pi}{2} = \pi$. **Máximo:** $g = 3$ quando $2x - \frac{\pi}{2} = \frac{\pi}{2}$, isto é, $x = \frac{\pi}{2}$. Conferindo: $g(\frac{\pi}{2}) = 2\,\mathrm{sen}\,\frac{\pi}{2} + 1 = 3$.`,
     },
     {
       tipo: 'texto',
@@ -180,9 +180,9 @@ Duas construções gráficas diferentes — não confunda:
 **(b)** $|u| \le 5 \iff -5 \le u \le 5$: $-5 \le 2x - 1 \le 5 \iff -4 \le 2x \le 6 \iff -2 \le x \le 3$. $S = [-2, 3]$.
 
 **(c)** Os "pontos críticos" são $1$ e $3$ (onde cada módulo muda de regra). Divida a reta:
-- $x \le 1$: $(1 - x) + (3 - x) = 4 - 2x = 4 \Rightarrow x = 0$ ✓ (está na faixa).
+- $x \le 1$: $(1 - x) + (3 - x) = 4 - 2x = 4 \Rightarrow x = 0$ (está na faixa).
 - $1 < x < 3$: $(x - 1) + (3 - x) = 2 \neq 4$: nenhuma solução.
-- $x \ge 3$: $(x - 1) + (x - 3) = 2x - 4 = 4 \Rightarrow x = 4$ ✓.
+- $x \ge 3$: $(x - 1) + (x - 3) = 2x - 4 = 4 \Rightarrow x = 4$.
 
 $S = \{0, 4\}$. **Interpretação:** procuramos pontos cuja soma das distâncias a $1$ e a $3$ é $4$. Entre $1$ e $3$ essa soma vale sempre $2$; fora, cresce.
 
@@ -395,7 +395,7 @@ Note que $a$, $c$ e $d$ **não mudam o período** — só $b$ muda.`,
       id: 'fn-gt-q18', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2,
       enunciado: String.raw`Considere a equação $|x - 1| + |x - 3| = 4$ e a inequação $|x - 1| + |x - 3| < 4$.`,
       itens: [
-        { enunciado: String.raw`(a) Resolva a equação, analisando casos.`, valor: 0.5, solucao: String.raw`$x \le 1$: $4 - 2x = 4 \Rightarrow x = 0$ ✓. $1 < x < 3$: soma $= 2 \ne 4$. $x \ge 3$: $2x - 4 = 4 \Rightarrow x = 4$ ✓. $S = \{0, 4\}$.` },
+        { enunciado: String.raw`(a) Resolva a equação, analisando casos.`, valor: 0.5, solucao: String.raw`$x \le 1$: $4 - 2x = 4 \Rightarrow x = 0$. $1 < x < 3$: soma $= 2 \ne 4$. $x \ge 3$: $2x - 4 = 4 \Rightarrow x = 4$. $S = \{0, 4\}$.` },
         { enunciado: String.raw`(b) Resolva a inequação.`, valor: 0.5, solucao: String.raw`$x \le 1$: $4 - 2x < 4 \iff x > 0$, dá $(0, 1]$. $1 < x < 3$: $2 < 4$ sempre, dá $(1, 3)$. $x \ge 3$: $2x - 4 < 4 \iff x < 4$, dá $[3, 4)$. União: $(0, 4)$.` },
         { enunciado: String.raw`(c) Interprete geometricamente os resultados na reta real.`, valor: 0.25, solucao: String.raw`$|x - 1| + |x - 3|$ é a soma das distâncias de $x$ aos pontos $1$ e $3$. Entre eles a soma vale $2$ (a distância entre $1$ e $3$); fora, aumenta $2$ para cada unidade de afastamento. A soma é $4$ nos pontos a distância $1$ do segmento $[1,3]$, isto é, $0$ e $4$, e é menor que $4$ entre eles.` },
       ],

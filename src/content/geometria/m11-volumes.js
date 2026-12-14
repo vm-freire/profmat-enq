@@ -1,4 +1,4 @@
-// Módulo 11 — Volumes e áreas de sólidos
+// Módulo 11� Volumes e áreas de sólidos
 // Figuras (SVG) reaproveitadas na leitura e nas questões.
 
 const FIG_CUBO = `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
@@ -22,10 +22,10 @@ const FIG_CUBO = `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
     <text x="150" y="168" fill="var(--accent-2)">d</text>
   </g>
   <g fill="currentColor" font-size="13">
-    <text x="262" y="70">d = a√2 (diagonal da face)</text>
-    <text x="262" y="95" fill="var(--accent)">D = a√3 (diagonal do cubo)</text>
+    <text x="262" y="70">d = a��2 (diagonal da face)</text>
+    <text x="262" y="95" fill="var(--accent)">D = a��3 (diagonal do cubo)</text>
     <text x="262" y="125">Bloco a × b × c:</text>
-    <text x="262" y="145">D = √(a² + b² + c²)</text>
+    <text x="262" y="145">D =��(a² + b² + c²)</text>
   </g>
 </svg>`;
 
@@ -45,9 +45,9 @@ const FIG_CAVALIERI = `<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/
     <text x="14" y="34">plano α</text>
     <text x="14" y="198">plano β</text>
     <text x="160" y="109">plano secante</text>
-    <text x="88" y="108" fill="var(--accent)">A₁</text>
-    <text x="296" y="108" fill="var(--accent)">A₂</text>
-    <text x="150" y="205">A₁ = A₂ em toda altura ⟹ V₁ = V₂</text>
+    <text x="88" y="108" fill="var(--accent)">A��</text>
+    <text x="296" y="108" fill="var(--accent)">A��</text>
+    <text x="150" y="205">A�� = A�� em toda altura�� V�� = V��</text>
   </g>
 </svg>`;
 
@@ -71,10 +71,10 @@ const FIG_PRISMA_DECOMP = `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2
     <text x="54" y="70">D</text><text x="214" y="70">E</text><text x="146" y="22">F</text>
   </g>
   <g fill="currentColor" font-size="13">
-    <text x="240" y="60">T₁ = E·ABC</text>
-    <text x="240" y="85">T₂ = E·ACF</text>
-    <text x="240" y="110">T₃ = A·DEF</text>
-    <text x="240" y="145">V(T₁)=V(T₂)=V(T₃)</text>
+    <text x="240" y="60">T�� = E·ABC</text>
+    <text x="240" y="85">T�� = E·ACF</text>
+    <text x="240" y="110">T�� = A·DEF</text>
+    <text x="240" y="145">V(T��)=V(T��)=V(T��)</text>
     <text x="240" y="170">V(pirâmide) = V(prisma)/3</text>
   </g>
 </svg>`;
@@ -104,7 +104,7 @@ const FIG_PIRAMIDE = `<svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/s
     <text x="176" y="110" fill="var(--accent)">h</text>
     <text x="216" y="100" fill="var(--accent-2)">g</text>
     <text x="206" y="155">m</text>
-    <text x="135" y="198">ℓ</text>
+    <text x="135" y="198">�</text>
   </g>
   <g fill="currentColor" font-size="13">
     <text x="292" y="60">h: altura</text>
@@ -171,8 +171,8 @@ const FIG_ANTICLEPSIDRA = `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2
   <g fill="currentColor" font-size="14">
     <text x="86" y="166" fill="var(--accent-2)">h</text>
     <text x="132" y="172">R</text>
-    <text x="30" y="205">semiesfera: π(R² − h²)</text>
-    <text x="222" y="205">cilindro − cone: πR² − πh²</text>
+    <text x="30" y="205">semiesfera: π(R²�� h²)</text>
+    <text x="222" y="205">cilindro�� cone: πR²�� πh²</text>
     <text x="250" y="100">raio R, altura R</text>
   </g>
 </svg>`;
@@ -245,7 +245,7 @@ export default {
       titulo: 'O que é volume, afinal?',
       md: String.raw`Pense numa caixa de sapatos. Se você quisesse enchê-la de **cubinhos de 1 cm de aresta**, quantos caberiam? Esse número é o **volume** da caixa, medido em $\text{cm}^3$.
 
-Volume é isso: uma medida de "quanto espaço o sólido ocupa", comparada com uma unidade — o **cubo unitário**, que por definição tem volume $1$.
+Volume é isso: uma medida de "quanto espaço o sólido ocupa", comparada com uma unidade� o **cubo unitário**, que por definição tem volume $1$.
 
 Comece pelo caso mais simples. Uma caixa com dimensões $3$, $4$ e $2$ (em cm):
 
@@ -253,7 +253,7 @@ Comece pelo caso mais simples. Uma caixa com dimensões $3$, $4$ e $2$ (em cm):
 - empilhamos $2$ camadas;
 - total: $12 \times 2 = 24$ cubinhos, ou seja, $24\ \text{cm}^3$.
 
-Repare no padrão: **(área da base) × (altura)**. Essa ideia vai nos acompanhar no módulo inteiro — e o grande trunfo será um princípio que transforma ela numa ferramenta para sólidos muito mais estranhos que caixas.`,
+Repare no padrão: **(área da base) × (altura)**. Essa ideia vai nos acompanhar no módulo inteiro� e o grande trunfo será um princípio que transforma ela numa ferramenta para sólidos muito mais estranhos que caixas.`,
     },
     {
       tipo: 'definicao',
@@ -262,18 +262,18 @@ Repare no padrão: **(área da base) × (altura)**. Essa ideia vai nos acompanha
 $$V = a\cdot b\cdot c.$$
 Em particular, o **cubo** de aresta $a$ tem $V = a^3$.
 
-Para $a, b, c$ inteiros isso é pura contagem de cubinhos. Para medidas racionais, basta trocar a unidade (cubinhos de aresta $\tfrac1n$), e para medidas reais aproximamos por racionais — a fórmula continua valendo. É assim que o livro do PROFMAT constrói a teoria: o volume do bloco é o ponto de partida, e tudo o mais sai dele.`,
+Para $a, b, c$ inteiros isso é pura contagem de cubinhos. Para medidas racionais, basta trocar a unidade (cubinhos de aresta $\tfrac1n$), e para medidas reais aproximamos por racionais� a fórmula continua valendo. É assim que o livro do PROFMAT constrói a teoria: o volume do bloco é o ponto de partida, e tudo o mais sai dele.`,
     },
     {
       tipo: 'exemplo',
-      titulo: 'Exemplo 1 — A diagonal do bloco',
+      titulo: 'Exemplo 1� A diagonal do bloco',
       md: String.raw`Calcule a diagonal de um bloco de dimensões $a$, $b$, $c$ (o segmento que liga dois vértices opostos, atravessando o sólido). Aplique ao bloco $3 \times 4 \times 12$ e ao cubo de aresta $a$.`,
-      solucao: String.raw`**Passo 1 — diagonal do chão.** A base é um retângulo $a \times b$. Sua diagonal $d$ satisfaz, por Pitágoras, $d^2 = a^2 + b^2$.
+      solucao: String.raw`**Passo 1� diagonal do chão.** A base é um retângulo $a \times b$. Sua diagonal $d$ satisfaz, por Pitágoras, $d^2 = a^2 + b^2$.
 
-**Passo 2 — subir.** A diagonal do bloco $D$, a diagonal da base $d$ e a aresta vertical $c$ formam um triângulo retângulo (a aresta vertical é perpendicular ao chão, logo a qualquer reta do chão). Então
+**Passo 2� subir.** A diagonal do bloco $D$, a diagonal da base $d$ e a aresta vertical $c$ formam um triângulo retângulo (a aresta vertical é perpendicular ao chão, logo a qualquer reta do chão). Então
 $$D^2 = d^2 + c^2 = a^2 + b^2 + c^2 \quad\Rightarrow\quad D = \sqrt{a^2+b^2+c^2}.$$
 
-**Passo 3 — aplicar.** Bloco $3 \times 4 \times 12$: $D = \sqrt{9 + 16 + 144} = \sqrt{169} = 13$.
+**Passo 3� aplicar.** Bloco $3 \times 4 \times 12$: $D = \sqrt{9 + 16 + 144} = \sqrt{169} = 13$.
 
 Cubo de aresta $a$: $D = \sqrt{3a^2} = a\sqrt3$ (e a diagonal de uma face é $a\sqrt2$).`,
     },
@@ -296,7 +296,7 @@ O que se manteve? Em **cada altura**, a "fatia" (a moeda) tem a mesma área nas 
       tipo: 'teorema',
       titulo: 'Princípio de Cavalieri',
       md: String.raw`Sejam dois sólidos apoiados num mesmo plano $\beta$ e contidos entre $\beta$ e um plano paralelo $\alpha$. Se **todo** plano paralelo a $\beta$ que corta os sólidos determina neles seções de **áreas iguais**, então os dois sólidos têm **volumes iguais**.`,
-      prova: String.raw`No tratamento elementar (e no livro-texto do PROFMAT), o Princípio de Cavalieri é aceito como **axioma** do volume — ele não é demonstrado. Com cálculo integral ele vira um teorema: se $A(x)$ é a área da seção na altura $x$, então $V = \int_0^h A(x)\,dx$; seções iguais dão integrais iguais.
+      prova: String.raw`No tratamento elementar (e no livro-texto do PROFMAT), o Princípio de Cavalieri é aceito como **axioma** do volume� ele não é demonstrado. Com cálculo integral ele vira um teorema: se $A(x)$ é a área da seção na altura $x$, então $V = \int_0^h A(x)\,dx$; seções iguais dão integrais iguais.
 
 A intuição é a das moedas: fatie os dois sólidos em lâminas finíssimas de mesma espessura. Lâminas correspondentes têm (quase) o mesmo volume, área × espessura. Somando, os volumes coincidem.`,
     },
@@ -317,7 +317,7 @@ $$V = A_b \cdot h.$$`,
     },
     {
       tipo: 'exemplo',
-      titulo: 'Exemplo 2 — Prisma hexagonal regular',
+      titulo: 'Exemplo 2� Prisma hexagonal regular',
       md: String.raw`Um prisma hexagonal regular reto tem aresta da base $4$ e altura $10$. Calcule volume, área lateral e área total.`,
       solucao: String.raw`**Base.** O hexágono regular de lado $4$ se divide em $6$ triângulos equiláteros de lado $4$, cada um de área $\frac{\sqrt3}{4}\cdot 4^2 = 4\sqrt3$. Logo $A_b = 6 \cdot 4\sqrt3 = 24\sqrt3$.
 
@@ -347,7 +347,7 @@ $$V = A_b \cdot h.$$`,
 1. **Lema:** pirâmides com bases de mesma área e mesma altura têm o mesmo volume (Cavalieri + semelhança).
 2. **Decomposição:** um prisma triangular se corta em **três** pirâmides, que pelo lema têm volumes iguais.
 
-O primeiro ato usa um fato de semelhança: cortando uma pirâmide de altura $h$ por um plano paralelo à base, a uma distância $d$ do vértice, a seção é **semelhante à base** com razão $\frac{d}{h}$ — portanto sua área é $\left(\frac{d}{h}\right)^2 A_b$.`,
+O primeiro ato usa um fato de semelhança: cortando uma pirâmide de altura $h$ por um plano paralelo à base, a uma distância $d$ do vértice, a seção é **semelhante à base** com razão $\frac{d}{h}$� portanto sua área é $\left(\frac{d}{h}\right)^2 A_b$.`,
     },
     {
       tipo: 'teorema',
@@ -362,7 +362,7 @@ $$V = \frac{1}{3}\,A_b \cdot h.$$`,
 
 Assim, $V(T_1) = V(T_2) = V(T_3) = \frac13 V_{\text{prisma}} = \frac13 A_b h$.
 
-**Ato 3 (qualquer pirâmide).** Uma pirâmide qualquer de base com área $A_b$ e altura $h$ tem, pelo lema, o mesmo volume que uma pirâmide **triangular** com base de área $A_b$ e altura $h$ — que acabamos de calcular. $\blacksquare$`,
+**Ato 3 (qualquer pirâmide).** Uma pirâmide qualquer de base com área $A_b$ e altura $h$ tem, pelo lema, o mesmo volume que uma pirâmide **triangular** com base de área $A_b$ e altura $h$� que acabamos de calcular. $\blacksquare$`,
     },
     { tipo: 'figura', svg: FIG_PRISMA_DECOMP, legenda: 'O prisma triangular ABCDEF cortado em três tetraedros de mesmo volume. Por isso a pirâmide tem um terço do volume do prisma.' },
     {
@@ -381,14 +381,14 @@ Analogamente, com o raio $R$ da base (de $O$ a um vértice) e a aresta lateral $
     { tipo: 'figura', svg: FIG_PIRAMIDE, legenda: 'Pirâmide quadrangular regular: o triângulo retângulo VOM liga altura h, apótema da base m e apótema da pirâmide g.' },
     {
       tipo: 'exemplo',
-      titulo: 'Exemplo 3 — O tetraedro regular',
+      titulo: 'Exemplo 3� O tetraedro regular',
       md: String.raw`Calcule a altura e o volume de um tetraedro regular de aresta $a$.`,
-      solucao: String.raw`**Passo 1 — onde cai a altura.** Por simetria, o pé $O$ da altura é o centro da face oposta, um triângulo equilátero de lado $a$. O centro está a $\frac23$ da altura do triângulo a partir do vértice: $OA = \frac23 \cdot \frac{a\sqrt3}{2} = \frac{a\sqrt3}{3}$.
+      solucao: String.raw`**Passo 1� onde cai a altura.** Por simetria, o pé $O$ da altura é o centro da face oposta, um triângulo equilátero de lado $a$. O centro está a $\frac23$ da altura do triângulo a partir do vértice: $OA = \frac23 \cdot \frac{a\sqrt3}{2} = \frac{a\sqrt3}{3}$.
 
-**Passo 2 — Pitágoras.** No triângulo $VOA$ (retângulo em $O$), $VA = a$:
+**Passo 2� Pitágoras.** No triângulo $VOA$ (retângulo em $O$), $VA = a$:
 $$h^2 = a^2 - \frac{a^2}{3} = \frac{2a^2}{3} \quad\Rightarrow\quad h = \frac{a\sqrt6}{3}.$$
 
-**Passo 3 — volume.** $V = \frac13 \cdot \frac{\sqrt3}{4}a^2 \cdot \frac{a\sqrt6}{3} = \frac{\sqrt{18}}{36}a^3 = \frac{3\sqrt2}{36}a^3 = \frac{a^3\sqrt2}{12}$.
+**Passo 3� volume.** $V = \frac13 \cdot \frac{\sqrt3}{4}a^2 \cdot \frac{a\sqrt6}{3} = \frac{\sqrt{18}}{36}a^3 = \frac{3\sqrt2}{36}a^3 = \frac{a^3\sqrt2}{12}$.
 
 Para $a = 6$: $h = 2\sqrt6$ e $V = \frac{216\sqrt2}{12} = 18\sqrt2$.`,
     },
@@ -398,7 +398,7 @@ Para $a = 6$: $h = 2\sqrt6$ e $V = \frac{216\sqrt2}{12} = 18\sqrt2$.`,
       md: String.raw`Troque o polígono da base por um **círculo** e o raciocínio é idêntico:
 
 - **Cilindro** de raio $r$ e altura $h$: todas as seções paralelas à base são círculos de raio $r$. Comparando com um prisma de base de área $\pi r^2$ (Cavalieri): $V = \pi r^2 h$.
-- **Cone** de raio $r$ e altura $h$: a seção a distância $d$ do vértice é um círculo de raio $\frac{d}{h}r$, com área $\left(\frac dh\right)^2\pi r^2$ — exatamente como numa pirâmide de base com área $\pi r^2$. Pelo Cavalieri: $V = \frac13\pi r^2 h$.
+- **Cone** de raio $r$ e altura $h$: a seção a distância $d$ do vértice é um círculo de raio $\frac{d}{h}r$, com área $\left(\frac dh\right)^2\pi r^2$� exatamente como numa pirâmide de base com área $\pi r^2$. Pelo Cavalieri: $V = \frac13\pi r^2 h$.
 
 No cone circular reto aparece a **geratriz** $g$ (do vértice a um ponto da circunferência da base): $g^2 = h^2 + r^2$.
 
@@ -419,7 +419,7 @@ Outra forma de lembrar: o setor "funciona como um triângulo" de base $2\pi r$ (
     { tipo: 'figura', svg: FIG_PLANIF_CONE, legenda: 'Planificação do cone: um setor de raio g (a geratriz) cujo arco tem o comprimento da circunferência da base, 2πr.' },
     {
       tipo: 'exemplo',
-      titulo: 'Exemplo 4 — Cone de papel',
+      titulo: 'Exemplo 4� Cone de papel',
       md: String.raw`Um cone reto tem raio da base $6$ e altura $8$. Calcule seu volume, sua área lateral e o ângulo do setor da planificação.`,
       solucao: String.raw`**Geratriz:** $g = \sqrt{6^2 + 8^2} = 10$.
 
@@ -429,7 +429,7 @@ Outra forma de lembrar: o setor "funciona como um triângulo" de base $2\pi r$ (
 
 **Ângulo do setor:** $\theta = 360^\circ \cdot \frac{6}{10} = 216^\circ$.
 
-Conferência: o setor de $216^\circ$ e raio $10$ tem área $\frac{216}{360}\cdot 100\pi = 60\pi$. ✓`,
+Conferência: o setor de $216^\circ$ e raio $10$ tem área $\frac{216}{360}\cdot 100\pi = 60\pi$.`,
     },
     {
       tipo: 'quiz',
@@ -458,7 +458,7 @@ $$V = \frac43 \pi R^3.$$`,
 4. $V_{\text{anticlepsidra}} = \pi R^2\cdot R - \frac13\pi R^2 \cdot R = \frac23 \pi R^3$.
 5. Logo $V_{\text{esfera}} = 2\cdot\frac23\pi R^3 = \frac43\pi R^3$. $\blacksquare$`,
     },
-    { tipo: 'figura', svg: FIG_ANTICLEPSIDRA, legenda: 'Na mesma altura h, a seção da semiesfera (disco) e a da anticlepsidra (coroa) têm a mesma área π(R² − h²).' },
+    { tipo: 'figura', svg: FIG_ANTICLEPSIDRA, legenda: 'Na mesma altura h, a seção da semiesfera (disco) e a da anticlepsidra (coroa) têm a mesma área π(R²�� h²).' },
     { tipo: 'widget', widget: 'Cavalieri' },
     {
       tipo: 'texto',
@@ -476,7 +476,7 @@ As duas razões valem $\frac23$! Arquimedes gostou tanto que pediu esse desenho 
     },
     {
       tipo: 'exemplo',
-      titulo: 'Exemplo 5 — A bolinha no copo',
+      titulo: 'Exemplo 5� A bolinha no copo',
       md: String.raw`Um recipiente cilíndrico de raio $6$ cm contém água. Mergulha-se completamente uma esfera de raio $3$ cm. Quanto sobe o nível da água?`,
       solucao: String.raw`**Ideia (princípio de Arquimedes, versão geométrica):** o volume de água "deslocado" é o volume da esfera, e ele ocupa um cilindro de raio $6$ e altura $x$ (a subida).
 
@@ -510,19 +510,19 @@ $$V = \frac\pi3\left[R^2h + Rrh + r^2h\right] = \frac{\pi h}{3}(R^2 + Rr + r^2).
 
 **Atalho por $k^3$:** se o corte é feito a uma fração $k$ da altura **a partir do vértice**, o cone pequeno tem $k^3$ do volume, e o tronco tem $(1 - k^3)$ do volume total.`,
     },
-    { tipo: 'figura', svg: FIG_TRONCO, legenda: 'Tronco de cone = cone grande − cone pequeno (tracejado). O cone pequeno é semelhante ao grande.' },
+    { tipo: 'figura', svg: FIG_TRONCO, legenda: 'Tronco de cone = cone grande�� cone pequeno (tracejado). O cone pequeno é semelhante ao grande.' },
     { tipo: 'widget', widget: 'TroncoCone' },
     {
       tipo: 'exemplo',
-      titulo: 'Exemplo 6 — Tronco de pirâmide',
+      titulo: 'Exemplo 6� Tronco de pirâmide',
       md: String.raw`Um tronco de pirâmide quadrangular regular tem arestas das bases $6$ e $3$ e altura $4$. Calcule seu volume de duas maneiras.`,
       solucao: String.raw`**Pela fórmula:** $B = 36$, $b = 9$, $\sqrt{Bb} = 18$:
 $$V = \frac43(36 + 18 + 9) = \frac43 \cdot 63 = 84.$$
 
 **Pela diferença:** a razão entre as arestas das bases é $\frac36 = \frac12$, então a pirâmide pequena tem metade da altura da grande: o tronco ($4$) é a outra metade, e $H = 8$.
-$V_{\text{grande}} = \frac13\cdot 36\cdot 8 = 96$, $V_{\text{pequena}} = \frac13\cdot 9 \cdot 4 = 12$, $V = 96 - 12 = 84$. ✓
+$V_{\text{grande}} = \frac13\cdot 36\cdot 8 = 96$, $V_{\text{pequena}} = \frac13\cdot 9 \cdot 4 = 12$, $V = 96 - 12 = 84$.
 
-Pelo atalho: $k = \frac12$, então o tronco é $1 - \frac18 = \frac78$ de $96$, que dá $84$. ✓`,
+Pelo atalho: $k = \frac12$, então o tronco é $1 - \frac18 = \frac78$ de $96$, que dá $84$.`,
     },
     {
       tipo: 'quiz',
@@ -545,7 +545,7 @@ Pelo atalho: $k = \frac12$, então o tronco é $1 - \frac18 = \frac78$ de $96$, 
     { tipo: 'figura', svg: FIG_CONE_ESFERA, legenda: 'Esfera inscrita no cone: na seção meridiana, é o círculo inscrito no triângulo isósceles de base 2r, altura h e lados g.' },
     {
       tipo: 'exemplo',
-      titulo: 'Exemplo 7 — Cone dentro da esfera',
+      titulo: 'Exemplo 7� Cone dentro da esfera',
       md: String.raw`Um cone reto de altura $8$ está inscrito numa esfera de raio $5$ (vértice e circunferência da base sobre a esfera). Calcule o volume do cone.`,
       solucao: String.raw`**Seção meridiana:** círculo de raio $5$ e um triângulo isósceles inscrito, de altura $8$.
 
@@ -575,7 +575,7 @@ $V = \frac13\pi\cdot 16\cdot 8 = \frac{128\pi}{3}$.`,
     },
   ],
   pontosChave: [
-    { ideia: 'Volume do bloco retangular é o produto das dimensões; cubo de aresta a tem volume a³ e diagonal a√3', termos: ['abc', 'a^3', 'a³', 'bloco', 'paralelepipedo', 'cubo', 'diagonal', 'a√3', 'raiz de 3'] },
+    { ideia: 'Volume do bloco retangular é o produto das dimensões; cubo de aresta a tem volume a³ e diagonal a��3', termos: ['abc', 'a^3', 'a³', 'bloco', 'paralelepipedo', 'cubo', 'diagonal', 'a��3', 'raiz de 3'] },
     { ideia: 'Princípio de Cavalieri: seções de áreas iguais em toda altura implicam volumes iguais', termos: ['cavalieri', 'secoes', 'seções', 'mesma area', 'mesma área', 'mesmo volume'] },
     { ideia: 'Prisma e cilindro: volume = área da base × altura', termos: ['area da base', 'área da base', 'base vezes altura', 'prisma', 'cilindro', 'pi r^2 h', 'πr²h'] },
     { ideia: 'Pirâmide e cone: volume = um terço da área da base × altura, por decomposição do prisma em três pirâmides', termos: ['um terco', 'um terço', '1/3', 'tres piramides', 'três pirâmides', 'piramide', 'pirâmide', 'cone'] },
@@ -767,10 +767,10 @@ $A_t = 2\pi r^2 + 2\pi r h = 18\pi + 36\pi = 54\pi$. Logo $k = 54$.`,
         { enunciado: String.raw`(b) Demonstre que o volume do tronco é $\dfrac{\pi h}{3}(R^2 + Rr + r^2)$.`, valor: 0.75, solucao: String.raw`$V = \frac\pi3[R^2 H - r^2(H - h)] = \frac\pi3[(R^2-r^2)H + r^2h]$. Como $(R^2 - r^2)H = (R-r)(R+r)\frac{Rh}{R-r} = (R+r)Rh$, temos $V = \frac\pi3[R^2h + Rrh + r^2h] = \frac{\pi h}{3}(R^2+Rr+r^2)$.` },
       ],
       valor: 1.25,
-      solucao: String.raw`Tronco = cone grande − cone pequeno; semelhança fornece $H$ e a álgebra fornece a fórmula.`,
+      solucao: String.raw`Tronco = cone grande�� cone pequeno; semelhança fornece $H$ e a álgebra fornece a fórmula.`,
       rubrica: [
         '0,25: justifica a semelhança dos cones (corte paralelo à base)',
-        '0,25: obtém H = Rh/(R − r)',
+        '0,25: obtém H = Rh/(R�� r)',
         '0,25: escreve o volume do tronco como diferença de volumes',
         '0,5: simplifica corretamente até πh(R² + Rr + r²)/3',
       ],
@@ -787,9 +787,9 @@ $A_t = 2\pi r^2 + 2\pi r h = 18\pi + 36\pi = 54\pi$. Logo $k = 54$.`,
       solucao: String.raw`Altura por Pitágoras no triângulo VOA; volume pela fórmula da pirâmide; raio inscrito por decomposição em quatro pirâmides.`,
       rubrica: [
         '0,25: identifica o pé da altura como centro da face',
-        '0,25: aplica Pitágoras e obtém a√6/3',
+        '0,25: aplica Pitágoras e obtém a��6/3',
         '0,25: calcula o volume',
-        '0,5: decompõe em 4 pirâmides e obtém ρ = a√6/12',
+        '0,5: decompõe em 4 pirâmides e obtém ρ = a��6/12',
       ],
     },
     {
@@ -822,10 +822,10 @@ $A_t = 2\pi r^2 + 2\pi r h = 18\pi + 36\pi = 54\pi$. Logo $k = 54$.`,
       solucao: String.raw`Pitágoras duas vezes para a diagonal; diagonais de face formam o triângulo equilátero; volume calculado de duas maneiras dá a distância.`,
       rubrica: [
         '0,25: diagonal do cubo justificada',
-        '0,25: justifica que BDE é equilátero de lado a√2',
-        '0,25: área (√3/2)a²',
+        '0,25: justifica que BDE é equilátero de lado a��2',
+        '0,25: área (��3/2)a²',
         '0,25: volume a³/6 do tetraedro',
-        '0,25: distância a√3/3 pelo cálculo duplo do volume',
+        '0,25: distância a��3/3 pelo cálculo duplo do volume',
       ],
     },
   ],

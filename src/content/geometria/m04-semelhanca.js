@@ -1,4 +1,4 @@
-// Módulo 4 — Teorema de Tales e semelhança de triângulos
+// Módulo 4� Teorema de Tales e semelhança de triângulos
 const svgTales = '<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg">'
   + '<line x1="20" y1="40" x2="380" y2="40" stroke="var(--accent)" stroke-width="2"/>'
   + '<line x1="20" y1="100" x2="380" y2="100" stroke="var(--accent)" stroke-width="2"/>'
@@ -8,7 +8,7 @@ const svgTales = '<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg">
   + '<circle cx="68.9" cy="40" r="4" fill="currentColor"/><circle cx="95.6" cy="100" r="4" fill="currentColor"/><circle cx="131.1" cy="180" r="4" fill="currentColor"/>'
   + '<circle cx="235.6" cy="40" r="4" fill="currentColor"/><circle cx="282.2" cy="100" r="4" fill="currentColor"/><circle cx="344.4" cy="180" r="4" fill="currentColor"/>'
   + '<text x="50" y="34" fill="currentColor" font-size="14">A</text><text x="76" y="96" fill="currentColor" font-size="14">B</text><text x="112" y="176" fill="currentColor" font-size="14">C</text>'
-  + '<text x="244" y="34" fill="currentColor" font-size="14">A′</text><text x="290" y="96" fill="currentColor" font-size="14">B′</text><text x="352" y="176" fill="currentColor" font-size="14">C′</text>'
+  + '<text x="244" y="34" fill="currentColor" font-size="14">A��</text><text x="290" y="96" fill="currentColor" font-size="14">B��</text><text x="352" y="176" fill="currentColor" font-size="14">C��</text>'
   + '<text x="30" y="205" fill="currentColor" font-size="13">r</text><text x="370" y="205" fill="currentColor" font-size="13">s</text>'
   + '<text x="384" y="44" fill="var(--accent)" font-size="12">a</text><text x="384" y="104" fill="var(--accent)" font-size="12">b</text><text x="384" y="184" fill="var(--accent)" font-size="12">c</text>'
   + '</svg>';
@@ -17,9 +17,9 @@ const svgSemelhantes = '<svg viewBox="0 0 380 210" xmlns="http://www.w3.org/2000
   + '<polygon points="40,150 130,150 70,90" fill="color-mix(in srgb, var(--accent) 18%, transparent)" stroke="var(--accent)" stroke-width="2.5"/>'
   + '<polygon points="170,190 350,190 230,70" fill="color-mix(in srgb, var(--accent-2) 14%, transparent)" stroke="var(--accent-2)" stroke-width="2.5"/>'
   + '<text x="28" y="166" fill="currentColor" font-size="14">A</text><text x="132" y="166" fill="currentColor" font-size="14">B</text><text x="64" y="84" fill="currentColor" font-size="14">C</text>'
-  + '<text x="156" y="205" fill="currentColor" font-size="14">A′</text><text x="352" y="205" fill="currentColor" font-size="14">B′</text><text x="224" y="62" fill="currentColor" font-size="14">C′</text>'
+  + '<text x="156" y="205" fill="currentColor" font-size="14">A��</text><text x="352" y="205" fill="currentColor" font-size="14">B��</text><text x="224" y="62" fill="currentColor" font-size="14">C��</text>'
   + '<text x="80" y="166" fill="currentColor" font-size="12">c</text><text x="255" y="205" fill="currentColor" font-size="12">k·c</text>'
-  + '<text x="240" y="30" fill="currentColor" font-size="13">A′B′/AB = B′C′/BC = A′C′/AC = k</text>'
+  + '<text x="240" y="30" fill="currentColor" font-size="13">A��B��/AB = B��C��/BC = A��C��/AC = k</text>'
   + '</svg>';
 
 const svgQuadradoInscrito = '<svg viewBox="0 0 360 215" xmlns="http://www.w3.org/2000/svg">'
@@ -27,7 +27,7 @@ const svgQuadradoInscrito = '<svg viewBox="0 0 360 215" xmlns="http://www.w3.org
   + '<polygon points="95.2,85.7 199.6,85.7 199.6,190 95.2,190" fill="color-mix(in srgb, var(--accent) 20%, transparent)" stroke="var(--accent)" stroke-width="2.5"/>'
   + '<line x1="130" y1="30" x2="130" y2="190" stroke="var(--accent-2)" stroke-dasharray="5 4" stroke-width="1.8"/>'
   + '<text x="124" y="22" fill="currentColor" font-size="14">A</text><text x="16" y="204" fill="currentColor" font-size="14">B</text><text x="334" y="204" fill="currentColor" font-size="14">C</text>'
-  + '<text x="136" y="60" fill="var(--accent-2)" font-size="12">h − x</text>'
+  + '<text x="136" y="60" fill="var(--accent-2)" font-size="12">h�� x</text>'
   + '<text x="205" y="140" fill="var(--accent)" font-size="13">x</text>'
   + '<text x="140" y="80" fill="var(--accent)" font-size="13">x</text>'
   + '<text x="170" y="208" fill="currentColor" font-size="13">a</text>'
@@ -67,7 +67,7 @@ const svgHomotetia = '<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/s
   + '<polygon points="160,120 240,160 180,40" fill="color-mix(in srgb, var(--accent-2) 14%, transparent)" stroke="var(--accent-2)" stroke-width="2.2"/>'
   + '<circle cx="20" cy="180" r="4" fill="currentColor"/><text x="8" y="196" fill="currentColor" font-size="14">O</text>'
   + '<text x="84" y="144" fill="currentColor" font-size="12">P</text><text x="126" y="186" fill="currentColor" font-size="12">Q</text><text x="92" y="106" fill="currentColor" font-size="12">R</text>'
-  + '<text x="146" y="116" fill="currentColor" font-size="12">P′</text><text x="244" y="172" fill="currentColor" font-size="12">Q′</text><text x="184" y="38" fill="currentColor" font-size="12">R′</text>'
+  + '<text x="146" y="116" fill="currentColor" font-size="12">P��</text><text x="244" y="172" fill="currentColor" font-size="12">Q��</text><text x="184" y="38" fill="currentColor" font-size="12">R��</text>'
   + '<text x="200" y="100" fill="currentColor" font-size="13">k = 2</text>'
   + '</svg>';
 
@@ -95,37 +95,37 @@ export default {
   secoes: [
     { tipo: 'texto', titulo: 'Mesma forma, outro tamanho', md: String.raw`Quando você amplia uma foto no celular, tudo cresce **na mesma proporção**: se a largura dobra, a altura dobra, o nariz dobra... e os ângulos continuam iguais (um rosto ampliado não fica "torto"). Essa é a ideia de **semelhança**: mesma forma, tamanho possivelmente diferente.
 
-Mapas, maquetes, plantas de casas — tudo é semelhança. Uma planta na escala $1:100$ diz que cada comprimento real é $100$ vezes o do desenho.
+Mapas, maquetes, plantas de casas� tudo é semelhança. Uma planta na escala $1:100$ diz que cada comprimento real é $100$ vezes o do desenho.
 
 Para trabalhar com isso precisamos de uma linguagem precisa: **razão** e **proporção** de segmentos. E de um teorema-chave, atribuído a Tales de Mileto, que conta a história de ter medido a altura de uma pirâmide usando apenas a sombra de um bastão.` },
-    { tipo: 'definicao', titulo: 'Razão e segmentos proporcionais', md: String.raw`- A **razão** entre os segmentos $AB$ e $CD$ é o número $\dfrac{AB}{CD}$ (quociente das medidas, na mesma unidade — portanto não depende da unidade escolhida).
+    { tipo: 'definicao', titulo: 'Razão e segmentos proporcionais', md: String.raw`- A **razão** entre os segmentos $AB$ e $CD$ é o número $\dfrac{AB}{CD}$ (quociente das medidas, na mesma unidade� portanto não depende da unidade escolhida).
 - Os segmentos $AB, CD$ são **proporcionais** a $EF, GH$ quando $\dfrac{AB}{CD} = \dfrac{EF}{GH}$.
 
 **Propriedades úteis das proporções** (com denominadores não nulos): se $\dfrac{a}{b} = \dfrac{c}{d}$, então
 $$ad = bc, \qquad \frac{a}{c} = \frac{b}{d}, \qquad \frac{a+b}{b} = \frac{c+d}{d}, \qquad \frac{a}{b} = \frac{a+c}{b+d}.$$
 A terceira ("compor") e a quarta ("somar numeradores e denominadores") aparecem o tempo todo nas contas de Tales.` },
-    { tipo: 'texto', titulo: 'Um feixe de paralelas cortado por duas retas', md: String.raw`Desenhe três (ou mais) retas paralelas $a$, $b$, $c$ — um **feixe de paralelas** — e duas retas quaisquer $r$ e $s$ cortando todas elas (as **transversais**). Na reta $r$ aparecem os pontos $A, B, C$; na reta $s$, os pontos $A', B', C'$.
+    { tipo: 'texto', titulo: 'Um feixe de paralelas cortado por duas retas', md: String.raw`Desenhe três (ou mais) retas paralelas $a$, $b$, $c$� um **feixe de paralelas**� e duas retas quaisquer $r$ e $s$ cortando todas elas (as **transversais**). Na reta $r$ aparecem os pontos $A, B, C$; na reta $s$, os pontos $A', B', C'$.
 
 Os segmentos $AB$ e $A'B'$ geralmente **não** são iguais (a transversal $s$ pode estar mais inclinada). Mas uma coisa é preservada: a **proporção**. Se $AB$ é o dobro de $BC$, então $A'B'$ é o dobro de $B'C'$. É isso que o teorema de Tales afirma.` },
-    { tipo: 'figura', svg: svgTales, legenda: 'Feixe de paralelas a, b, c cortado pelas transversais r e s. Tales: AB/BC = A′B′/B′C′.' },
+    { tipo: 'figura', svg: svgTales, legenda: 'Feixe de paralelas a, b, c cortado pelas transversais r e s. Tales: AB/BC = A��B��/B��C��.' },
     { tipo: 'teorema', titulo: 'Teorema de Tales', md: String.raw`Se um feixe de retas paralelas é cortado por duas transversais, então os segmentos determinados numa transversal são proporcionais aos segmentos correspondentes na outra:
 $$\frac{AB}{BC} = \frac{A'B'}{B'C'} \qquad \left(\text{e também } \frac{AB}{AC} = \frac{A'B'}{A'C'}\right).$$`, prova: String.raw`A prova é feita em degraus.
 
-**Degrau 1 — segmentos iguais vão em segmentos iguais.** Suponha $AB = BC$. Pelos pontos $A$ e $B$ trace paralelas a $s$, que cortam $b$ em $P$ e $c$ em $Q$. Os quadriláteros $AA'B'P$ e $BB'C'Q$ são paralelogramos, logo $AP = A'B'$ e $BQ = B'C'$. Os triângulos $ABP$ e $BCQ$ têm $AB = BC$, ângulos correspondentes iguais em $A$ e $B$ (paralelas $AP \parallel BQ$ cortadas por $r$) e em $B$ e $C$ (paralelas $b \parallel c$). Por ALA são congruentes: $AP = BQ$. Logo $A'B' = B'C'$.
+**Degrau 1� segmentos iguais vão em segmentos iguais.** Suponha $AB = BC$. Pelos pontos $A$ e $B$ trace paralelas a $s$, que cortam $b$ em $P$ e $c$ em $Q$. Os quadriláteros $AA'B'P$ e $BB'C'Q$ são paralelogramos, logo $AP = A'B'$ e $BQ = B'C'$. Os triângulos $ABP$ e $BCQ$ têm $AB = BC$, ângulos correspondentes iguais em $A$ e $B$ (paralelas $AP \parallel BQ$ cortadas por $r$) e em $B$ e $C$ (paralelas $b \parallel c$). Por ALA são congruentes: $AP = BQ$. Logo $A'B' = B'C'$.
 
-**Degrau 2 — caso comensurável.** Suponha que exista um segmento $u$ que cabe um número inteiro de vezes em $AB$ e em $BC$: $AB = p\,u$ e $BC = q\,u$. Divida $AB$ em $p$ partes iguais a $u$ e $BC$ em $q$ partes, e por cada ponto de divisão trace uma paralela ao feixe. Pelo Degrau 1, todas as $p + q$ partes correspondentes em $s$ são iguais entre si, digamos a $u'$. Então $A'B' = p\,u'$ e $B'C' = q\,u'$, e
+**Degrau 2� caso comensurável.** Suponha que exista um segmento $u$ que cabe um número inteiro de vezes em $AB$ e em $BC$: $AB = p\,u$ e $BC = q\,u$. Divida $AB$ em $p$ partes iguais a $u$ e $BC$ em $q$ partes, e por cada ponto de divisão trace uma paralela ao feixe. Pelo Degrau 1, todas as $p + q$ partes correspondentes em $s$ são iguais entre si, digamos a $u'$. Então $A'B' = p\,u'$ e $B'C' = q\,u'$, e
 $$\frac{AB}{BC} = \frac{p}{q} = \frac{A'B'}{B'C'}.$$
 
-**Degrau 3 — caso incomensurável (comentário).** Se não existe tal $u$ (por exemplo, $AB/BC = \sqrt2$), aproximamos: divida $BC$ em $n$ partes iguais e marque quantas delas cabem em $AB$, digamos $m$, com $m \le n\cdot\frac{AB}{BC} < m+1$. Transportando as divisões para $s$ pelo Degrau 1, obtemos a mesma desigualdade para $\frac{A'B'}{B'C'}$. Assim as duas razões estão no mesmo intervalo $\left[\frac{m}{n}, \frac{m+1}{n}\right)$ de comprimento $\frac1n$, para **todo** $n$. Dois números que distam menos que $\frac1n$ para todo $n$ são iguais. $\blacksquare$
+**Degrau 3� caso incomensurável (comentário).** Se não existe tal $u$ (por exemplo, $AB/BC = \sqrt2$), aproximamos: divida $BC$ em $n$ partes iguais e marque quantas delas cabem em $AB$, digamos $m$, com $m \le n\cdot\frac{AB}{BC} < m+1$. Transportando as divisões para $s$ pelo Degrau 1, obtemos a mesma desigualdade para $\frac{A'B'}{B'C'}$. Assim as duas razões estão no mesmo intervalo $\left[\frac{m}{n}, \frac{m+1}{n}\right)$ de comprimento $\frac1n$, para **todo** $n$. Dois números que distam menos que $\frac1n$ para todo $n$ são iguais. $\blacksquare$
 
-*Outra prova (por áreas):* também é possível demonstrar Tales comparando áreas de triângulos com mesma altura — essa é a abordagem de Euclides e aparece no módulo de Áreas.` },
-    { tipo: 'exemplo', titulo: 'Exemplo 1 — Tales direto', md: String.raw`Três paralelas determinam, numa transversal, os segmentos $AB = x$ e $BC = x + 3$, e, na outra, $A'B' = 4$ e $B'C' = 6$. Calcule $AC$.`, solucao: String.raw`**Passo 1 — montar a proporção.** $\dfrac{x}{x+3} = \dfrac{4}{6}$.
+*Outra prova (por áreas):* também é possível demonstrar Tales comparando áreas de triângulos com mesma altura� essa é a abordagem de Euclides e aparece no módulo de Áreas.` },
+    { tipo: 'exemplo', titulo: 'Exemplo 1� Tales direto', md: String.raw`Três paralelas determinam, numa transversal, os segmentos $AB = x$ e $BC = x + 3$, e, na outra, $A'B' = 4$ e $B'C' = 6$. Calcule $AC$.`, solucao: String.raw`**Passo 1� montar a proporção.** $\dfrac{x}{x+3} = \dfrac{4}{6}$.
 
-**Passo 2 — multiplicar cruzado.** $6x = 4(x+3) = 4x + 12 \Rightarrow 2x = 12 \Rightarrow x = 6$.
+**Passo 2� multiplicar cruzado.** $6x = 4(x+3) = 4x + 12 \Rightarrow 2x = 12 \Rightarrow x = 6$.
 
-**Passo 3 — responder o que foi pedido.** $AB = 6$, $BC = 9$, logo $AC = 15$.
+**Passo 3� responder o que foi pedido.** $AB = 6$, $BC = 9$, logo $AC = 15$.
 
-*Checagem:* $6/9 = 2/3 = 4/6$. ✔` },
+*Checagem:* $6/9 = 2/3 = 4/6$.` },
     { tipo: 'quiz', pergunta: String.raw`Três paralelas cortam a transversal $r$ em segmentos de $5$ cm e $8$ cm. Na transversal $s$, o segmento correspondente ao de $5$ cm mede $7{,}5$ cm. Quanto mede o outro?`, opcoes: ['10 cm', '10,5 cm', '12 cm', '13 cm'], correta: 2, explicacao: String.raw`$\dfrac{5}{8} = \dfrac{7{,}5}{y} \Rightarrow y = \dfrac{8\cdot 7{,}5}{5} = 12$ cm.` },
     { tipo: 'teorema', titulo: 'Tales no triângulo (e a recíproca)', md: String.raw`Num triângulo $ABC$, seja $D \in AB$ e $E \in AC$.
 1. Se $DE \parallel BC$, então $\dfrac{AD}{DB} = \dfrac{AE}{EC}$ (equivalentemente, $\dfrac{AD}{AB} = \dfrac{AE}{AC}$).
@@ -141,7 +141,7 @@ $$\frac{AB}{BC} = \frac{p}{q} = \frac{A'B'}{B'C'}.$$
 $$\frac{A'B'}{AB} = \frac{B'C'}{BC} = \frac{A'C'}{AC} = k.$$
 
 O número $k > 0$ é a **razão de semelhança**. Se $k = 1$, os triângulos são congruentes. A ordem das letras importa: ela diz quem corresponde a quem.` },
-    { tipo: 'figura', svg: svgSemelhantes, legenda: 'Triângulos semelhantes com razão k = 2: cada lado de A′B′C′ é o dobro do lado correspondente de ABC, e os ângulos são os mesmos.' },
+    { tipo: 'figura', svg: svgSemelhantes, legenda: 'Triângulos semelhantes com razão k = 2: cada lado de A��B��C�� é o dobro do lado correspondente de ABC, e os ângulos são os mesmos.' },
     { tipo: 'teorema', titulo: 'Teorema fundamental da semelhança', md: String.raw`Toda reta paralela a um lado de um triângulo, que corta os outros dois lados (ou seus prolongamentos), determina um triângulo semelhante ao primeiro: se $D \in AB$, $E \in AC$ e $DE \parallel BC$, então $\triangle ADE \sim \triangle ABC$.`, prova: String.raw`**Ângulos.** $\hat A$ é comum. Como $DE \parallel BC$, os ângulos $A\hat DE$ e $A\hat BC$ são correspondentes, logo iguais; idem $A\hat ED = A\hat CB$.
 
 **Lados.** Por Tales no triângulo, $\dfrac{AD}{AB} = \dfrac{AE}{AC}$. Falta a terceira razão. Por $E$ trace a paralela a $AB$, cortando $BC$ em $F$. O quadrilátero $DEFB$ é paralelogramo, logo $DE = BF$. Aplicando Tales agora com a paralela $EF \parallel AB$ e as transversais $CA$ e $CB$: $\dfrac{BF}{BC} = \dfrac{AE}{AC}$. Logo
@@ -169,7 +169,7 @@ Logo $\triangle A'B'C'$ é congruente a um triângulo semelhante a $ABC$, e port
 1. **Correspondência errada.** Num par de triângulos semelhantes, o lado oposto ao ângulo $\alpha$ corresponde ao lado oposto ao ângulo $\alpha$ no outro. Antes de montar a proporção, **identifique os ângulos iguais** e escreva a semelhança com os vértices na ordem certa.
 2. **LLA não é caso de semelhança.** Dois lados proporcionais e um ângulo **não compreendido** entre eles não garantem semelhança (assim como LLA não garante congruência).` },
     { tipo: 'quiz', pergunta: 'Qual das condições abaixo NÃO garante que dois triângulos sejam semelhantes?', opcoes: ['Dois pares de ângulos congruentes', 'Os três pares de lados proporcionais', 'Dois pares de lados proporcionais e um ângulo não compreendido entre eles congruente', 'Dois pares de lados proporcionais e o ângulo compreendido congruente'], correta: 2, explicacao: 'Essa é a configuração LLA, que admite dois triângulos não semelhantes. As outras são, respectivamente, os casos AA, LLL e LAL.' },
-    { tipo: 'exemplo', titulo: 'Exemplo 2 — a sombra de Tales', md: String.raw`Num mesmo instante, um bastão vertical de $2$ m projeta uma sombra de $1{,}5$ m, e um prédio projeta uma sombra de $12$ m. Qual a altura do prédio?`, solucao: String.raw`**Modelo.** Os raios de sol são (praticamente) paralelos. Bastão e prédio são verticais, sombra no chão horizontal. Formam-se dois triângulos retângulos com o mesmo ângulo de inclinação do sol.
+    { tipo: 'exemplo', titulo: 'Exemplo 2� a sombra de Tales', md: String.raw`Num mesmo instante, um bastão vertical de $2$ m projeta uma sombra de $1{,}5$ m, e um prédio projeta uma sombra de $12$ m. Qual a altura do prédio?`, solucao: String.raw`**Modelo.** Os raios de sol são (praticamente) paralelos. Bastão e prédio são verticais, sombra no chão horizontal. Formam-se dois triângulos retângulos com o mesmo ângulo de inclinação do sol.
 
 **Semelhança.** Ângulo reto igual e ângulo do sol igual: caso **AA**.
 
@@ -186,28 +186,28 @@ $$\frac{S'}{S} = \frac{\tfrac12\, A'B'\cdot C'H'}{\tfrac12\, AB \cdot CH} = \fra
 *Generalização:* para polígonos semelhantes (que se decompõem em triângulos semelhantes), as áreas também ficam na razão $k^2$; para sólidos semelhantes, os volumes ficam na razão $k^3$.` },
     { tipo: 'widget', widget: 'SemelhancaEscala' },
     { tipo: 'quiz', pergunta: String.raw`Dois triângulos semelhantes têm áreas $25$ e $49$. Se o perímetro do menor é $30$, o perímetro do maior é:`, opcoes: ['42', '45', '58,8', '70'], correta: 0, explicacao: String.raw`$k^2 = \dfrac{49}{25} \Rightarrow k = \dfrac{7}{5}$. Perímetro: $30 \cdot \dfrac75 = 42$. Cuidado: perímetro escala com $k$, não com $k^2$.` },
-    { tipo: 'exemplo', titulo: 'Exemplo 3 — quadrado inscrito num triângulo', md: String.raw`Um triângulo tem base $BC = a$ e altura relativa $h$. Um quadrado tem um lado sobre $BC$ e os outros dois vértices sobre $AB$ e $AC$. Mostre que o lado do quadrado é $x = \dfrac{ah}{a+h}$ e calcule-o para $a = 12$, $h = 8$.`, solucao: String.raw`**Passo 1 — o triângulo de cima.** O lado superior do quadrado é paralelo a $BC$, então ele recorta um triângulo pequeno com vértice $A$, **semelhante** ao triângulo $ABC$ (teorema fundamental).
+    { tipo: 'exemplo', titulo: 'Exemplo 3� quadrado inscrito num triângulo', md: String.raw`Um triângulo tem base $BC = a$ e altura relativa $h$. Um quadrado tem um lado sobre $BC$ e os outros dois vértices sobre $AB$ e $AC$. Mostre que o lado do quadrado é $x = \dfrac{ah}{a+h}$ e calcule-o para $a = 12$, $h = 8$.`, solucao: String.raw`**Passo 1� o triângulo de cima.** O lado superior do quadrado é paralelo a $BC$, então ele recorta um triângulo pequeno com vértice $A$, **semelhante** ao triângulo $ABC$ (teorema fundamental).
 
-**Passo 2 — elementos correspondentes.** No triângulo pequeno, a "base" é o lado do quadrado, $x$, e a altura é $h - x$ (a altura total menos a altura do quadrado).
+**Passo 2� elementos correspondentes.** No triângulo pequeno, a "base" é o lado do quadrado, $x$, e a altura é $h - x$ (a altura total menos a altura do quadrado).
 
-**Passo 3 — proporção (razão entre base e altura é a mesma).**
+**Passo 3� proporção (razão entre base e altura é a mesma).**
 $$\frac{x}{a} = \frac{h - x}{h} \;\Rightarrow\; xh = ah - ax \;\Rightarrow\; x(a + h) = ah \;\Rightarrow\; x = \frac{ah}{a+h}.$$
 
-**Passo 4 — números.** $x = \dfrac{12\cdot 8}{20} = \dfrac{96}{20} = 4{,}8$.
+**Passo 4� números.** $x = \dfrac{12\cdot 8}{20} = \dfrac{96}{20} = 4{,}8$.
 
-*Curiosidade:* $\dfrac{1}{x} = \dfrac1a + \dfrac1h$ — uma "média harmônica" disfarçada.` },
-    { tipo: 'figura', svg: svgQuadradoInscrito, legenda: 'Quadrado de lado x inscrito no triângulo: o triângulo acima do quadrado é semelhante a ABC, com base x e altura h − x.' },
-    { tipo: 'exemplo', titulo: 'Exemplo 4 — as diagonais do trapézio', md: String.raw`No trapézio $ABCD$ de bases $AB = B$ e $CD = b$, as diagonais se cortam em $O$. Pela paralela às bases passando por $O$ obtém-se o segmento $EF$ (com $E \in AD$, $F \in BC$). Prove que $O$ divide cada diagonal na razão $B : b$ e que $EF = \dfrac{2Bb}{B+b}$.`, solucao: String.raw`**Passo 1 — triângulos opostos.** $\triangle OAB \sim \triangle OCD$ por **AA**: os ângulos em $O$ são opostos pelo vértice, e $O\hat AB = O\hat CD$ (alternos internos, $AB \parallel CD$). A razão é $\dfrac{AB}{CD} = \dfrac{B}{b}$. Logo $\dfrac{OA}{OC} = \dfrac{OB}{OD} = \dfrac{B}{b}$.
+*Curiosidade:* $\dfrac{1}{x} = \dfrac1a + \dfrac1h$� uma "média harmônica" disfarçada.` },
+    { tipo: 'figura', svg: svgQuadradoInscrito, legenda: 'Quadrado de lado x inscrito no triângulo: o triângulo acima do quadrado é semelhante a ABC, com base x e altura h�� x.' },
+    { tipo: 'exemplo', titulo: 'Exemplo 4� as diagonais do trapézio', md: String.raw`No trapézio $ABCD$ de bases $AB = B$ e $CD = b$, as diagonais se cortam em $O$. Pela paralela às bases passando por $O$ obtém-se o segmento $EF$ (com $E \in AD$, $F \in BC$). Prove que $O$ divide cada diagonal na razão $B : b$ e que $EF = \dfrac{2Bb}{B+b}$.`, solucao: String.raw`**Passo 1� triângulos opostos.** $\triangle OAB \sim \triangle OCD$ por **AA**: os ângulos em $O$ são opostos pelo vértice, e $O\hat AB = O\hat CD$ (alternos internos, $AB \parallel CD$). A razão é $\dfrac{AB}{CD} = \dfrac{B}{b}$. Logo $\dfrac{OA}{OC} = \dfrac{OB}{OD} = \dfrac{B}{b}$.
 
-**Passo 2 — o pedaço $EO$.** No triângulo $DAB$, $EO \parallel AB$, então $\triangle DEO \sim \triangle DAB$ e
+**Passo 2� o pedaço $EO$.** No triângulo $DAB$, $EO \parallel AB$, então $\triangle DEO \sim \triangle DAB$ e
 $$\frac{EO}{B} = \frac{DO}{DB} = \frac{b}{B+b}$$
 (pois $DO : OB = b : B$, logo $DO$ é a fração $\frac{b}{B+b}$ de $DB$). Assim $EO = \dfrac{Bb}{B+b}$.
 
-**Passo 3 — o pedaço $OF$.** No triângulo $CAB$, $OF \parallel AB$: $\dfrac{OF}{B} = \dfrac{CO}{CA} = \dfrac{b}{B+b}$, logo $OF = \dfrac{Bb}{B+b}$ também. ($O$ é o ponto médio de $EF$!)
+**Passo 3� o pedaço $OF$.** No triângulo $CAB$, $OF \parallel AB$: $\dfrac{OF}{B} = \dfrac{CO}{CA} = \dfrac{b}{B+b}$, logo $OF = \dfrac{Bb}{B+b}$ também. ($O$ é o ponto médio de $EF$!)
 
 **Passo 4.** $EF = EO + OF = \dfrac{2Bb}{B+b}$, a **média harmônica** das bases. Para $B = 10$, $b = 6$: $EF = \dfrac{120}{16} = 7{,}5$.` },
     { tipo: 'figura', svg: svgTrapDiag, legenda: 'Pelo encontro O das diagonais, a paralela às bases determina EF = 2Bb/(B + b), e O é ponto médio de EF.' },
-    { tipo: 'exemplo', titulo: 'Exemplo 5 (nível ENQ) — os postes e os fios', md: String.raw`Dois postes verticais de alturas $a$ e $b$ estão fincados num terreno plano. Um fio liga o topo de cada poste à base do outro. Mostre que a altura $h$ do cruzamento dos fios em relação ao chão satisfaz
+    { tipo: 'exemplo', titulo: 'Exemplo 5 (nível ENQ)� os postes e os fios', md: String.raw`Dois postes verticais de alturas $a$ e $b$ estão fincados num terreno plano. Um fio liga o topo de cada poste à base do outro. Mostre que a altura $h$ do cruzamento dos fios em relação ao chão satisfaz
 $$\frac1h = \frac1a + \frac1b,$$
 **independentemente da distância entre os postes**. Calcule $h$ para $a = 6$ m e $b = 3$ m.`, solucao: String.raw`Seja $d$ a distância entre os postes e $X$ o pé da perpendicular baixada do cruzamento ao chão; chame $u$ a distância de $X$ à base do poste de altura $a$, e $v = d - u$ a distância à base do outro.
 
@@ -226,11 +226,11 @@ $$\overrightarrow{OP'} = k\,\overrightarrow{OP}.$$
 - Se $k > 0$, $P'$ fica do mesmo lado que $P$ em relação a $O$; se $k < 0$, do lado oposto.
 - Toda homotetia leva retas em retas **paralelas**, preserva ângulos e multiplica comprimentos por $|k|$ (e áreas por $k^2$).
 
-Por isso a imagem de uma figura por uma homotetia é **semelhante** a ela. Reciprocamente, dois triângulos semelhantes com lados correspondentes paralelos (e não congruentes por translação) são sempre homotéticos: as retas que ligam vértices correspondentes passam todas por um mesmo ponto — o centro.` },
-    { tipo: 'figura', svg: svgHomotetia, legenda: 'Homotetia de centro O e razão 2: cada ponto é levado ao dobro da distância a O, sobre a mesma semirreta. O triângulo P′Q′R′ é semelhante a PQR, com lados paralelos.' },
+Por isso a imagem de uma figura por uma homotetia é **semelhante** a ela. Reciprocamente, dois triângulos semelhantes com lados correspondentes paralelos (e não congruentes por translação) são sempre homotéticos: as retas que ligam vértices correspondentes passam todas por um mesmo ponto� o centro.` },
+    { tipo: 'figura', svg: svgHomotetia, legenda: 'Homotetia de centro O e razão 2: cada ponto é levado ao dobro da distância a O, sobre a mesma semirreta. O triângulo P��Q��R�� é semelhante a PQR, com lados paralelos.' },
     { tipo: 'dica', md: String.raw`**Roteiro para problemas de semelhança no ENQ:**
 1. Procure **paralelas** (geram ângulos iguais) e **ângulos retos** ou **opostos pelo vértice**.
-2. Ache dois ângulos iguais → caso **AA** (o mais usado, de longe).
+2. Ache dois ângulos iguais�� caso **AA** (o mais usado, de longe).
 3. Escreva a semelhança com os vértices na ordem certa: $\triangle ABC \sim \triangle DEF$.
 4. Só então monte a proporção, lado oposto a ângulo igual com lado oposto a ângulo igual.
 5. Lembre: comprimentos $\times k$, áreas $\times k^2$, volumes $\times k^3$.` },
@@ -293,13 +293,13 @@ Por isso a imagem de uma figura por uma homotetia é **semelhante** a ela. Recip
     { id: 'ge-sem-q12', tipo: 'num', categoria: 'calculo', dificuldade: 2, enunciado: String.raw`Os triângulos $ABC$ e $DEF$ têm $\hat A = \hat D$, $AB = 4$, $AC = 6$, $DE = 6$ e $DF = 9$. Sabendo que $BC = 5$, calcule $EF$.`, resposta: 7.5, tolerancia: 0.01, solucao: String.raw`$\dfrac{DE}{AB} = \dfrac{DF}{AC} = \dfrac32$ e $\hat A = \hat D$: caso LAL, $\triangle ABC \sim \triangle DEF$ com $k = 3/2$. Logo $EF = \tfrac32 \cdot 5 = 7{,}5$.` },
     { id: 'ge-sem-q13', tipo: 'num', categoria: 'calculo', dificuldade: 1, enunciado: String.raw`Três paralelas determinam numa transversal os segmentos $AB = x$ e $BC = x + 3$, e na outra $A'B' = 4$ e $B'C' = 6$. Calcule $AC$.`, resposta: 15, solucao: String.raw`$\dfrac{x}{x+3} = \dfrac46 \Rightarrow 6x = 4x + 12 \Rightarrow x = 6$; $AC = 6 + 9 = 15$.` },
     { id: 'ge-sem-q14', tipo: 'mc', categoria: 'calculo', dificuldade: 2, enunciado: String.raw`Uma figura plana de área $5$ é transformada por uma homotetia de razão $-3$. A área da figura obtida é:`, opcoes: ['-15', '15', '45', '-45', '135'], correta: 2, solucao: String.raw`Comprimentos multiplicam por $|k| = 3$, áreas por $k^2 = 9$: $5\cdot9 = 45$. O sinal de $k$ só indica o lado em relação ao centro.` },
-    { id: 'ge-sem-q15', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1.0, enunciado: String.raw`Prove o caso AA de semelhança: se $\hat A = \hat A'$ e $\hat B = \hat B'$, então $\triangle ABC \sim \triangle A'B'C'$. Você pode usar o teorema fundamental (paralela a um lado determina triângulo semelhante) e os casos de congruência.`, solucao: String.raw`Se $AB = A'B'$, ALA dá congruência. Senão, digamos $A'B' < AB$: marque $D \in AB$ com $AD = A'B'$ e trace por $D$ a paralela a $BC$, cortando $AC$ em $E$. Pelo teorema fundamental $\triangle ADE \sim \triangle ABC$ e $A\hat DE = \hat B$ (correspondentes). Então $\triangle ADE$ e $\triangle A'B'C'$ têm $AD = A'B'$, $\hat A = \hat A'$ e $A\hat DE = \hat B = \hat B'$: por ALA são congruentes. Logo $\triangle A'B'C' \cong \triangle ADE \sim \triangle ABC$, e $\triangle A'B'C' \sim \triangle ABC$.`, rubrica: ['0,25: trata o caso AB = A′B′ (ou supõe sem perda A′B′ < AB)', '0,25: constrói D e a paralela DE, obtendo ADE ~ ABC', '0,25: prova ADE ≅ A′B′C′ por ALA', '0,25: conclui a semelhança por transitividade'] },
-    { id: 'ge-sem-q16', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1.0, enunciado: String.raw`Sejam $\triangle ABC \sim \triangle A'B'C'$ com razão $k$. Prove que a razão entre as alturas relativas aos lados $AB$ e $A'B'$ é $k$ e que a razão entre as áreas é $k^2$.`, solucao: String.raw`Sejam $H, H'$ os pés das alturas por $C, C'$. Os triângulos $AHC$ e $A'H'C'$ são retângulos em $H, H'$ e têm $\hat A = \hat A'$ (se $\hat A$ for obtuso, use o suplemento, também igual); por AA são semelhantes, logo $\dfrac{C'H'}{CH} = \dfrac{A'C'}{AC} = k$. Então $\dfrac{S'}{S} = \dfrac{\frac12 A'B'\cdot C'H'}{\frac12 AB\cdot CH} = k\cdot k = k^2$.`, rubrica: ['0,25: identifica os triângulos retângulos AHC e A′H′C′', '0,25: justifica a semelhança por AA e conclui razão k das alturas', '0,5: calcula a razão das áreas e obtém k²'] },
+    { id: 'ge-sem-q15', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1.0, enunciado: String.raw`Prove o caso AA de semelhança: se $\hat A = \hat A'$ e $\hat B = \hat B'$, então $\triangle ABC \sim \triangle A'B'C'$. Você pode usar o teorema fundamental (paralela a um lado determina triângulo semelhante) e os casos de congruência.`, solucao: String.raw`Se $AB = A'B'$, ALA dá congruência. Senão, digamos $A'B' < AB$: marque $D \in AB$ com $AD = A'B'$ e trace por $D$ a paralela a $BC$, cortando $AC$ em $E$. Pelo teorema fundamental $\triangle ADE \sim \triangle ABC$ e $A\hat DE = \hat B$ (correspondentes). Então $\triangle ADE$ e $\triangle A'B'C'$ têm $AD = A'B'$, $\hat A = \hat A'$ e $A\hat DE = \hat B = \hat B'$: por ALA são congruentes. Logo $\triangle A'B'C' \cong \triangle ADE \sim \triangle ABC$, e $\triangle A'B'C' \sim \triangle ABC$.`, rubrica: ['0,25: trata o caso AB = A��B�� (ou supõe sem perda A��B�� < AB)', '0,25: constrói D e a paralela DE, obtendo ADE ~ ABC', '0,25: prova ADE�� A��B��C�� por ALA', '0,25: conclui a semelhança por transitividade'] },
+    { id: 'ge-sem-q16', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1.0, enunciado: String.raw`Sejam $\triangle ABC \sim \triangle A'B'C'$ com razão $k$. Prove que a razão entre as alturas relativas aos lados $AB$ e $A'B'$ é $k$ e que a razão entre as áreas é $k^2$.`, solucao: String.raw`Sejam $H, H'$ os pés das alturas por $C, C'$. Os triângulos $AHC$ e $A'H'C'$ são retângulos em $H, H'$ e têm $\hat A = \hat A'$ (se $\hat A$ for obtuso, use o suplemento, também igual); por AA são semelhantes, logo $\dfrac{C'H'}{CH} = \dfrac{A'C'}{AC} = k$. Então $\dfrac{S'}{S} = \dfrac{\frac12 A'B'\cdot C'H'}{\frac12 AB\cdot CH} = k\cdot k = k^2$.`, rubrica: ['0,25: identifica os triângulos retângulos AHC e A��H��C��', '0,25: justifica a semelhança por AA e conclui razão k das alturas', '0,5: calcula a razão das áreas e obtém k²'] },
     { id: 'ge-sem-q17', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 3, valor: 1.25, enunciado: String.raw`No trapézio $ABCD$, de bases $AB = B$ e $CD = b$, as diagonais se cortam em $O$. A paralela às bases por $O$ encontra $AD$ em $E$ e $BC$ em $F$.`, figura: svgTrapDiag, itens: [
       { enunciado: String.raw`(a) Prove que $\dfrac{OA}{OC} = \dfrac{OB}{OD} = \dfrac{B}{b}$.`, valor: 0.5, solucao: String.raw`$\triangle OAB \sim \triangle OCD$ por AA: ângulos opostos pelo vértice em $O$ e $O\hat AB = O\hat CD$ (alternos internos, $AB \parallel CD$). A razão é $AB/CD = B/b$.` },
       { enunciado: String.raw`(b) Prove que $EO = OF = \dfrac{Bb}{B+b}$ e conclua que $EF = \dfrac{2Bb}{B+b}$.`, valor: 0.75, solucao: String.raw`Por (a), $\dfrac{DO}{DB} = \dfrac{b}{B+b}$ e $\dfrac{CO}{CA} = \dfrac{b}{B+b}$. Como $EO \parallel AB$, $\triangle DEO \sim \triangle DAB$, logo $EO = B\cdot\dfrac{DO}{DB} = \dfrac{Bb}{B+b}$. Como $OF \parallel AB$, $\triangle COF \sim \triangle CAB$, logo $OF = B\cdot\dfrac{CO}{CA} = \dfrac{Bb}{B+b}$. Somando, $EF = \dfrac{2Bb}{B+b}$.` },
     ], solucao: String.raw`Semelhanças por AA geradas pelas paralelas; o segmento é a média harmônica das bases.`, rubrica: ['(a) 0,25: justifica a semelhança OAB ~ OCD; 0,25: conclui as razões', '(b) 0,25: obtém DO/DB = b/(B+b); 0,25: calcula EO por semelhança; 0,25: calcula OF e conclui EF'] },
-    { id: 'ge-sem-q18', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1.0, enunciado: String.raw`Um triângulo $ABC$ tem base $BC = a$ e altura relativa $h$. Um quadrado $PQRS$ tem o lado $RS$ sobre $BC$, $P \in AB$ e $Q \in AC$. Prove que o lado do quadrado mede $\dfrac{ah}{a+h}$.`, figura: svgQuadradoInscrito, solucao: String.raw`Seja $x$ o lado. Como $PQ \parallel BC$, $\triangle APQ \sim \triangle ABC$ (teorema fundamental). A altura de $APQ$ relativa a $PQ$ é $h - x$ (a altura de $ABC$ menos a do quadrado, ambas perpendiculares a $BC$). Razão entre altura e base é preservada: $\dfrac{x}{a} = \dfrac{h-x}{h}$, logo $xh = ah - ax$ e $x = \dfrac{ah}{a+h}$.`, rubrica: ['0,25: identifica APQ ~ ABC justificando pelo paralelismo', '0,25: determina a altura h − x do triângulo menor', '0,25: monta a proporção correta', '0,25: resolve e obtém x = ah/(a+h)'] },
-    { id: 'ge-sem-q19', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1.0, enunciado: String.raw`Num triângulo $ABC$, $D \in AB$ e $E \in AC$ são tais que $\dfrac{AD}{AB} = \dfrac{AE}{AC}$. Prove que $DE \parallel BC$ (recíproca do teorema de Tales), usando apenas a forma direta do teorema.`, solucao: String.raw`Pela paralela a $BC$ passando por $D$; ela corta $AC$ num ponto $E'$ (entre $A$ e $C$). Pela forma direta, $\dfrac{AE'}{AC} = \dfrac{AD}{AB} = \dfrac{AE}{AC}$, então $AE' = AE$. Como $E$ e $E'$ estão no segmento $AC$ à mesma distância de $A$, $E = E'$. Logo $DE$ é a paralela a $BC$ por $D$.`, rubrica: ['0,25: constrói a paralela por D e o ponto E′', '0,25: aplica a forma direta de Tales', '0,25: conclui AE′ = AE', '0,25: usa a unicidade para concluir E = E′ e o paralelismo'] },
+    { id: 'ge-sem-q18', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1.0, enunciado: String.raw`Um triângulo $ABC$ tem base $BC = a$ e altura relativa $h$. Um quadrado $PQRS$ tem o lado $RS$ sobre $BC$, $P \in AB$ e $Q \in AC$. Prove que o lado do quadrado mede $\dfrac{ah}{a+h}$.`, figura: svgQuadradoInscrito, solucao: String.raw`Seja $x$ o lado. Como $PQ \parallel BC$, $\triangle APQ \sim \triangle ABC$ (teorema fundamental). A altura de $APQ$ relativa a $PQ$ é $h - x$ (a altura de $ABC$ menos a do quadrado, ambas perpendiculares a $BC$). Razão entre altura e base é preservada: $\dfrac{x}{a} = \dfrac{h-x}{h}$, logo $xh = ah - ax$ e $x = \dfrac{ah}{a+h}$.`, rubrica: ['0,25: identifica APQ ~ ABC justificando pelo paralelismo', '0,25: determina a altura h�� x do triângulo menor', '0,25: monta a proporção correta', '0,25: resolve e obtém x = ah/(a+h)'] },
+    { id: 'ge-sem-q19', tipo: 'aberta', categoria: 'demonstracao', dificuldade: 2, valor: 1.0, enunciado: String.raw`Num triângulo $ABC$, $D \in AB$ e $E \in AC$ são tais que $\dfrac{AD}{AB} = \dfrac{AE}{AC}$. Prove que $DE \parallel BC$ (recíproca do teorema de Tales), usando apenas a forma direta do teorema.`, solucao: String.raw`Pela paralela a $BC$ passando por $D$; ela corta $AC$ num ponto $E'$ (entre $A$ e $C$). Pela forma direta, $\dfrac{AE'}{AC} = \dfrac{AD}{AB} = \dfrac{AE}{AC}$, então $AE' = AE$. Como $E$ e $E'$ estão no segmento $AC$ à mesma distância de $A$, $E = E'$. Logo $DE$ é a paralela a $BC$ por $D$.`, rubrica: ['0,25: constrói a paralela por D e o ponto E��', '0,25: aplica a forma direta de Tales', '0,25: conclui AE�� = AE', '0,25: usa a unicidade para concluir E = E�� e o paralelismo'] },
   ],
 };
