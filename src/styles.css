@@ -480,3 +480,4 @@ input[type='range'] { accent-color: var(--accent); width: 100%; }
 .ps-q-tag b { color: var(--pen); }
 .ps-q-fonte { font-style: italic; color: var(--muted); font-size: .85rem; }
 @media print { .ps-q-tag { background: none; font-size: 10pt; } .ps-q-num { font-size: 13pt; } }
+.home-head .btn { white-space: normal; text-align: left; max-width: 100%; }

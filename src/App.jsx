@@ -12,21 +12,20 @@ import Progresso from './pages/Progresso.jsx';
 import Login from './pages/Login.jsx';
 import { useAuth, sair } from './lib/firebase.js';
 
+// Só o modo papel (claro).
 function useTheme() {
-  const [t, setT] = useState(() => { try { return localStorage.getItem('pm-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch { return 'light'; } });
-  useEffect(() => { document.documentElement.dataset.theme = t; try { localStorage.setItem('pm-theme', t); } catch {} }, [t]);
-  return [t, () => setT(t === 'dark' ? 'light' : 'dark')];
+  useEffect(() => { document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('pm-theme'); } catch {} }, []);
 }
 
 export default function App() {
   const conta = useAuth();
-  const [theme, toggle] = useTheme();
+  useTheme();
   if (conta.status === 'carregando') return <div className="login-loading">abrindo o caderno…</div>;
   if (conta.status === 'fora') return <Login />;
-  return <Shell user={conta.user} theme={theme} toggle={toggle} />;
+  return <Shell user={conta.user} />;
 }
 
-function Shell({ user, theme, toggle }) {
+function Shell({ user }) {
   const r = useRoute();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [r.join('/')]);
@@ -71,8 +70,7 @@ function Shell({ user, theme, toggle }) {
         </>}
         <div className="side-foot">
           <div className="side-user"><b>{user.displayName || 'Aluno'}</b>{user.email}</div>
-          <button className="btn btn-sm" onClick={sair} style={{ marginRight: 6 }}>Sair</button>
-          <button className="btn btn-sm" onClick={toggle}>{theme === 'dark' ? 'Modo papel' : 'Modo lousa'}</button>
+          <button className="btn btn-sm" onClick={sair}>Sair</button>
         </div>
       </aside>
       <main className="main">
