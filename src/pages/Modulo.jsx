@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Md } from '../components/Md.jsx';
 import { byId } from '../content/index.js';
 import { Section } from '../components/Reading.jsx';
+import { Anotavel, NotasDaSecao } from '../components/Anotacoes.jsx';
 import Ficha from '../components/Ficha.jsx';
 import Question from '../components/Question.jsx';
 import { useStore, getMod, updateMod, addHistory } from '../lib/store.js';
@@ -23,6 +24,9 @@ function useReadProgress(onProgress) {
   return p;
 }
 
+// Tipos de seção em que dá para grifar e prender notas
+const GRIFAVEL = new Set(['texto', 'definicao', 'teorema', 'exemplo', 'dica', 'atencao']);
+
 function Leitura({ d, m, next }) {
   const st = getMod(d.id, m.id);
   const p = useReadProgress((v) => { if (v > (getMod(d.id, m.id).leitura || 0) + 0.05 || v === 1) updateMod(d.id, m.id, (c) => ({ leitura: Math.max(c.leitura || 0, v) })); });
@@ -37,12 +41,17 @@ function Leitura({ d, m, next }) {
           <ul style={{ margin: 0 }}>{m.objetivos.map((o, i) => <li key={i}><Md inline>{o}</Md></li>)}</ul>
         </div>
       )}
-      <article className="reading">
-        {m.secoes.map((s, i) => (
-          <Section key={i} s={s} disc={d.id} quizState={st.quiz?.[i]}
-            onQuiz={(r) => updateMod(d.id, m.id, (c) => ({ quiz: { ...(c.quiz || {}), [i]: r } }))} />
-        ))}
-      </article>
+      <Anotavel k={`${d.id}/${m.id}`}>
+        <article className="reading">
+          {m.secoes.map((s, i) => (
+            <div key={i} data-sec={i} className={GRIFAVEL.has(s.tipo) ? 'grifavel' : undefined}>
+              <Section s={s} disc={d.id} quizState={st.quiz?.[i]}
+                onQuiz={(r) => updateMod(d.id, m.id, (c) => ({ quiz: { ...(c.quiz || {}), [i]: r } }))} />
+              <NotasDaSecao sec={i} />
+            </div>
+          ))}
+        </article>
+      </Anotavel>
       <div className="mt2">
         <h2 className="sec-title" style={{ fontFamily: 'var(--f-display)' }}>Resumo pronto</h2>
         <Ficha mod={m} disc={d} />

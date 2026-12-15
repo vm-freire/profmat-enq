@@ -65,8 +65,8 @@ function Shell({ user }) {
         <a className={'nav-link' + on('cola')} href={href('cola')}>Cola Legal</a>
         <a className={'nav-link' + on('progresso')} href={href('progresso')}>Meu progresso</a>
         {CLAUDE && <>
-          <div className="nav-sec">Correção e dúvidas</div>
-          <a className={'nav-link' + on('claude')} href={href('claude')}>Claude</a>
+          <div className="nav-sec">Tutor do ENQ</div>
+          <a className={'nav-link' + on('claude')} href={href('claude')}>Euclides</a>
         </>}
         <div className="side-foot">
           <div className="side-user"><b>{user.displayName || 'Aluno'}</b>{user.email}</div>

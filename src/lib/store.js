@@ -74,3 +74,10 @@ export function toggleEnqFeito(ed) {
   if (f[ed]) delete f[ed]; else f[ed] = Date.now();
   state.enqFeitos = f; touchDay(); save();
 }
+// Anotações da leitura: grifos (com nota opcional) e caderno de cada módulo
+export const getNotas = (k) => state.anotacoes?.[k] || { grifos: [], caderno: '' };
+export function setNotas(k, fn) {
+  const cur = getNotas(k);
+  state.anotacoes = { ...(state.anotacoes || {}), [k]: { ...cur, ...(typeof fn === 'function' ? fn(cur) : fn) } };
+  save();
+}

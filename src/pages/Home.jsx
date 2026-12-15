@@ -81,7 +81,7 @@ export default function Home() {
         <a className="card shortcut" href={href('listas')}><h3>Gerador de listas</h3><span className="small muted">Escolha tópicos e tipos de questão. Resolva aqui ou imprima com gabarito.</span></a>
         <a className="card shortcut" href={href('enq')}><h3>ENQs anteriores</h3><span className="small muted">Todas as provas oficiais desde 2012, com as correções da banca.</span></a>
         <a className="card shortcut" href={href('cola')}><h3>Cola Legal</h3><span className="small muted">Definições, teoremas e fórmulas de tudo, pronto para imprimir.</span></a>
-        {CLAUDE && <a className="card shortcut" href={href('claude')}><h3>Claude</h3><span className="small muted">Corrige foto de resolução, resumo e tira dúvidas.</span></a>}
+        {CLAUDE && <a className="card shortcut" href={href('claude')}><h3>Euclides</h3><span className="small muted">Seu tutor do ENQ: corrige foto de resolução e resumo, tira dúvidas.</span></a>}
       </div>
     </div>
   );

@@ -499,3 +499,54 @@ input[type='range'] { accent-color: var(--accent); width: 100%; }
   .print-sheet .ps-head { flex-direction: column; align-items: stretch; gap: 10px; }
   .print-sheet .ps-head > div:last-child { text-align: left !important; min-width: 0 !important; }
 }
+
+/* ---------- marca-texto, notas e caderno ---------- */
+:root { --ug-amarelo: #fde68a; --ug-verde: #bbf7d0; --ug-rosa: #fbcfe8; --ug-azul: #bfdbfe; }
+.anot-wrap { position: relative; }
+mark.ug { color: inherit; border-radius: 2px; padding: .05em 0; cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ug-amarelo { background: var(--ug-amarelo); } .ug-verde { background: var(--ug-verde); }
+.ug-rosa { background: var(--ug-rosa); } .ug-azul { background: var(--ug-azul); }
+mark.ug-nota { border-bottom: 2px dotted var(--pen); }
+mark.ug-pisca { outline: 2px solid var(--pen); outline-offset: 2px; transition: outline .2s; }
+.grifavel ::selection { background: color-mix(in srgb, var(--ug-amarelo) 70%, transparent); }
+
+.grifo-tool { position: absolute; z-index: 40; transform: translate(-50%, calc(-100% - 10px)); display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: var(--ink); color: var(--paper); border-radius: var(--radius); box-shadow: 0 6px 18px rgba(0,0,0,.18); white-space: nowrap; }
+.grifo-tool::after { content: ''; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); border: 6px solid transparent; border-bottom: 0; border-top-color: var(--ink); }
+.gt-cor { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.gt-cor.on, .gt-cor:hover { border-color: var(--paper); }
+.gt-sep { width: 1px; height: 18px; background: rgba(255,255,255,.3); }
+.gt-btn { border: 0; background: none; color: var(--paper); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; padding: 3px 6px; border-radius: 3px; }
+.gt-btn:hover { background: rgba(255,255,255,.12); }
+.gt-del { color: #fca5a5; }
+
+.notas-margem { position: absolute; top: 0; left: calc(100% + 24px); width: 220px; height: 100%; pointer-events: none; }
+.notas-margem .nota-card { position: absolute; left: 0; right: 0; pointer-events: auto; }
+.nota-card { border-radius: 3px; padding: 8px 10px 6px; box-shadow: 2px 3px 0 rgba(0,0,0,.08); border: 1px solid rgba(0,0,0,.08); font-size: .88rem; transform: rotate(-.4deg); }
+.nota-top { display: flex; gap: 6px; align-items: flex-start; }
+.nota-q { flex: 1; font-size: .74rem; color: rgba(0,0,0,.55); font-style: italic; line-height: 1.3; overflow: hidden; }
+.nota-x { border: 0; background: none; cursor: pointer; color: rgba(0,0,0,.45); font-size: .75rem; padding: 0 2px; }
+.nota-x:hover { color: var(--pen); }
+.nota-card textarea { width: 100%; border: 0; background: transparent; resize: none; font-family: var(--f-hand, inherit); font-size: 1.12rem; line-height: 1.25; color: #1f2937; outline: none; padding: 2px 0 0; min-height: 44px; overflow: hidden; }
+.notas-inline { display: grid; gap: 8px; margin: -12px 0 24px; padding-left: 14px; border-left: 2px dashed var(--line-2); }
+
+.caderno-fab { position: fixed; right: 20px; bottom: 20px; z-index: 45; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--ink); background: var(--card); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 3px 3px 0 var(--hl); }
+.caderno-fab:hover { box-shadow: 4px 4px 0 var(--hl); transform: translate(-1px, -1px); }
+.caderno-n { background: var(--pen); color: #fff; border-radius: 999px; font-size: .72rem; padding: 1px 7px; }
+.caderno { position: fixed; right: 20px; bottom: 20px; z-index: 45; width: min(360px, calc(100vw - 32px)); height: min(460px, calc(100vh - 120px)); display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--line), 0 10px 30px rgba(0,0,0,.08); }
+.caderno-head { display: flex; align-items: center; gap: 8px; padding: 10px; border-bottom: 1px solid var(--line); }
+.caderno-head .seg { flex: 1; display: flex; }
+.caderno-head .seg button { flex: 1; padding: 6px 8px; font-size: .82rem; }
+.caderno-txt { flex: 1; border: 0; resize: none; padding: 12px 14px; font: inherit; font-size: .95rem; line-height: 24px; color: var(--ink); outline: none;
+  background: linear-gradient(transparent 23px, var(--grid) 23px) 0 11px / 100% 24px, var(--card); }
+.caderno-lista { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.caderno-item { display: flex; gap: 10px; text-align: left; border: 0; background: none; padding: 8px; border-radius: var(--radius); cursor: pointer; font: inherit; color: var(--ink); }
+.caderno-item:hover { background: var(--card-2); }
+.caderno-cor { width: 6px; flex: none; border-radius: 3px; align-self: stretch; }
+.caderno-trecho { display: block; font-size: .86rem; color: var(--ink-2); }
+.caderno-nota { display: block; font-family: var(--f-hand, inherit); font-size: 1.05rem; color: var(--ink); margin-top: 2px; }
+.caderno-foot { padding: 6px 12px 8px; border-top: 1px solid var(--line); }
+@media (max-width: 600px) {
+  .caderno-fab { right: 12px; bottom: 12px; padding: 9px 14px; }
+  .caderno { right: 0; left: 0; bottom: 0; width: 100%; height: 62vh; border-radius: var(--radius) var(--radius) 0 0; }
+}
+@media print { mark.ug { background: none; text-decoration: underline; } }

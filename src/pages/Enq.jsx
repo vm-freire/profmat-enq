@@ -44,7 +44,7 @@ function MontarProva() {
     <div>
       <div className="card pad no-print">
         <h2>Treino no estilo do ENQ</h2>
-        <p className="muted small">Depois de fazer as provas oficiais, use este treino: questões <b>inéditas</b>, só discursivas, no formato do ENQ atual (8 questões). A folha sai <b>sem respostas</b> e as correções ficam numa aba separada, para abrir só depois de resolver{CLAUDE ? ' (ou mandar a foto da sua resolução para o Claude corrigir)' : ''}.</p>
+        <p className="muted small">Depois de fazer as provas oficiais, use este treino: questões <b>inéditas</b>, só discursivas, no formato do ENQ atual (8 questões). A folha sai <b>sem respostas</b> e as correções ficam numa aba separada, para abrir só depois de resolver{CLAUDE ? ' (ou mandar a foto da sua resolução para o Euclides corrigir)' : ''}.</p>
         <div className="row mt" style={{ gap: 8 }}>
           {DISCIPLINAS.map((d) => (
             <label key={d.id} className={'check' + (cfg.discs.includes(d.id) ? ' on' : '')}>
