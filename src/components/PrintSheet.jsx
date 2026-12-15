@@ -2,11 +2,14 @@ import React from 'react';
 import { Md } from './Md.jsx';
 import { LETRAS } from '../lib/bank.js';
 import { byId } from '../content/index.js';
+import { auth } from '../lib/firebase.js';
 
 const fmt = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
 
 // Folha para imprimir (ou salvar em PDF pelo navegador)
 export default function PrintSheet({ title, subtitle, questions, gabarito = true, espaco = true, codigo, showAnswersInline = false, eyebrow = 'PROFMAT · ENQ · lista de exercícios', semCabecalhoAluno = false }) {
+  const u = auth.currentUser;
+  const aluno = u?.displayName || u?.email || '';
   const total = questions.reduce((a, q) => a + (q.valor || 1), 0);
   return (
     <div className="print-sheet card pad">
@@ -17,8 +20,10 @@ export default function PrintSheet({ title, subtitle, questions, gabarito = true
           {subtitle && <div className="small muted">{subtitle}</div>}
         </div>
         <div className="small" style={{ textAlign: 'right', minWidth: 220 }}>
-          {!semCabecalhoAluno && <><div>Nome: ________________________</div>
-          <div>Data: ____/____/______</div></>}
+          {!semCabecalhoAluno && <>
+            {aluno && <div><span className="muted">Aluno:</span> <b>{aluno}</b></div>}
+            <div><span className="muted">Data:</span> {new Date().toLocaleDateString('pt-BR')}</div>
+          </>}
           <div className="muted tiny">{questions.length} questões · {fmt(total)} pts{codigo ? ` · código ${codigo}` : ''}</div>
         </div>
       </div>
