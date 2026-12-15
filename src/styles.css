@@ -657,3 +657,6 @@ mark.ug, mark.ug.ug-amarelo, mark.ug.ug-verde, mark.ug.ug-rosa, mark.ug.ug-azul 
   .meta-balao::before { left: 50%; top: -14px; bottom: auto; transform: translateX(-50%); border: 12px solid transparent; border-bottom-color: var(--ink); border-top: 0; }
   .meta-balao::after { left: 50%; top: -10px; bottom: auto; transform: translateX(-50%); border: 10px solid transparent; border-bottom-color: var(--paper); border-top: 0; }
 }
+
+.btn-ghost { background: none; border-color: transparent; color: var(--muted); box-shadow: none; }
+.btn-ghost:hover { color: var(--bad); border-color: var(--line); background: none; }

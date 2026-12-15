@@ -6,6 +6,7 @@ import { Anotavel, NotasDaSecao } from '../components/Anotacoes.jsx';
 import Ficha from '../components/Ficha.jsx';
 import Question from '../components/Question.jsx';
 import { useStore, getMod, updateMod, addHistory } from '../lib/store.js';
+import { zerar } from './Trilha.jsx';
 import { buildSet } from '../lib/bank.js';
 import { randomSeed } from '../lib/rng.js';
 import { href, go } from '../lib/router.js';
@@ -135,7 +136,10 @@ export default function Modulo({ discId, modId, tab = 'leitura' }) {
   return (
     <div className="page fade-in disc-scope" style={{ '--accent': d.cor, '--accent-2': d.cor2 }}>
       <div className="page-narrow mod-head">
-        <a className="back" href={href('trilha/' + d.id)}>← {d.nome}</a>
+        <div className="row between" style={{ alignItems: 'center' }}>
+          <a className="back" href={href('trilha/' + d.id)}>← {d.nome}</a>
+          {(st.leitura || Object.keys(st.quiz || {}).length || (st.rodadas || []).length) ? <button className="btn btn-sm btn-ghost" onClick={() => zerar(d, [m], 'este módulo')}>Zerar este módulo</button> : null}
+        </div>
         <div className="sheet-head mt" style={{ marginBottom: 0, paddingBottom: 8 }}>
           <div className="eyebrow" style={{ fontFamily: 'var(--f-mono)' }}>{d.codigo} · módulo {idx + 1} · nível {m.nivel}</div>
           <h1><span className="hl">{m.titulo}</span></h1>

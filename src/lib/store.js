@@ -151,3 +151,11 @@ export function contarQuestaoCron(qid) {
   cont[t.id] = [...lista, qid].slice(-40);
   state.cronograma = { ...state.cronograma, contagem: cont }; save();
 }
+
+// Zera o progresso de módulos (leitura, quizzes, rodadas, resumo e questões vistas). Grifos, notas e caderno de erros ficam.
+export function zerarModulos(chaves, qidDoModulo) {
+  const mods = { ...state.modulos }, res = { ...(state.resumos || {}) };
+  chaves.forEach((k) => { delete mods[k]; delete res[k]; });
+  const vistos = Object.fromEntries(Object.entries(state.vistos || {}).filter(([id]) => !qidDoModulo(id)));
+  state.modulos = mods; state.resumos = res; state.vistos = vistos; save();
+}

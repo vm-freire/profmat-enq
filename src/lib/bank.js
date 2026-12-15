@@ -95,3 +95,11 @@ export function questaoPorId(id) {
   if (i > 0) { const g = generatorList().find((x) => x.id === id.slice(0, i)); if (g) return instantiate(g, id.slice(i + 1)); }
   return null;
 }
+
+// Ids das questões de um conjunto de módulos (fixas e geradas), para zerar o progresso
+export function qidDosModulos(chaves) {
+  const set = new Set(chaves);
+  const fixas = new Set(staticQuestions().filter((q) => set.has(`${q.disciplina}/${q.modulo}`)).map((q) => q.id));
+  const gens = generatorList().filter((g) => set.has(`${g.disciplina}/${g.modulo}`)).map((g) => g.id + '~');
+  return (id) => fixas.has(id) || gens.some((p) => String(id).startsWith(p));
+}

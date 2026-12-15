@@ -1,9 +1,16 @@
 import React from 'react';
 import { Md } from '../components/Md.jsx';
 import { byId } from '../content/index.js';
-import { useStore, modProgress } from '../lib/store.js';
+import { useStore, modProgress, zerarModulos } from '../lib/store.js';
+import { qidDosModulos } from '../lib/bank.js';
 import { discProgress } from '../lib/store.js';
 import { href } from '../lib/router.js';
+
+export function zerar(d, mods, nome) {
+  if (!confirm(`Zerar o progresso de ${nome}? A porcentagem volta a 0% (leitura, exercícios e questões). Seus grifos, notas e o caderno de erros continuam.`)) return;
+  const chaves = mods.map((m) => `${d.id}/${m.id}`);
+  zerarModulos(chaves, qidDosModulos(chaves));
+}
 
 const NIVEIS = { 1: 'Fundamentos', 2: 'Construindo a base', 3: 'Técnicas centrais', 4: 'Aprofundamento', 5: 'Nível ENQ' };
 
@@ -27,6 +34,7 @@ export default function Trilha({ discId }) {
           <span className="spacer" />
           <a className="btn" href={href('cola/' + d.id)}>Cola Legal da disciplina</a>
           <a className="btn" href={href('listas?d=' + d.id)}>Gerar lista</a>
+          {p > 0 && <button className="btn btn-ghost" onClick={() => zerar(d, d.modulos, 'toda a trilha de ' + d.nome)}>Zerar trilha</button>}
         </div>
       </section>
 
@@ -53,7 +61,7 @@ export default function Trilha({ discId }) {
                       <a className="btn btn-sm btn-primary" href={href(`modulo/${d.id}/${m.id}`)}>{mp > 0 ? 'Continuar' : 'Começar'}</a>
                       <a className="btn btn-sm" href={href(`modulo/${d.id}/${m.id}/questoes`)}>Praticar</a>
                       <a className="btn btn-sm" href={href(`modulo/${d.id}/${m.id}/ficha`)}>Resumo pronto</a>
-                      <span className="spacer" /><span className="tiny muted">{Math.round(mp * 100)}%</span>
+                      <span className="spacer" />{mp > 0 && <button className="btn btn-sm btn-ghost" onClick={() => zerar(d, [m], 'o módulo “' + m.titulo + '”')} title="Zerar o progresso deste módulo">Zerar</button>}<span className="tiny muted">{Math.round(mp * 100)}%</span>
                     </div>
                   </div>
                 </div>
