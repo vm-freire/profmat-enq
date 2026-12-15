@@ -71,6 +71,7 @@ export default function PrintSheet({ title, subtitle, questions, gabarito = true
           ))}
         </div>
       )}
+      <div className="ps-credit print-only">ProfMat ENQ · caderno de estudos · © {new Date().getFullYear()} Vitor Malicki Freire</div>
     </div>
   );
 }

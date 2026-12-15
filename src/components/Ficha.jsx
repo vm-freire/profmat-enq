@@ -15,7 +15,7 @@ export default function Ficha({ mod, disc, numero, compact }) {
         {f.definicoes?.length > 0 && <>
           <div className="ficha-sec">Definições</div>
           {f.definicoes.map((x, i) => (
-            <div key={i} className="ficha-item"><span className="fi-name">{x.nome}.</span> <Md inline>{x.md}</Md></div>
+            <div key={i} className="ficha-item"><span className="fi-name"><Md inline>{x.nome}</Md>.</span> <Md inline>{x.md}</Md></div>
           ))}
         </>}
         {f.resultados?.length > 0 && <>
@@ -23,7 +23,7 @@ export default function Ficha({ mod, disc, numero, compact }) {
           {f.resultados.map((x, i) => (
             <div key={i} className="ficha-item">
               <span className={'fi-tipo ' + x.tipo}>{x.tipo}</span>
-              {x.nome && <span className="fi-name">{x.nome}. </span>}
+              {x.nome && <span className="fi-name"><Md inline>{x.nome}</Md>. </span>}
               <Md inline>{x.md}</Md>
             </div>
           ))}

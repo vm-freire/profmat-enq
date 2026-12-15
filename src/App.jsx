@@ -9,6 +9,8 @@ import Listas from './pages/Listas.jsx';
 import Enq from './pages/Enq.jsx';
 import Cola from './pages/Cola.jsx';
 import Progresso from './pages/Progresso.jsx';
+import Login from './pages/Login.jsx';
+import { useAuth, sair } from './lib/firebase.js';
 
 function useTheme() {
   const [t, setT] = useState(() => { try { return localStorage.getItem('pm-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch { return 'light'; } });
@@ -17,8 +19,15 @@ function useTheme() {
 }
 
 export default function App() {
-  const r = useRoute();
+  const conta = useAuth();
   const [theme, toggle] = useTheme();
+  if (conta.status === 'carregando') return <div className="login-loading">abrindo o caderno…</div>;
+  if (conta.status === 'fora') return <Login />;
+  return <Shell user={conta.user} theme={theme} toggle={toggle} />;
+}
+
+function Shell({ user, theme, toggle }) {
+  const r = useRoute();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [r.join('/')]);
   const page = r[0] || '';
@@ -61,10 +70,18 @@ export default function App() {
           <a className={'nav-link' + on('claude')} href={href('claude')}>Claude</a>
         </>}
         <div className="side-foot">
+          <div className="side-user"><b>{user.displayName || 'Aluno'}</b>{user.email}</div>
+          <button className="btn btn-sm" onClick={sair} style={{ marginRight: 6 }}>Sair</button>
           <button className="btn btn-sm" onClick={toggle}>{theme === 'dark' ? 'Modo papel' : 'Modo lousa'}</button>
         </div>
       </aside>
-      <main className="main">{view}</main>
+      <main className="main">
+        {view}
+        <footer className="site-foot no-print">
+          <p><b>© {new Date().getFullYear()} Vitor Malicki Freire.</b> Feito por Vitor Malicki Freire. Todos os direitos reservados.</p>
+          <p>Material de estudo independente para o Exame Nacional de Qualificação do PROFMAT. Não é um site oficial e não tem vínculo com a SBM nem com o PROFMAT. As questões são inéditas, escritas no estilo do ENQ, e não são cópias de provas oficiais. Achou um erro? Avise o autor.</p>
+        </footer>
+      </main>
     </div>
   );
 }

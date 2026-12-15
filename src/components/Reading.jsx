@@ -61,11 +61,11 @@ const LABEL = { definicao: 'Definição', teorema: 'Teorema', exemplo: 'Exemplo'
 export function Section({ s, disc, quizState, onQuiz }) {
   switch (s.tipo) {
     case 'texto':
-      return <div className="sec">{s.titulo && <h2 className="sec-title"><span>{s.titulo}</span></h2>}<Md>{s.md}</Md></div>;
+      return <div className="sec">{s.titulo && <h2 className="sec-title"><span><Md inline>{s.titulo}</Md></span></h2>}<Md>{s.md}</Md></div>;
     case 'definicao': case 'teorema': case 'exemplo': case 'dica': case 'atencao':
       return (
         <div className={'sec box box-' + s.tipo}>
-          <div className="box-label">{LABEL[s.tipo]}{s.titulo && <b> ({s.titulo})</b>}</div>
+          <div className="box-label">{LABEL[s.tipo]}{s.titulo && <b> (<Md inline>{s.titulo}</Md>)</b>}</div>
           <Md>{s.md}</Md>
           {s.prova && <Reveal label="Ver demonstração"><Md>{s.prova}</Md></Reveal>}
           {s.solucao && <Reveal label="Ver solução passo a passo"><Md>{s.solucao}</Md></Reveal>}

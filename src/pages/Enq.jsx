@@ -1,23 +1,24 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { DISCIPLINAS, byId } from '../content/index.js';
-import { enqQuestions, staticQuestions, DIFS, TIPOS } from '../lib/bank.js';
+import { enqQuestions } from '../lib/bank.js';
 import { makeRng, randomSeed } from '../lib/rng.js';
 import { href } from '../lib/router.js';
 import { Md } from '../components/Md.jsx';
-import Question from '../components/Question.jsx';
 import PrintSheet from '../components/PrintSheet.jsx';
 import { CLAUDE } from '../lib/features.js';
+import { ENQ_OFICIAIS, PAGINA_OFICIAL } from '../content/enq-oficiais.js';
+import { useStore, toggleEnqFeito } from '../lib/store.js';
 
 const toggleIn = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
 // Monta uma prova no estilo do ENQ para imprimir: folha de questões (sem respostas) + aba de correções.
 function MontarProva() {
-  const [cfg, setCfg] = useState({ discs: DISCIPLINAS.map((d) => d.id), obj: 10, disc: 4, seed: randomSeed(), titulo: '' });
+  const [cfg, setCfg] = useState({ discs: DISCIPLINAS.map((d) => d.id), obj: 0, disc: 8, seed: randomSeed(), titulo: '' });
   const [prova, setProva] = useState(null);
   const [aba, setAba] = useState('questoes');
   const [espaco, setEspaco] = useState(true);
 
-  const pool = enqQuestions().filter((q) => cfg.discs.includes(q.disciplina));
+  const pool = enqQuestions().filter((q) => cfg.discs.includes(q.disciplina) && q.tipo === 'aberta');
   const nObjPool = pool.filter((q) => q.tipo !== 'aberta').length, nDiscPool = pool.filter((q) => q.tipo === 'aberta').length;
 
   const gerar = (seed = cfg.seed) => {
@@ -37,13 +38,13 @@ function MontarProva() {
   const novaProva = () => { const s = randomSeed(); setCfg({ ...cfg, seed: s }); gerar(s); };
 
   const nomes = cfg.discs.length === DISCIPLINAS.length ? 'todas as disciplinas' : cfg.discs.map((id) => byId[id].nome).join(', ');
-  const titulo = cfg.titulo.trim() || 'Prova no estilo do ENQ';
+  const titulo = cfg.titulo.trim() || 'Treino no estilo do ENQ';
 
   return (
     <div>
       <div className="card pad no-print">
-        <h2>Montar prova para imprimir</h2>
-        <p className="muted small">Escolha uma disciplina para treinar focado ou várias para misturar. As questões são sorteadas do banco e a folha sai <b>sem respostas</b>. As correções ficam numa aba separada, para você abrir só depois de resolver{CLAUDE ? ' (ou mandar a foto da sua resolução para o Claude corrigir)' : ''}.</p>
+        <h2>Treino no estilo do ENQ</h2>
+        <p className="muted small">Depois de fazer as provas oficiais, use este treino: questões <b>inéditas</b>, só discursivas, no formato do ENQ atual (8 questões). A folha sai <b>sem respostas</b> e as correções ficam numa aba separada, para abrir só depois de resolver{CLAUDE ? ' (ou mandar a foto da sua resolução para o Claude corrigir)' : ''}.</p>
         <div className="row mt" style={{ gap: 8 }}>
           {DISCIPLINAS.map((d) => (
             <label key={d.id} className={'check' + (cfg.discs.includes(d.id) ? ' on' : '')}>
@@ -52,13 +53,12 @@ function MontarProva() {
           ))}
         </div>
         <div className="row mt" style={{ gap: 16, alignItems: 'flex-end' }}>
-          <label className="field">Objetivas<input className="input" type="number" min={0} max={nObjPool} value={cfg.obj} onChange={(e) => setCfg({ ...cfg, obj: Math.max(0, +e.target.value) })} style={{ width: 100 }} /></label>
           <label className="field">Discursivas<input className="input" type="number" min={0} max={nDiscPool} value={cfg.disc} onChange={(e) => setCfg({ ...cfg, disc: Math.max(0, +e.target.value) })} style={{ width: 100 }} /></label>
-          <label className="field" style={{ flex: 1, minWidth: 200 }}>Título da folha<input className="input" value={cfg.titulo} placeholder="Prova no estilo do ENQ" onChange={(e) => setCfg({ ...cfg, titulo: e.target.value })} /></label>
+          <label className="field" style={{ flex: 1, minWidth: 200 }}>Título da folha<input className="input" value={cfg.titulo} placeholder="Treino no estilo do ENQ" onChange={(e) => setCfg({ ...cfg, titulo: e.target.value })} /></label>
           <label className="field">Código<div className="row" style={{ gap: 6 }}><input className="input" value={cfg.seed} onChange={(e) => setCfg({ ...cfg, seed: e.target.value.toUpperCase() })} style={{ width: 110, fontFamily: 'var(--f-mono)' }} /><button className="btn btn-sm" onClick={() => setCfg({ ...cfg, seed: randomSeed() })}>sortear</button></div></label>
           <button className="btn btn-primary btn-lg" disabled={!cfg.discs.length || (!cfg.obj && !cfg.disc)} onClick={() => gerar()}>Gerar prova</button>
         </div>
-        <div className="tiny muted mt">Disponível no banco com essa seleção: {nObjPool} objetivas e {nDiscPool} discursivas. O mesmo código gera a mesma prova, então dá para a turma toda imprimir igual.</div>
+        <div className="tiny muted mt">Disponível no banco com essa seleção: {nDiscPool} questões discursivas. O mesmo código gera a mesma prova, então dá para a turma toda imprimir igual.</div>
       </div>
 
       {prova && (
@@ -74,77 +74,64 @@ function MontarProva() {
             <button className="btn btn-primary" onClick={() => window.print()}>{aba === 'questoes' ? 'Imprimir questões' : 'Imprimir correções'}</button>
           </div>
           {aba === 'questoes'
-            ? <PrintSheet eyebrow="PROFMAT · ENQ · prova" title={titulo} subtitle={`${prova.nObj} objetivas e ${prova.nDis} discursivas · ${nomes}`} questions={prova.questoes} gabarito={false} espaco={espaco} codigo={prova.seed} />
-            : <PrintSheet eyebrow="PROFMAT · ENQ · correções" title={'Correções · ' + titulo} subtitle="Gabarito das objetivas, resoluções comentadas e critérios de correção das discursivas." questions={prova.questoes} gabarito={false} espaco={false} showAnswersInline codigo={prova.seed} semCabecalhoAluno />}
+            ? <PrintSheet eyebrow="PROFMAT · treino estilo ENQ" title={titulo} subtitle={`${prova.nDis} questões discursivas · ${nomes}`} questions={prova.questoes} gabarito={false} espaco={espaco} codigo={prova.seed} />
+            : <PrintSheet eyebrow="PROFMAT · treino estilo ENQ · correções" title={'Correções · ' + titulo} subtitle="Resoluções comentadas e critérios de correção." questions={prova.questoes} gabarito={false} espaco={false} showAnswersInline codigo={prova.seed} semCabecalhoAluno />}
         </div>
       )}
     </div>
   );
 }
 
-function Banco() {
-  const all = staticQuestions();
-  const [f, setF] = useState({ disc: 'todas', mod: 'todos', tipo: 'todos', dif: 'todas', origem: 'enq', busca: '' });
-  const [resp, setResp] = useState(false);
-  const [print, setPrint] = useState(false);
-  const d = f.disc !== 'todas' ? byId[f.disc] : null;
-  const list = useMemo(() => all.filter((q) =>
-    (f.origem === 'todas' || q.origem === f.origem) && (f.disc === 'todas' || q.disciplina === f.disc) && (f.mod === 'todos' || q.modulo === f.mod)
-    && (f.tipo === 'todos' || q.tipo === f.tipo) && (f.dif === 'todas' || q.dificuldade === +f.dif)
-    && (!f.busca || (q.enunciado + ' ' + (q.moduloTitulo || '')).toLowerCase().includes(f.busca.toLowerCase()))), [f]);
-  const [lim, setLim] = useState(30);
-  useEffect(() => setLim(30), [f]);
+function Oficiais() {
+  const st = useStore();
+  const feitos = st.enqFeitos || {};
+  const n = Object.keys(feitos).length;
+  const anos = [...new Set(ENQ_OFICIAIS.map((p) => p.ed.slice(0, 4)))];
   return (
     <div>
-      <div className="card pad no-print">
-        <div className="row" style={{ gap: 12, alignItems: 'flex-end' }}>
-          <label className="field">Origem<select className="input" value={f.origem} onChange={(e) => setF({ ...f, origem: e.target.value })}>
-            <option value="enq">Estilo ENQ</option><option value="modulo">Banco dos módulos</option><option value="todas">Todas</option></select></label>
-          <label className="field">Disciplina<select className="input" value={f.disc} onChange={(e) => setF({ ...f, disc: e.target.value, mod: 'todos' })}>
-            <option value="todas">Todas</option>{DISCIPLINAS.map((x) => <option key={x.id} value={x.id}>{x.nome}</option>)}</select></label>
-          <label className="field">Tópico<select className="input" value={f.mod} disabled={!d} onChange={(e) => setF({ ...f, mod: e.target.value })}>
-            <option value="todos">Todos</option>{d && d.modulos.map((m) => <option key={m.id} value={m.id}>{m.titulo}</option>)}</select></label>
-          <label className="field">Tipo<select className="input" value={f.tipo} onChange={(e) => setF({ ...f, tipo: e.target.value })}>
-            <option value="todos">Todos</option>{Object.entries(TIPOS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
-          <label className="field">Dificuldade<select className="input" value={f.dif} onChange={(e) => setF({ ...f, dif: e.target.value })}>
-            <option value="todas">Todas</option>{Object.entries(DIFS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
-          <label className="field" style={{ flex: 1, minWidth: 180 }}>Buscar<input className="input" value={f.busca} placeholder="ex.: congruência, Pitágoras…" onChange={(e) => setF({ ...f, busca: e.target.value })} /></label>
-        </div>
-        <div className="row mt">
-          <b>{list.length} questões</b>
-          <span className="spacer" />
-          <div className="seg">
-            <button className={!resp ? 'on' : ''} onClick={() => setResp(false)}>Sem respostas</button>
-            <button className={resp ? 'on' : ''} onClick={() => setResp(true)}>Com respostas</button>
+      <div className="card pad">
+        <h2 style={{ marginTop: 0 }}>Provas oficiais do ENQ</h2>
+        <p className="small" style={{ marginBottom: 6 }}>Todas as edições publicadas pela SBM, de 2012 até a mais recente. Cada PDF oficial traz <b>as questões da prova seguidas da solução e da pauta de correção</b> (como os pontos são distribuídos), do jeito que a banca corrige.</p>
+        <p className="small muted" style={{ margin: 0 }}>Como estudar: abra a prova, resolva cada questão no papel sem olhar a solução logo abaixo e só depois confira com a pauta. Marque as edições que você já fez; isso fica salvo na sua conta. As provas recentes são só discursivas; as mais antigas também tinham questões objetivas.</p>
+        <div className="row mt small"><b>{n} de {ENQ_OFICIAIS.length} edições feitas</b><span className="spacer" /><a href={PAGINA_OFICIAL} target="_blank" rel="noopener noreferrer">Página oficial do ENQ na SBM ↗</a></div>
+      </div>
+      {anos.map((ano) => (
+        <div key={ano} className="mt">
+          <div className="eyebrow mb">{ano}</div>
+          <div className="enq-ofi">
+            {ENQ_OFICIAIS.filter((p) => p.ed.startsWith(ano)).map((p) => (
+              <div key={p.ed} className={'card enq-ed' + (feitos[p.ed] ? ' feito' : '')}>
+                <div className="row between" style={{ alignItems: 'center' }}>
+                  <h3 style={{ margin: 0 }}>ENQ {p.ed}</h3>
+                  <label className="check small"><input type="checkbox" checked={!!feitos[p.ed]} onChange={() => toggleEnqFeito(p.ed)} /> já fiz</label>
+                </div>
+                <div className="row mt" style={{ gap: 8 }}>
+                  {p.prova && <a className="btn btn-sm" href={p.prova} target="_blank" rel="noopener noreferrer">Só a prova (PDF)</a>}
+                  <a className="btn btn-sm btn-primary" href={p.correcao} target="_blank" rel="noopener noreferrer">{p.prova ? 'Correções oficiais (PDF)' : 'Prova e correções oficiais (PDF)'}</a>
+                </div>
+              </div>
+            ))}
           </div>
-          <button className={'btn ' + (print ? 'btn-dark' : '')} onClick={() => setPrint(!print)}>{print ? 'Fechar folha' : 'Versão para imprimir'}</button>
-          {print && <button className="btn btn-primary" onClick={() => window.print()}>Imprimir ou salvar PDF</button>}
         </div>
-      </div>
-      <div className="mt">
-        {print ? <PrintSheet title={'Banco de questões' + (d ? ' · ' + d.nome : '')} questions={list} showAnswersInline={resp} gabarito={false} espaco={!resp} />
-          : <div className="grid">
-            {list.slice(0, lim).map((q, i) => <Question key={q.id + resp} q={q} index={i} mode={resp ? 'review' : 'online'} />)}
-            {list.length > lim && <button className="btn" onClick={() => setLim(lim + 30)}>Mostrar mais ({list.length - lim} restantes)</button>}
-            {!list.length && <div className="empty">Nenhuma questão com esses filtros.</div>}
-          </div>}
-      </div>
+      ))}
+      <p className="tiny muted mt2">As provas, soluções e pautas pertencem à SBM/PROFMAT e abrem direto no site oficial. Este caderno só organiza os links.</p>
     </div>
   );
 }
 
-export default function Enq({ tab = 'simulado' }) {
+export default function Enq({ tab = 'oficiais' }) {
+  const treino = tab === 'treino' || tab === 'simulado';
   return (
     <div className="page fade-in">
       <div className="no-print">
         <div className="sheet-head"><h1><span className="hl">ENQs anteriores</span></h1>
-        <p>Provas para imprimir e banco com questões <b>inéditas no estilo do ENQ</b> (mesmo formato, temas e nível), organizadas por disciplina e tópico. Para resolver online, use o Gerador de listas.</p></div>
+        <p>As provas oficiais de todas as edições do ENQ, com as correções da banca, para abrir e imprimir.</p></div>
         <div className="seg mb">
-          <a href={href('enq/simulado')}><button className={tab !== 'banco' ? 'on' : ''}>Prova para imprimir</button></a>
-          <a href={href('enq/banco')}><button className={tab === 'banco' ? 'on' : ''}>Banco de questões</button></a>
+          <a href={href('enq')}><button className={!treino ? 'on' : ''}>Provas oficiais</button></a>
+          <a href={href('enq/treino')}><button className={treino ? 'on' : ''}>Treino no estilo do ENQ</button></a>
         </div>
       </div>
-      {tab === 'banco' ? <Banco /> : <MontarProva />}
+      {treino ? <MontarProva /> : <Oficiais />}
     </div>
   );
 }

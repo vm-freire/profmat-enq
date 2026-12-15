@@ -1,11 +1,24 @@
 // Progresso do aluno (localStorage) com assinatura reativa simples.
 import { useEffect, useState } from 'react';
-const KEY = 'profmat-enq:v1';
+const BASE_KEY = 'profmat-enq:v1';
+let KEY = BASE_KEY;
 const empty = () => ({ modulos: {}, vistos: {}, historico: [], dias: [], resumos: {} });
 let state;
 try { state = { ...empty(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { state = empty(); }
 const subs = new Set();
+const saveHooks = new Set();
 function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+  subs.forEach((f) => f(state));
+  saveHooks.forEach((f) => f(state));
+}
+// Sincronização com a conta: cada usuário tem sua própria trilha.
+export const onSave = (f) => { saveHooks.add(f); return () => saveHooks.delete(f); };
+export const hasProgress = (st = state) => Object.keys(st.modulos || {}).length + Object.keys(st.vistos || {}).length + (st.historico || []).length > 0;
+export function readLocal(uid) { try { const t = localStorage.getItem(uid ? BASE_KEY + ':' + uid : BASE_KEY); return t ? { ...empty(), ...JSON.parse(t) } : null; } catch { return null; } }
+export function setAccountState(uid, data) {
+  KEY = uid ? BASE_KEY + ':' + uid : BASE_KEY;
+  state = { ...empty(), ...(data || {}) };
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
   subs.forEach((f) => f(state));
 }
@@ -54,4 +67,10 @@ export function importJson(txt) { state = { ...empty(), ...JSON.parse(txt) }; sa
 export function discProgress(d) {
   if (!d.modulos.length) return 0;
   return d.modulos.reduce((a, m) => a + modProgress(d.id, m), 0) / d.modulos.length;
+}
+// Provas oficiais do ENQ que o aluno já resolveu
+export function toggleEnqFeito(ed) {
+  const f = { ...(state.enqFeitos || {}) };
+  if (f[ed]) delete f[ed]; else f[ed] = Date.now();
+  state.enqFeitos = f; touchDay(); save();
 }

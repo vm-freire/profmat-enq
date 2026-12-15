@@ -38,14 +38,14 @@ export default function Home() {
           <p>Aritmética, Matemática Discreta, Geometria e Funções, do básico ao nível da prova. Leia, mexa nos exemplos, responda e imprima o que quiser levar para o papel.</p>
           <div className="row">
             {sugestao && <a className="btn btn-primary btn-lg" href={href(`modulo/${sugestao.d.id}/${sugestao.m.id}`)}>Continuar: {sugestao.m.titulo}</a>}
-            <a className="btn btn-lg" href={href('enq/simulado')}>Montar uma prova</a>
+            <a className="btn btn-lg" href={href('enq')}>Provas oficiais do ENQ</a>
           </div>
         </div>
         {qd && (
           <div className="board">
             <small>questão do dia · {byId[qd.disciplina]?.nome}</small>
             <Md>{qd.enunciado}</Md>
-            <div className="board-foot">Resposta e resolução no <a href={href('enq/banco')} style={{ color: '#f5d36b' }}>banco de questões</a>.</div>
+            <div className="board-foot">Resolva no papel e confira no <a href={href('listas')} style={{ color: '#f5d36b' }}>Gerador de listas</a>.</div>
           </div>
         )}
       </div>
@@ -79,7 +79,7 @@ export default function Home() {
       <h2 className="mt2">Para praticar</h2>
       <div className="grid g3">
         <a className="card shortcut" href={href('listas')}><h3>Gerador de listas</h3><span className="small muted">Escolha tópicos e tipos de questão. Resolva aqui ou imprima com gabarito.</span></a>
-        <a className="card shortcut" href={href('enq/banco')}><h3>Banco estilo ENQ</h3><span className="small muted">Todas as questões, por disciplina e tópico, com ou sem respostas.</span></a>
+        <a className="card shortcut" href={href('enq')}><h3>ENQs anteriores</h3><span className="small muted">Todas as provas oficiais desde 2012, com as correções da banca.</span></a>
         <a className="card shortcut" href={href('cola')}><h3>Cola Legal</h3><span className="small muted">Definições, teoremas e fórmulas de tudo, pronto para imprimir.</span></a>
         {CLAUDE && <a className="card shortcut" href={href('claude')}><h3>Claude</h3><span className="small muted">Corrige foto de resolução, resumo e tira dúvidas.</span></a>}
       </div>

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Md } from '../components/Md.jsx';
 import { byId } from '../content/index.js';
 import { Section } from '../components/Reading.jsx';
 import Ficha from '../components/Ficha.jsx';
@@ -33,7 +34,7 @@ function Leitura({ d, m, next }) {
       {m.objetivos?.length > 0 && (
         <div className="box mb">
           <div className="box-label">Neste módulo você vai</div>
-          <ul style={{ margin: 0 }}>{m.objetivos.map((o, i) => <li key={i}>{o}</li>)}</ul>
+          <ul style={{ margin: 0 }}>{m.objetivos.map((o, i) => <li key={i}><Md inline>{o}</Md></li>)}</ul>
         </div>
       )}
       <article className="reading">
@@ -129,7 +130,7 @@ export default function Modulo({ discId, modId, tab = 'leitura' }) {
         <div className="sheet-head mt" style={{ marginBottom: 0, paddingBottom: 8 }}>
           <div className="eyebrow" style={{ fontFamily: 'var(--f-mono)' }}>{d.codigo} · módulo {idx + 1} · nível {m.nivel}</div>
           <h1><span className="hl">{m.titulo}</span></h1>
-          <p>{m.resumo}</p>
+          <p><Md inline>{m.resumo}</Md></p>
         </div>
         <div className="stepper">
           {steps.map((s, i) => (

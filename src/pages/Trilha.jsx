@@ -1,4 +1,5 @@
 import React from 'react';
+import { Md } from '../components/Md.jsx';
 import { byId } from '../content/index.js';
 import { useStore, modProgress } from '../lib/store.js';
 import { discProgress } from '../lib/store.js';
@@ -47,7 +48,7 @@ export default function Trilha({ discId }) {
                       <h3>{m.titulo}</h3>
                       {m.duracao ? <span className="tiny muted">{m.duracao} min de leitura</span> : null}
                     </div>
-                    <div className="small muted">{m.resumo}</div>
+                    <div className="small muted"><Md inline>{m.resumo}</Md></div>
                     <div className="row mt" style={{ gap: 8 }}>
                       <a className="btn btn-sm btn-primary" href={href(`modulo/${d.id}/${m.id}`)}>{mp > 0 ? 'Continuar' : 'Começar'}</a>
                       <a className="btn btn-sm" href={href(`modulo/${d.id}/${m.id}/questoes`)}>Praticar</a>
