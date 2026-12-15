@@ -8,6 +8,7 @@ import PrintSheet from '../components/PrintSheet.jsx';
 import { CLAUDE } from '../lib/features.js';
 import { ENQ_OFICIAIS, PAGINA_OFICIAL } from '../content/enq-oficiais.js';
 import { useStore, toggleEnqFeito } from '../lib/store.js';
+import Prova from './Prova.jsx';
 
 const toggleIn = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
@@ -121,17 +122,19 @@ function Oficiais() {
 
 export default function Enq({ tab = 'oficiais' }) {
   const treino = tab === 'treino' || tab === 'simulado';
+  const prova = tab === 'prova';
   return (
     <div className="page fade-in">
       <div className="no-print">
         <div className="sheet-head"><h1><span className="hl">ENQs anteriores</span></h1>
         <p>As provas oficiais de todas as edições do ENQ, com as correções da banca, para abrir e imprimir.</p></div>
         <div className="seg mb">
-          <a href={href('enq')}><button className={!treino ? 'on' : ''}>Provas oficiais</button></a>
-          <a href={href('enq/treino')}><button className={treino ? 'on' : ''}>Treino no estilo do ENQ</button></a>
+          <a href={href('enq')}><button className={!treino && !prova ? 'on' : ''}>Provas oficiais</button></a>
+          <a href={href('enq/prova')}><button className={prova ? 'on' : ''}>Prova cronometrada</button></a>
+          <a href={href('enq/treino')}><button className={treino ? 'on' : ''}>Treino para imprimir</button></a>
         </div>
       </div>
-      {treino ? <MontarProva /> : <Oficiais />}
+      {prova ? <Prova /> : treino ? <MontarProva /> : <Oficiais />}
     </div>
   );
 }

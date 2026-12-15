@@ -85,3 +85,13 @@ export const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
 export const CATS = { calculo: 'Cálculo', conceito: 'Conceito', demonstracao: 'Demonstração' };
 export const TIPOS = { mc: 'Múltipla escolha', num: 'Resposta numérica', aberta: 'Discursiva' };
 export const DIFS = { 1: 'Fácil', 2: 'Médio', 3: 'Difícil' };
+
+// Acha uma questão pelo id (fixa do banco ou gerada: "gerador~semente")
+let _porId = null;
+export function questaoPorId(id) {
+  if (!_porId) _porId = new Map(staticQuestions().map((q) => [q.id, q]));
+  if (_porId.has(id)) return _porId.get(id);
+  const i = String(id).lastIndexOf('~');
+  if (i > 0) { const g = generatorList().find((x) => x.id === id.slice(0, i)); if (g) return instantiate(g, id.slice(i + 1)); }
+  return null;
+}

@@ -81,3 +81,73 @@ export function setNotas(k, fn) {
   state.anotacoes = { ...(state.anotacoes || {}), [k]: { ...cur, ...(typeof fn === 'function' ? fn(cur) : fn) } };
   save();
 }
+
+// ---------- Caderno de erros: revisão espaçada ----------
+// Errou (ou se deu menos de 60% da nota): a questão entra no caderno e volta em 1 dia.
+// Acertou na revisão: volta em 3, depois 7, 14 e 30 dias. Acertou depois dos 30 dias: dominada.
+export const INTERVALOS = [1, 3, 7, 14, 30];
+const DIA = 864e5;
+const JANELA = 10 * 60e3; // mudou a nota logo depois? desfaz o registro anterior
+const previa = (t) => {
+  let s = String(t || '').replace(/\s+/g, ' ').trim();
+  if (s.length > 170) { s = s.slice(0, 170); if ((s.match(/\$/g) || []).length % 2) s = s.slice(0, s.lastIndexOf('$')); s = s.trim() + '…'; }
+  return s;
+};
+export const fimDeHoje = () => { const d = new Date(); d.setHours(23, 59, 59, 999); return d.getTime(); };
+export function registrarResultado(q, ok, pontos, max) {
+  if (!q?.id) return;
+  const erros = { ...(state.erros || {}) };
+  const agora = Date.now();
+  let e = erros[q.id] ? { ...erros[q.id] } : null;
+  let novo = !e;
+  if (e?.ultimo && agora - e.ultimo.t < JANELA) {
+    if (e.ultimo.novo) { e = null; novo = true; }
+    else { e.caixa = e.ultimo.caixa; e.proxima = e.ultimo.proxima; e.dominada = e.ultimo.dominada; e.tentativas = (e.tentativas || []).slice(0, -1); }
+  }
+  if (!e && ok) { if (erros[q.id]) { delete erros[q.id]; state.erros = erros; save(); } return; }
+  if (!e) e = { id: q.id, disciplina: q.disciplina || '', moduloTitulo: q.moduloTitulo || '', previa: previa(q.enunciado || q.previa), add: agora, caixa: 0, nota: '', tentativas: [], ...(q.oficial ? { oficial: q.oficial } : {}) };
+  const antes = { t: agora, novo, caixa: e.caixa, proxima: e.proxima, dominada: !!e.dominada };
+  if (ok) {
+    // só sobe de caixa se a revisão já estava na hora (acertar logo depois de ver a solução não conta)
+    if (!e.dominada && agora >= (e.proxima || 0) - 12 * 36e5) {
+      e.caixa = (e.caixa || 0) + 1;
+      if (e.caixa >= INTERVALOS.length) { e.dominada = true; e.proxima = null; } else e.proxima = agora + INTERVALOS[e.caixa] * DIA;
+    }
+  } else { e.caixa = 0; e.dominada = false; e.proxima = agora + INTERVALOS[0] * DIA; }
+  e.tentativas = [...(e.tentativas || []).slice(-9), { t: agora, ok: !!ok, ...(pontos !== undefined ? { pontos, max } : {}) }];
+  e.ultimo = antes;
+  erros[q.id] = e; state.erros = erros; touchDay(); save();
+}
+// Questão de prova oficial (está no PDF da SBM, não no banco do site)
+export function registrarOficial({ ed, numero, pontos, max, disciplina = '', nota = '' }) {
+  const id = `oficial:${ed}:${numero}`;
+  registrarResultado({ id, disciplina, moduloTitulo: '', previa: `ENQ ${ed}, questão ${numero}`, oficial: { ed, numero } }, false, pontos, max);
+  if (nota) anotarErro(id, nota);
+  return id;
+}
+export function anotarErro(id, nota) {
+  if (!state.erros?.[id]) return;
+  state.erros = { ...state.erros, [id]: { ...state.erros[id], nota } }; save();
+}
+export function removerErro(id) {
+  const erros = { ...(state.erros || {}) }; delete erros[id]; state.erros = erros; save();
+}
+export const errosParaHoje = (st = state) => Object.values(st.erros || {}).filter((e) => !e.dominada && (e.proxima || 0) <= fimDeHoje());
+
+// ---------- Cronograma ----------
+export const getCron = () => state.cronograma || null;
+export function setCron(patch) {
+  const cur = state.cronograma || {};
+  state.cronograma = { ...cur, ...(typeof patch === 'function' ? patch(cur) : patch) };
+  save();
+}
+// Questões resolvidas a partir de uma atividade do cronograma (lista do dia)
+export function contarQuestaoCron(qid) {
+  let t; try { t = JSON.parse(sessionStorage.getItem('cron-tarefa') || 'null'); } catch {}
+  if (!t?.id || !state.cronograma) return;
+  const cont = { ...(state.cronograma.contagem || {}) };
+  const lista = cont[t.id] || [];
+  if (lista.includes(qid)) return;
+  cont[t.id] = [...lista, qid].slice(-40);
+  state.cronograma = { ...state.cronograma, contagem: cont }; save();
+}

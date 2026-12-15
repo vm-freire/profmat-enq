@@ -5,6 +5,7 @@ import { staticQuestions, generatorList, enqQuestions } from '../lib/bank.js';
 import { href } from '../lib/router.js';
 import { Md } from '../components/Md.jsx';
 import { CLAUDE } from '../lib/features.js';
+import { MetaDeHoje } from './Cronograma.jsx';
 
 // Questão do dia: escolhida pela data, igual para todo mundo no mesmo dia
 function useQuestaoDoDia() {
@@ -50,6 +51,8 @@ export default function Home() {
         )}
       </div>
 
+      <div className="mt2"><MetaDeHoje compacto /></div>
+
       <div className="stats">
         <div className="stat"><b>{s}</b><span>{s === 1 ? 'dia seguido estudando' : 'dias seguidos estudando'}</span></div>
         <div className="stat"><b>{vistos.length}</b><span>questões resolvidas</span></div>
@@ -80,6 +83,8 @@ export default function Home() {
       <div className="grid g3">
         <a className="card shortcut" href={href('listas')}><h3>Gerador de listas</h3><span className="small muted">Escolha tópicos e tipos de questão. Resolva aqui ou imprima com gabarito.</span></a>
         <a className="card shortcut" href={href('enq')}><h3>ENQs anteriores</h3><span className="small muted">Todas as provas oficiais desde 2012, com as correções da banca.</span></a>
+        <a className="card shortcut" href={href('erros')}><h3>Caderno de erros</h3><span className="small muted">As questões em que você perdeu ponto voltam para revisão no dia certo.</span></a>
+        <a className="card shortcut" href={href('enq/prova')}><h3>Prova cronometrada</h3><span className="small muted">8 questões, 3 horas, relógio correndo e correção no final.</span></a>
         <a className="card shortcut" href={href('cola')}><h3>Cola Legal</h3><span className="small muted">Definições, teoremas e fórmulas de tudo, pronto para imprimir.</span></a>
         {CLAUDE && <a className="card shortcut" href={href('claude')}><h3>Euclides</h3><span className="small muted">Seu tutor do ENQ: corrige foto de resolução e resumo, tira dúvidas.</span></a>}
       </div>

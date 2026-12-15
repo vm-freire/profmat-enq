@@ -9,6 +9,11 @@ import Listas from './pages/Listas.jsx';
 import Enq from './pages/Enq.jsx';
 import Cola from './pages/Cola.jsx';
 import Progresso from './pages/Progresso.jsx';
+import Erros from './pages/Erros.jsx';
+import Cronograma from './pages/Cronograma.jsx';
+import MetaBatida from './components/MetaBatida.jsx';
+import { useCronograma } from './lib/cronograma.js';
+import { useStore, errosParaHoje } from './lib/store.js';
 import Login from './pages/Login.jsx';
 import { useAuth, sair } from './lib/firebase.js';
 
@@ -27,6 +32,9 @@ export default function App() {
 
 function Shell({ user }) {
   const r = useRoute();
+  const st = useStore();
+  const nErros = errosParaHoje(st).length;
+  const cron = useCronograma();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [r.join('/')]);
   const page = r[0] || '';
@@ -39,6 +47,8 @@ function Shell({ user }) {
   else if (page === 'enq') view = <Enq tab={r[1]} />;
   else if (page === 'cola') view = <Cola discId={r[1]} />;
   else if (page === 'progresso') view = <Progresso />;
+  else if (page === 'erros') view = <Erros />;
+  else if (page === 'cronograma') view = <Cronograma />;
   else if (page === 'claude' && CLAUDE) view = <CLAUDE.ClaudePage />;
   else view = <Home />;
 
@@ -53,6 +63,7 @@ function Shell({ user }) {
           <b>ProfMat ENQ</b><span>caderno de estudos</span>
         </a>
         <a className={'nav-link' + on('')} href={href('')}>Início</a>
+        <a className={'nav-link' + on('cronograma')} href={href('cronograma')}>Cronograma{cron.ativo && cron.faltam.length ? <span className="nav-badge cinza" title="Atividades que faltam hoje">{cron.faltam.length}</span> : cron.ativo && cron.meta ? <span className="nav-badge ok" title="Meta de hoje batida">✓</span> : null}</a>
         <div className="nav-sec">Trilhas</div>
         {DISCIPLINAS.map((d) => (
           <a key={d.id} className={'nav-link' + ((page === 'trilha' || page === 'modulo') && r[1] === d.id ? ' on' : '')} href={href('trilha/' + d.id)}>
@@ -62,6 +73,7 @@ function Shell({ user }) {
         <div className="nav-sec">Praticar</div>
         <a className={'nav-link' + on('listas')} href={href('listas')}>Gerador de listas</a>
         <a className={'nav-link' + on('enq')} href={href('enq')}>ENQs anteriores</a>
+        <a className={'nav-link' + on('erros')} href={href('erros')}>Caderno de erros{nErros ? <span className="nav-badge" title="Questões para revisar hoje">{nErros}</span> : null}</a>
         <a className={'nav-link' + on('cola')} href={href('cola')}>Cola Legal</a>
         <a className={'nav-link' + on('progresso')} href={href('progresso')}>Meu progresso</a>
         {CLAUDE && <>
@@ -73,6 +85,7 @@ function Shell({ user }) {
           <button className="btn btn-sm" onClick={sair}>Sair</button>
         </div>
       </aside>
+      <MetaBatida />
       <main className="main">
         {view}
         <footer className="site-foot no-print">

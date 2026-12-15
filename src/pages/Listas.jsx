@@ -13,15 +13,16 @@ const toggleIn = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : [..
 
 export default function Listas() {
   const q0 = query();
-  const [discs, setDiscs] = useState(q0.d ? [q0.d] : DISCIPLINAS.map((d) => d.id));
-  const [mods, setMods] = useState([]); // vazio = todos
+  useMemo(() => { try { if (q0.cron) sessionStorage.setItem('cron-tarefa', JSON.stringify({ id: q0.cron, n: +q0.n || 10 })); } catch {} }, [q0.cron]);
+  const [discs, setDiscs] = useState(q0.d ? q0.d.split(',') : DISCIPLINAS.map((d) => d.id));
+  const [mods, setMods] = useState(q0.m ? q0.m.split(',') : []); // vazio = todos
   const [cats, setCats] = useState(Object.keys(CATS));
   const [tipos, setTipos] = useState(Object.keys(TIPOS));
   const [difs, setDifs] = useState([1, 2, 3]);
   const [fontes, setFontes] = useState(['modulo', 'gerada', 'enq']);
-  const [n, setN] = useState(10);
+  const [n, setN] = useState(+q0.n || 10);
   const [seed, setSeed] = useState(randomSeed());
-  const [titulo, setTitulo] = useState('');
+  const [titulo, setTitulo] = useState(q0.t || '');
   const [lista, setLista] = useState(null);
   const [modo, setModo] = useState('online');
   const [gab, setGab] = useState(true);
@@ -38,6 +39,7 @@ export default function Listas() {
   return (
     <div className="page fade-in">
       <div className="no-print">
+        {q0.cron && <div className="card pad mb cron-aviso"><b>Atividade do cronograma:</b> {q0.t || 'lista de exercícios'}. Os filtros já estão prontos; é só clicar em <b>Gerar lista</b>. Resolva pelo menos {q0.n || 10} questões hoje.</div>}
         <div className="sheet-head"><h1><span className="hl">Gerador de listas</span></h1>
         <p className="muted" style={{ maxWidth: 680 }}>Escolha disciplinas, tópicos e tipos de questão. As questões vêm do banco dos módulos, do banco estilo ENQ e de geradores que criam variações novas, então cada lista é diferente. O <b>código da lista</b> gera exatamente a mesma lista em qualquer computador: é só mandar para os colegas.</p></div>
 

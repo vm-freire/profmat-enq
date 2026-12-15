@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Md } from './Md.jsx';
 import { LETRAS, CATS, DIFS, checkNum } from '../lib/bank.js';
-import { markSeen } from '../lib/store.js';
+import { markSeen, registrarResultado, contarQuestaoCron } from '../lib/store.js';
 import { byId } from '../content/index.js';
 import { CLAUDE } from '../lib/features.js';
 
@@ -54,12 +54,12 @@ export default function Question({ q, index, mode = 'online', onResult, showDisc
 
   const finish = (good, pontos) => {
     setDone(true); setOk(good);
-    markSeen(q.id, good);
+    markSeen(q.id, good); registrarResultado(q, good, pontos ?? (good ? max : 0), max); contarQuestaoCron(q.id);
     onResult && onResult({ ok: good, pontos: pontos ?? (good ? max : 0), max });
   };
   const chooseMc = (i) => { if (done) return; setSel(i); finish(i === q.correta); };
   const checkNumAns = () => { if (!String(val).trim()) return; finish(checkNum(q, val)); };
-  const selfScore = (p) => { setPts(p); if (!done) { setDone(true); markSeen(q.id, p >= max * 0.6); } onResult && onResult({ ok: p >= max * 0.6, pontos: p, max, self: true }); };
+  const selfScore = (p) => { setPts(p); if (!done) { setDone(true); markSeen(q.id, p >= max * 0.6); } registrarResultado(q, p >= max * 0.6 - 1e-9, p, max); contarQuestaoCron(q.id); onResult && onResult({ ok: p >= max * 0.6, pontos: p, max, self: true }); };
 
   const steps = []; for (let p = 0; p <= max + 1e-9; p += 0.25) steps.push(Math.round(p * 100) / 100);
 
