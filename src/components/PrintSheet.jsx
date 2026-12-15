@@ -24,9 +24,14 @@ export default function PrintSheet({ title, subtitle, questions, gabarito = true
       </div>
       {questions.map((q, i) => (
         <div key={q.id} className="ps-q">
-          <div className="row small" style={{ gap: 6 }}>
-            <b style={{ fontFamily: 'var(--f-display)', fontSize: '1.1rem' }}>Questão {i + 1}</b>
-            <span className="muted tiny">({fmt(q.valor || 1)} pt · {byId[q.disciplina]?.nome}{q.moduloTitulo ? ' · ' + q.moduloTitulo : ''})</span>
+          <div className="ps-q-head">
+            <b className="ps-q-num">Questão {i + 1}</b>
+            <span className="ps-q-tag">
+              <b>{fmt(q.valor || 1)} {(q.valor || 1) === 1 ? 'ponto' : 'pontos'}</b>
+              <span>{byId[q.disciplina]?.nome}</span>
+              {q.moduloTitulo && <span>{q.moduloTitulo}</span>}
+              <span className="ps-q-fonte">{q.fonte || (q.origem === 'enq' ? 'questão inédita no estilo do ENQ' : 'questão do banco do site')}</span>
+            </span>
           </div>
           <Md>{q.enunciado}</Md>
           {q.figura && <div className="q-fig" dangerouslySetInnerHTML={{ __html: q.figura }} />}
