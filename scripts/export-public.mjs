@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const dest = path.resolve(process.argv[2] || '../ProfMat-ENQ-publico');
-const SKIP = new Set(['node_modules', 'dist', '.git', '.vercel', 'api', 'claude', '.env', '.env.local']);
+const SKIP = new Set(['node_modules', 'dist', '.git', '.vercel', 'api', 'claude', '.env', '.env.local', 'agente', 'Abrir Euclides.cmd']);
 function copy(src, dst) {
   for (const e of fs.readdirSync(src, { withFileTypes: true })) {
     if (SKIP.has(e.name)) continue;
