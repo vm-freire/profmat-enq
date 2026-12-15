@@ -10,6 +10,7 @@ import { useStore, addHistory, toggleEnqFeito, getState, registrarOficial } from
 import { ENQ_OFICIAIS } from '../content/enq-oficiais.js';
 import PrintSheet from '../components/PrintSheet.jsx';
 import Question from '../components/Question.jsx';
+import { CLAUDE } from '../lib/features.js';
 
 const fmt = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
 const chave = () => 'pm-prova:' + (auth.currentUser?.uid || 'anon');
@@ -107,7 +108,7 @@ function Config({ set }) {
           {provas.map((h, i) => (
             <div key={i} className="row between small prova-hist">
               <span>{h.titulo}</span>
-              <span><b>{h.max ? fmt((10 * h.nota) / h.max) : '—'}</b>{h.max ? ' / 10' : ''} · {h.minutos} min</span>
+              <span>{h.total !== undefined ? <><b>{h.acertos}</b> de {h.total} certas</> : <><b>{h.max ? fmt((10 * h.nota) / h.max) : '—'}</b>{h.max ? ' / 10' : ''}</>} · {h.minutos} min</span>
               <span className="muted">{new Date(h.data).toLocaleDateString('pt-BR')}</span>
             </div>
           ))}
@@ -148,25 +149,33 @@ function Correcao({ p, set }) {
   let nota = 0, max = 0, falta = 0;
   if (p.tipo === 'oficial') p.linhas.forEach((l) => { const a = num(l.pontos), m = num(l.max) || 0; max += m; if (String(l.pontos).trim() === '') falta++; else nota += a || 0; });
   else qs.forEach((q, i) => { max += q.valor || 1; if (p.pontos[i] === undefined) falta++; else nota += p.pontos[i]; });
+  // versão sem o Euclides: só certo/errado (sem nota)
+  const errei = p.errei || {};
+  const total = p.tipo === 'oficial' ? p.linhas.length : qs.length;
+  const acertos = p.tipo === 'oficial' ? total - Object.values(errei).filter(Boolean).length : qs.filter((q, i) => p.pontos[i] !== undefined && p.pontos[i] >= 0.6 * (q.valor || 1) - 1e-9).length;
+  const marcadas = p.tipo === 'oficial' ? total : Object.keys(p.pontos).length;
   const setLinha = (i, k, v) => set({ ...p, linhas: p.linhas.map((l, j) => (j === i ? { ...l, [k]: v } : l)) });
   const concluir = () => {
     if (p.tipo === 'oficial') {
-      p.linhas.forEach((l, i) => { const a = num(l.pontos), m = num(l.max); if (String(l.pontos).trim() !== '' && m && a < 0.6 * m - 1e-9) registrarOficial({ ed: p.ed, numero: i + 1, pontos: a, max: m }); });
+      if (CLAUDE) p.linhas.forEach((l, i) => { const a = num(l.pontos), m = num(l.max); if (String(l.pontos).trim() !== '' && m && a < 0.6 * m - 1e-9) registrarOficial({ ed: p.ed, numero: i + 1, pontos: a, max: m }); });
+      else p.linhas.forEach((l, i) => { if (errei[i]) registrarOficial({ ed: p.ed, numero: i + 1 }); });
       if (!getState().enqFeitos?.[p.ed]) toggleEnqFeito(p.ed);
     }
-    addHistory({ tipo: 'prova', titulo: p.titulo, ed: p.ed || null, nota: Math.round(nota * 100) / 100, max, minutos: min });
-    set({ ...p, fase: 'fim', nota, max });
+    if (CLAUDE) { addHistory({ tipo: 'prova', titulo: p.titulo, ed: p.ed || null, nota: Math.round(nota * 100) / 100, max, minutos: min }); set({ ...p, fase: 'fim', nota, max }); }
+    else { addHistory({ tipo: 'prova', titulo: p.titulo, ed: p.ed || null, acertos, total, minutos: min }); set({ ...p, fase: 'fim', acertos, total }); }
   };
   return (
     <div>
       <div className="card pad">
         <h2 style={{ marginTop: 0 }}>Correção · {p.titulo}</h2>
-        <p className="small">Você levou <b>{min} minutos</b>{passou > 0 ? <> (passou <b>{Math.round(passou / 60e3)} min</b> do tempo)</> : <> de {Math.round(p.duracao / 60e3)}</>}. {p.tipo === 'oficial' ? 'Abra a correção oficial e dê a nota de cada questão como a banca daria.' : 'Abra a solução de cada questão e dê a sua nota com honestidade, seguindo os critérios.'}</p>
-        <div className="prova-nota">{fmt(nota)} <span>/ {fmt(max)}</span>{falta ? <small> · faltam {falta} {falta === 1 ? 'questão' : 'questões'}</small> : null}</div>
+        <p className="small">Você levou <b>{min} minutos</b>{passou > 0 ? <> (passou <b>{Math.round(passou / 60e3)} min</b> do tempo)</> : <> de {Math.round(p.duracao / 60e3)}</>}. {CLAUDE ? (p.tipo === 'oficial' ? 'Abra a correção oficial e dê a nota de cada questão como a banca daria.' : 'Abra a solução de cada questão e dê a sua nota com honestidade, seguindo os critérios.') : (p.tipo === 'oficial' ? 'Abra a correção oficial, compare com a sua resolução e marque as questões que você errou.' : 'Abra a solução de cada questão, compare com a sua resolução e marque se acertou ou errou.')}</p>
+        {CLAUDE ? <div className="prova-nota">{fmt(nota)} <span>/ {fmt(max)}</span>{falta ? <small> · faltam {falta} {falta === 1 ? 'questão' : 'questões'}</small> : null}</div>
+          : <div className="prova-nota">{acertos} <span>de {total} certas</span>{marcadas < total ? <small> · faltam {total - marcadas} para conferir</small> : null}</div>}
       </div>
       {p.tipo === 'oficial' ? (
         <div className="card pad mt">
           {of && <a className="btn btn-primary" href={of.correcao} target="_blank" rel="noopener noreferrer">Abrir a correção oficial (PDF)</a>}
+          {CLAUDE ? <>
           <div className="prova-linhas mt">
             <div className="tiny muted">Questão</div><div className="tiny muted">Tirei</div><div className="tiny muted">Valia</div>
             {p.linhas.map((l, i) => (
@@ -182,19 +191,30 @@ function Correcao({ p, set }) {
             {p.linhas.length > 1 && <button className="btn btn-sm btn-ghost" onClick={() => set({ ...p, linhas: p.linhas.slice(0, -1) })}>− questão</button>}
           </div>
           <p className="tiny muted">As questões com menos de 60% da nota entram no caderno de erros.</p>
+          </> : <>
+            <div className="small mt" style={{ fontWeight: 800 }}>Quais questões você errou?</div>
+            <div className="row mt cron-chips">
+              {p.linhas.map((_, i) => <button key={i} className={'chip' + (errei[i] ? ' on' : '')} aria-pressed={!!errei[i]} onClick={() => set({ ...p, errei: { ...errei, [i]: !errei[i] } })}>Questão {i + 1}</button>)}
+            </div>
+            <div className="row mt" style={{ gap: 8 }}>
+              <button className="btn btn-sm" onClick={() => set({ ...p, linhas: [...p.linhas, { pontos: '', max: '1,25' }] })}>+ questão</button>
+              {p.linhas.length > 1 && <button className="btn btn-sm btn-ghost" onClick={() => set({ ...p, linhas: p.linhas.slice(0, -1) })}>− questão</button>}
+            </div>
+            <p className="tiny muted">As questões marcadas entram no caderno de erros, para você refazer depois.</p>
+          </>}
         </div>
       ) : (
         <div className="mt">
           {qs.map((q, i) => (
             <div key={q.id} className="mb">
-              {p.pontos[i] !== undefined && <div className="small mb" style={{ fontWeight: 700 }}>Sua nota na questão {i + 1}: {fmt(p.pontos[i])} de {fmt(q.valor || 1)}</div>}
+              {p.pontos[i] !== undefined && <div className="small mb" style={{ fontWeight: 700 }}>{CLAUDE ? `Sua nota na questão ${i + 1}: ${fmt(p.pontos[i])} de ${fmt(q.valor || 1)}` : `Questão ${i + 1}: você marcou que ${p.pontos[i] >= 0.6 * (q.valor || 1) - 1e-9 ? 'acertou' : 'errou'}`}</div>}
               <Question q={q} index={i} onResult={(r) => set({ ...ler(), pontos: { ...ler().pontos, [i]: r.pontos } })} />
             </div>
           ))}
         </div>
       )}
       <div className="row mt" style={{ gap: 10 }}>
-        <button className="btn btn-primary btn-lg" onClick={concluir}>{falta ? 'Concluir assim mesmo' : 'Concluir correção'}</button>
+        <button className="btn btn-primary btn-lg" onClick={concluir}>{(CLAUDE ? falta : marcadas < total) ? 'Concluir assim mesmo' : 'Concluir correção'}</button>
         <button className="btn btn-ghost" onClick={() => confirm('Descartar esta prova sem salvar?') && set(null)}>Descartar</button>
       </div>
     </div>
@@ -211,8 +231,10 @@ export default function Prova() {
     <div className="card pad" style={{ textAlign: 'center' }}>
       <div className="eyebrow">prova concluída</div>
       <h2 style={{ margin: '6px 0' }}>{p.titulo}</h2>
-      <div className="prova-nota" style={{ justifyContent: 'center' }}>{fmt(p.max ? (10 * p.nota) / p.max : 0)} <span>/ 10</span></div>
-      <p className="small muted">Salva no seu histórico. As questões em que você perdeu ponto já estão no caderno de erros.</p>
+      {p.total !== undefined
+        ? <div className="prova-nota" style={{ justifyContent: 'center' }}>{p.acertos} <span>de {p.total} certas</span></div>
+        : <div className="prova-nota" style={{ justifyContent: 'center' }}>{fmt(p.max ? (10 * p.nota) / p.max : 0)} <span>/ 10</span></div>}
+      <p className="small muted">Salva no seu histórico. As questões que você errou já estão no caderno de erros.</p>
       <div className="row" style={{ gap: 10, justifyContent: 'center' }}>
         <a className="btn" href="#/erros">Ver caderno de erros</a>
         <button className="btn btn-primary" onClick={() => set(null)}>Nova prova</button>

@@ -42,7 +42,7 @@ export default function Progresso() {
         {hist.map((h, i) => (
           <div key={i} className="row between small" style={{ padding: '6px 0', borderBottom: '1px solid var(--line)' }}>
             <span>{h.tipo === 'prova' ? 'Prova cronometrada · ' + h.titulo : h.tipo === 'simulado' ? 'Simulado' : 'Rodada'} {h.disciplina ? '· ' + (DISCIPLINAS.find((d) => d.id === h.disciplina)?.nome || '') : ''}</span>
-            <span>{h.tipo === 'prova' ? (h.max ? `nota ${(10 * h.nota / h.max).toFixed(1).replace('.', ',')} · ${h.minutos} min` : `${h.minutos} min`) : `${h.acertos}/${h.total}`}{h.tipo !== 'prova' && h.nota?.max ? ` · nota ${(10 * h.nota.total / h.nota.max).toFixed(1).replace('.', ',')}` : ''}</span>
+            <span>{h.tipo === 'prova' ? (h.total !== undefined ? `${h.acertos} de ${h.total} certas · ${h.minutos} min` : h.max ? `nota ${(10 * h.nota / h.max).toFixed(1).replace('.', ',')} · ${h.minutos} min` : `${h.minutos} min`) : `${h.acertos}/${h.total}`}{h.tipo !== 'prova' && h.nota?.max ? ` · nota ${(10 * h.nota.total / h.nota.max).toFixed(1).replace('.', ',')}` : ''}</span>
             <span className="muted">{new Date(h.data).toLocaleString('pt-BR')}</span>
           </div>
         ))}

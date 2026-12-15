@@ -113,12 +113,20 @@ export default function Question({ q, index, mode = 'online', onResult, showDisc
           </div>
           {showSol && (
             <div className="mt">
-              <div className="small" style={{ fontWeight: 800 }}>Quanto você tiraria? (de {fmt(max)})</div>
-              <div className="scorebar mt">
-                {steps.map((p) => (
-                  <button key={p} className={'btn btn-sm ' + (pts === p ? 'btn-primary' : '')} onClick={() => selfScore(p)}>{fmt(p)}</button>
-                ))}
-              </div>
+              {CLAUDE ? <>
+                <div className="small" style={{ fontWeight: 800 }}>Quanto você tiraria? (de {fmt(max)})</div>
+                <div className="scorebar mt">
+                  {steps.map((p) => (
+                    <button key={p} className={'btn btn-sm ' + (pts === p ? 'btn-primary' : '')} onClick={() => selfScore(p)}>{fmt(p)}</button>
+                  ))}
+                </div>
+              </> : <>
+                <div className="small" style={{ fontWeight: 800 }}>Comparando com a solução, você acertou?</div>
+                <div className="scorebar mt">
+                  <button className={'btn btn-sm ' + (pts === max ? 'btn-primary' : '')} onClick={() => selfScore(max)}>Acertei</button>
+                  <button className={'btn btn-sm ' + (pts === 0 ? 'btn-primary' : '')} onClick={() => selfScore(0)}>Errei (vai para o caderno de erros)</button>
+                </div>
+              </>}
             </div>
           )}
         </div>

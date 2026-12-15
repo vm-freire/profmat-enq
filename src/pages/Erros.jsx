@@ -6,6 +6,7 @@ import { useStore, getState, INTERVALOS, fimDeHoje, errosParaHoje, registrarResu
 import { ENQ_OFICIAIS } from '../content/enq-oficiais.js';
 import Question from '../components/Question.jsx';
 import { Md } from '../components/Md.jsx';
+import { CLAUDE } from '../lib/features.js';
 
 const DIA = 864e5;
 const fmt = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
@@ -84,7 +85,7 @@ function AddOficial() {
   const [ok, setOk] = useState(false);
   const set = (k) => (ev) => { setOk(false); setF({ ...f, [k]: ev.target.value }); };
   const add = () => {
-    registrarOficial({ ...f, numero: +f.numero, pontos: +String(f.pontos).replace(',', '.'), max: +String(f.max).replace(',', '.') });
+    registrarOficial({ ...f, numero: +f.numero, ...(CLAUDE ? { pontos: +String(f.pontos).replace(',', '.'), max: +String(f.max).replace(',', '.') } : { pontos: undefined, max: undefined }) });
     setOk(true); setF({ ...f, numero: +f.numero + 1, pontos: 0, nota: '' });
   };
   return (
@@ -94,8 +95,8 @@ function AddOficial() {
       <div className="row erro-add" style={{ gap: 10, alignItems: 'flex-end' }}>
         <label className="field">Edição<select className="input" value={f.ed} onChange={set('ed')}>{ENQ_OFICIAIS.map((p) => <option key={p.ed}>{p.ed}</option>)}</select></label>
         <label className="field">Questão<input className="input" type="number" min={1} max={40} value={f.numero} onChange={set('numero')} style={{ width: 80 }} /></label>
-        <label className="field">Tirei<input className="input" inputMode="decimal" value={f.pontos} onChange={set('pontos')} style={{ width: 80 }} /></label>
-        <label className="field">Valia<input className="input" inputMode="decimal" value={f.max} onChange={set('max')} style={{ width: 80 }} /></label>
+        {CLAUDE && <label className="field">Tirei<input className="input" inputMode="decimal" value={f.pontos} onChange={set('pontos')} style={{ width: 80 }} /></label>}
+        {CLAUDE && <label className="field">Valia<input className="input" inputMode="decimal" value={f.max} onChange={set('max')} style={{ width: 80 }} /></label>}
         <label className="field">Disciplina<select className="input" value={f.disciplina} onChange={set('disciplina')}><option value="">—</option>{DISCIPLINAS.map((d) => <option key={d.id} value={d.id}>{d.nome}</option>)}</select></label>
       </div>
       <label className="field mt">Por que errei (opcional)<input className="input" value={f.nota} onChange={set('nota')} placeholder="ex.: não provei a recíproca" /></label>
@@ -147,7 +148,7 @@ export default function Erros() {
     <div className="page fade-in">
       <div className="sheet-head">
         <h1><span className="hl">Caderno de erros</span></h1>
-        <p>Toda questão em que você perde ponto entra aqui sozinha: errou, ou deu a si mesmo menos de 60% da nota, ou o Euclides corrigiu e você tirou menos que isso. Ela volta para revisão <b>amanhã</b>; acertou, volta em <b>3 dias</b>, depois <b>7, 14 e 30</b>. Acertou na revisão dos 30 dias: está dominada. Errou de novo: recomeça.</p>
+        <p>{CLAUDE ? 'Toda questão em que você perde ponto entra aqui sozinha: errou, ou deu a si mesmo menos de 60% da nota, ou o Euclides corrigiu e você tirou menos que isso.' : 'Toda questão que você erra entra aqui sozinha: as de múltipla escolha e numéricas pela resposta, e as discursivas quando você confere a solução e marca que errou.'} Ela volta para revisão <b>amanhã</b>; acertou, volta em <b>3 dias</b>, depois <b>7, 14 e 30</b>. Acertou na revisão dos 30 dias: está dominada. Errou de novo: recomeça.</p>
       </div>
 
       <div className="stats">
